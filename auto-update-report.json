@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-11-28T21:43:55.703Z",
+  "checkedAt": "2026-11-29T21:45:03.106Z",
   "autoUpdated": 0,
-  "needsHumanReview": 97,
+  "needsHumanReview": 98,
   "updates": [],
   "reviews": [
     {
@@ -500,6 +500,12 @@
         "confidence": "review",
         "reason": "Could not isolate a unique product section on the shared issuer page."
       }
+    },
+    {
+      "id": 8502,
+      "issuer": "Wells Fargo",
+      "name": "Autograph Journey",
+      "reason": "Offer terms could not be independently extracted with high confidence."
     },
     {
       "id": 8503,
