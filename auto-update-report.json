@@ -1,98 +1,98 @@
 {
-  "checkedAt": "2026-11-29T21:45:03.106Z",
+  "checkedAt": "2026-12-01T04:41:12.709Z",
   "autoUpdated": 0,
-  "needsHumanReview": 98,
+  "needsHumanReview": 97,
   "updates": [],
   "reviews": [
     {
       "id": 7003,
       "issuer": "Chase",
       "name": "Ink Business Preferred",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7004,
       "issuer": "Chase",
       "name": "Ink Business Premier",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7005,
       "issuer": "Chase",
       "name": "Sapphire Reserve for Business",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7006,
       "issuer": "Chase",
       "name": "World of Hyatt Business",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7007,
       "issuer": "Chase",
       "name": "IHG One Rewards Business",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7008,
       "issuer": "Chase",
       "name": "Southwest Performance Business",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7009,
       "issuer": "Chase",
       "name": "Southwest Premier Business",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7010,
       "issuer": "Chase",
       "name": "United Business",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7011,
       "issuer": "Chase",
       "name": "United Club Business",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7101,
       "issuer": "American Express",
       "name": "Business Platinum Card",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7102,
       "issuer": "American Express",
       "name": "Business Gold Card",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7104,
       "issuer": "American Express",
       "name": "Blue Business Cash",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7105,
       "issuer": "American Express",
       "name": "Blue Business Plus",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7106,
       "issuer": "American Express",
       "name": "Business Green Rewards Card",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7110,
       "issuer": "American Express",
       "name": "Marriott Bonvoy Business",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7111,
@@ -115,85 +115,85 @@
       "id": 7201,
       "issuer": "Capital One",
       "name": "Venture X Business",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7202,
       "issuer": "Capital One",
       "name": "Venture Business",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7204,
       "issuer": "Capital One",
       "name": "Spark Cash Plus",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7205,
       "issuer": "Capital One",
       "name": "Spark Cash",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7206,
       "issuer": "Capital One",
       "name": "Spark Cash Select",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7207,
       "issuer": "Capital One",
       "name": "Spark Classic",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7301,
       "issuer": "Citi",
       "name": "Citi / AAdvantage Business World Elite Mastercard",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7302,
       "issuer": "Citi",
       "name": "Costco Anywhere Visa Business by Citi",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7401,
       "issuer": "Bank of America",
       "name": "Business Advantage Unlimited Cash Rewards",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7402,
       "issuer": "Bank of America",
       "name": "Business Advantage Customized Cash Rewards",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7403,
       "issuer": "Bank of America",
       "name": "Business Advantage Travel Rewards",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7404,
       "issuer": "Bank of America",
       "name": "Atmos Rewards Visa Signature Business",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7501,
       "issuer": "U.S. Bank",
       "name": "Business Triple Cash Rewards",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7502,
       "issuer": "U.S. Bank",
       "name": "Business Shield",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7506,
@@ -217,49 +217,49 @@
       "id": 7601,
       "issuer": "Wells Fargo",
       "name": "Signify Business Cash",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 7701,
       "issuer": "Barclays",
       "name": "Wyndham Rewards Earner Business",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8001,
       "issuer": "Chase",
       "name": "Sapphire Preferred",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8002,
       "issuer": "Chase",
       "name": "Sapphire Reserve",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8004,
       "issuer": "Chase",
       "name": "Freedom Flex",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8005,
       "issuer": "Chase",
       "name": "Southwest Rapid Rewards Plus",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8006,
       "issuer": "Chase",
       "name": "Southwest Rapid Rewards Premier",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8007,
       "issuer": "Chase",
       "name": "Southwest Rapid Rewards Priority",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8008,
@@ -282,67 +282,67 @@
       "id": 8009,
       "issuer": "Chase",
       "name": "United Quest",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8010,
       "issuer": "Chase",
       "name": "United Club",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8012,
       "issuer": "Chase",
       "name": "World of Hyatt",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8013,
       "issuer": "Chase",
       "name": "IHG One Rewards Credit Card",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8014,
       "issuer": "Chase",
       "name": "IHG One Rewards Premier",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8016,
       "issuer": "Chase",
       "name": "Marriott Bonvoy Boundless",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8017,
       "issuer": "Chase",
       "name": "Marriott Bonvoy Bountiful",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8018,
       "issuer": "Chase",
       "name": "Aeroplan Card",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8019,
       "issuer": "Chase",
       "name": "British Airways Visa Signature",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8020,
       "issuer": "Chase",
       "name": "Iberia Visa Signature",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8021,
       "issuer": "Chase",
       "name": "Aer Lingus Visa Signature",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8109,
@@ -399,97 +399,97 @@
       "id": 8112,
       "issuer": "American Express",
       "name": "Marriott Bonvoy Bevy",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8113,
       "issuer": "American Express",
       "name": "Marriott Bonvoy Brilliant",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8115,
       "issuer": "American Express",
       "name": "Platinum Card for Morgan Stanley",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8206,
       "issuer": "Citi",
       "name": "AAdvantage Executive",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8207,
       "issuer": "Citi",
       "name": "AAdvantage Platinum Select",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8208,
       "issuer": "Citi",
       "name": "AAdvantage Globe",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8209,
       "issuer": "Citi",
       "name": "Costco Anywhere Visa",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8304,
       "issuer": "Capital One",
       "name": "Savor Cash Rewards",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8305,
       "issuer": "Capital One",
       "name": "Quicksilver Cash Rewards",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8401,
       "issuer": "Bank of America",
       "name": "Premium Rewards",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8402,
       "issuer": "Bank of America",
       "name": "Premium Rewards Elite",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8403,
       "issuer": "Bank of America",
       "name": "Customized Cash Rewards",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8404,
       "issuer": "Bank of America",
       "name": "Unlimited Cash Rewards",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8405,
       "issuer": "Bank of America",
       "name": "Travel Rewards",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8406,
       "issuer": "Bank of America",
       "name": "Atmos Rewards Ascent",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8407,
       "issuer": "Bank of America",
       "name": "Atmos Rewards Summit",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8408,
@@ -502,58 +502,52 @@
       }
     },
     {
-      "id": 8502,
-      "issuer": "Wells Fargo",
-      "name": "Autograph Journey",
-      "reason": "Offer terms could not be independently extracted with high confidence."
-    },
-    {
       "id": 8503,
       "issuer": "Wells Fargo",
       "name": "Active Cash",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8505,
       "issuer": "Wells Fargo",
       "name": "Choice Privileges Mastercard",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8506,
       "issuer": "Wells Fargo",
       "name": "Choice Privileges Select Mastercard",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8507,
       "issuer": "Wells Fargo",
       "name": "One Key Card",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8601,
       "issuer": "U.S. Bank",
       "name": "Bank Smartly Visa Signature",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8602,
       "issuer": "U.S. Bank",
       "name": "Altitude Go",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8603,
       "issuer": "U.S. Bank",
       "name": "Altitude Connect",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8606,
       "issuer": "U.S. Bank",
       "name": "Shield Visa",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8607,
@@ -577,25 +571,25 @@
       "id": 8703,
       "issuer": "Barclays",
       "name": "Wyndham Rewards Earner",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8704,
       "issuer": "Barclays",
       "name": "Wyndham Rewards Earner Plus",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8705,
       "issuer": "Barclays",
       "name": "Wyndham Rewards Earner Premier",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8816,
       "issuer": "Bilt",
       "name": "Bilt Obsidian Card",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8802,
@@ -618,37 +612,37 @@
       "id": 8803,
       "issuer": "Discover",
       "name": "Discover it Miles",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8804,
       "issuer": "Apple / Goldman Sachs",
       "name": "Apple Card",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8815,
       "issuer": "Robinhood",
       "name": "Robinhood Gold Card",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8807,
       "issuer": "PNC",
       "name": "PNC Cash Rewards",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8901,
       "issuer": "Bank of America",
       "name": "Royal ONE Visa Signature",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8902,
       "issuer": "Bank of America",
       "name": "Royal ONE Plus Visa Signature",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     },
     {
       "id": 8903,
@@ -664,7 +658,7 @@
       "id": 8022,
       "issuer": "Chase",
       "name": "IHG One Rewards Premier Select",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Verification is 15 days old."
     }
   ]
 }
