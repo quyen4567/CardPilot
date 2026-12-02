@@ -76,6 +76,7 @@ assert.doesNotMatch(run('home()'),/chooseSimpleGoal\('cashBonus'\)/);
 run("chooseSimpleGoal('bonus');chooseSimplePath('business');data.profile.reduceMotion=true");
 assert.match(run('simpleWizard()'),/value="cashBonus" selected>Highest cash welcome bonus/);
 assert.match(run('simpleWizard()'),/value="pointsBonus">Highest point bonus/);
+assert.match(run('simpleWizard()'),/value="estimatedBonus">Highest estimated welcome bonus value/);
 const fields={simpleSpend:{value:'10000plus'},simpleFee:{value:'any'},simpleBonusRank:{value:'cashBonus'}};
 context.document.getElementById=id=>fields[id]||element;
 run('finishSimpleSearch()');
@@ -108,7 +109,7 @@ const pointBonuses=run('refinementCandidates().map(({offer})=>({id:offer.id,bonu
 assert(pointBonuses.length>0);
 assert(pointBonuses.every(({bonus,type})=>bonus>0&&type==='Business'));
 assert(pointBonuses.every((offer,i)=>i===0||pointBonuses[i-1].bonus>=offer.bonus));
-assert(pointBonuses.some(({id})=>id===7010),'Include miles from airline currencies without a redemption valuation');
+assert(pointBonuses.some(({id})=>id===7010),'Keep the airline offer in the raw-miles ranking');
 assert(!pointBonuses.some(({id})=>id===7204),'Exclude fixed cash from the points ranking');
 fields.refineRankSelect={value:'efficiency'};
 run('applyRefinement()');
@@ -116,7 +117,7 @@ assert.equal(run('primaryBonusRank()'),'pointsBonus','Fine-tune must preserve th
 assert.equal(run('data.profile.cardPath'),'business','Fine-tune must reuse the original card type');
 assert.equal(run('data.profile.subSpendPref'),'10000plus');
 assert.equal(run('data.profile.feePref'),'any');
-const refinedPoints=run('refinementCandidates().map(({offer})=>({id:offer.id,ratio:subReturnRange(offer)?.mid??-1}))');
+const refinedPoints=run('refinementCandidates().map(({offer})=>({id:offer.id,ratio:subReturnRange(offer)?.low??-1}))');
 assert(refinedPoints.every(({id})=>pointBonuses.some(o=>o.id===id)));
 assert(refinedPoints.every((offer,i)=>i===0||refinedPoints[i-1].ratio>=offer.ratio));
 run('clearRefinement()');
@@ -156,3 +157,126 @@ assert.equal(connect.verified,true);
 assert.equal(connect.firstYearAnnualFee,0);
 assert.equal(connect.af,95);
 console.log('Ranking and relationship regression checks passed.');
+
+// December 1 catalog fixture. The product IDs and expected ranges make omissions visible.
+const expectedAirlineBonuses=new Map([
+  [7008,['southwest',1000,1120]], [7009,['southwest',750,840]],
+  [7010,['united',1080,1305]], [7011,['united',1080,1305]],
+  [7301,['aadvantage',975,1088]], [7404,['atmos',875,1050]],
+  [8005,['southwest',1000,1120]], [8006,['southwest',1063,1190]],
+  [8007,['southwest',1125,1260]], [8008,['united',840,1015]],
+  [8009,['united',960,1160]], [8010,['united',1080,1305]],
+  [8011,['united',480,580]], [8018,['aeroplan',600,750]],
+  [8019,['avios',750,900]], [8020,['avios',750,900]], [8021,['avios',750,900]],
+  [8206,['aadvantage',1040,1160]], [8207,['aadvantage',650,725]],
+  [8208,['aadvantage',780,870]], [8406,['atmos',875,1050]], [8407,['atmos',1000,1200]],
+  [8408,['flying blue',450,575]],
+]);
+const airlineBonuses=context.reviewedCatalog.filter(card=>card.tags.includes('airline')&&card.bonus>0);
+for(const card of airlineBonuses){
+  const expected=expectedAirlineBonuses.get(card.id);
+  assert(expected,`Add an expected valuation for ${card.name}`);
+  const [currency,low,high]=expected;
+  const mid=(low+high)/2;
+  context.reviewOffer=card;
+  const actual=run('bonusValueRange(reviewOffer)');
+  assert.deepEqual([actual?.currency,actual?.low,actual?.high],[currency,low,high],card.name);
+  assert.equal(run('offerEstimatedSubValue(reviewOffer)'),mid,card.name);
+  const roi=run('subReturnRange(reviewOffer)');
+  assert.equal(roi.estimated,true,card.name);
+  assert.deepEqual([roi.lowValue,roi.highValue],[low,high],card.name);
+  assert.equal(roi.mid,mid/card.spend*100,card.name);
+  assert.equal(run('offerCashValue(reviewOffer)'),0,card.name);
+  assert.equal(run('cashWelcomeValue(reviewOffer)'),0,card.name);
+  assert.equal(run('fixedCashWelcomeBonus(reviewOffer)'),0,card.name);
+  assert.equal(run('pointsWelcomeBonus(reviewOffer)'),card.bonus,card.name);
+  assert.match(run('bonusValueText(reviewOffer)'),/Estimated point value/);
+  assert.match(run('subReturnText(reviewOffer)'),/Estimated bonus return on required spend/);
+}
+assert.equal(airlineBonuses.length,expectedAirlineBonuses.size);
+
+const splitUnited=context.reviewedCatalog.find(card=>card.id===7010);
+context.reviewOffer={...splitUnited,unit:'United miles + PQP',bonus:100000,pointsEarnCurrency:'ur'};
+assert.equal(run('bonusValueRange(reviewOffer).currency'),'united','Welcome and ongoing currencies are independent');
+assert.equal(run('subReturnRange(reviewOffer).mid'),1192.5/5000*100,'Only value miles tied to required spend');
+assert.equal(run('pointsWelcomeBonus(reviewOffer)'),100000,'Raw point counts use the catalog bonus field');
+
+context.reviewOffer={...base,unit:'Future airline miles + cash credit',tags:['airline'],bonus:50000,
+  pointsEarnCurrency:'ur',bonusCashExtra:50,spend:1000,offerNote:'Includes a cash credit'};
+assert.equal(run('offerEstimatedSubValue(reviewOffer)'),null);
+assert.equal(run('subReturnRange(reviewOffer)'),null);
+assert.equal(run('cashWelcomeValue(reviewOffer)'),50);
+assert.equal(run('offerCashValue(reviewOffer)'),50);
+assert.match(run('bonusValueText(reviewOffer)'),/Estimated point value:<\/b> Unavailable/);
+assert.match(run('bonusValueText(reviewOffer)'),/Additional fixed cash:<\/b> \$50/);
+assert.doesNotMatch(run('bonusValueText(reviewOffer)'),/\$50,000|\$0\b/);
+assert.equal(run('pointsWelcomeBonus(reviewOffer)'),50000);
+context.unknownAirline=context.reviewOffer;
+context.noBonus={...base,bonus:0,spend:0};
+assert.equal(run('offerEstimatedSubValue(noBonus)'),0);
+assert.equal(run('subReturnRange(noBonus)'),null);
+assert.equal(run(`primaryBonusCandidates([
+  {offer:unknownAirline,fit:{score:0}},
+  {offer:noBonus,fit:{score:0}}
+],'estimatedBonus')[0].offer`),context.noBonus,'An unknown value sorts after a known zero');
+context.reviewOffer={...base,spend:1000,pointsEarnCurrency:undefined};
+assert.equal(run('offerEstimatedSubValue(reviewOffer)'),200);
+assert.equal(run('subReturnRange(reviewOffer).mid'),20);
+assert.match(run('subReturnText(reviewOffer)'),/Cash bonus return on required spend/);
+for(const spend of [0,null,-1,Infinity]){
+  context.reviewOffer={...splitUnited,spend};
+  assert.equal(run('subReturnRange(reviewOffer)'),null);
+}
+
+run(`data.profile={cardPath:'either',interests:['hist'],subInterests:{},relationships:{},feePref:'any',
+  subSpendPref:'10000plus',ownedCardMode:'include',simpleGoal:'bonus',refineRank:'overall'}`);
+assert.equal(run(`refinementCandidates().filter(({offer})=>offer.tags.includes('airline')).length`),23);
+assert.equal(run('bonusEstimateBasis()'),'low','Use the conservative endpoint by default');
+assert.equal(run(`refinementCandidates().find(({offer})=>offer.tags.includes('airline')).offer.id`),8007);
+fields.simpleBonusRank.value='estimatedBonus';
+run('data.profile.reduceMotion=true;finishSimpleSearch()');
+assert.equal(run('primaryBonusRank()'),'estimatedBonus');
+assert.match(run('apply()'),/Low estimate \(conservative\)/);
+assert.match(run('apply()'),/value="low" selected/);
+const getCandidateIds=()=>Array.from(run('refinementCandidates()'),({offer})=>offer.id);
+const southwestPriority=8007, unitedBusiness=7010;
+const lowValueRanks=getCandidateIds();
+assert(lowValueRanks.indexOf(southwestPriority)<lowValueRanks.indexOf(unitedBusiness));
+const previousQuerySelector=context.document.querySelector;
+let estimateBasisFocused=false;
+context.document.querySelector=selector=>selector==='#bonusEstimateBasis'
+  ?{focus(){estimateBasisFocused=true;}}:previousQuerySelector(selector);
+run("setBonusEstimateBasis('high')");
+assert.equal(estimateBasisFocused,true,'Keep focus on the estimate selector after re-ranking');
+context.document.querySelector=previousQuerySelector;
+assert.equal(run("JSON.parse(localStorage.getItem('cardpilotData')).profile.bonusEstimateBasis"),'high');
+assert.match(run('apply()'),/value="high" selected/);
+const highValueRanks=getCandidateIds();
+assert(highValueRanks.indexOf(unitedBusiness)<highValueRanks.indexOf(southwestPriority));
+for(const basis of ['low','high']){
+  run(`data.profile.bonusEstimateBasis='${basis}';data.profile.refineRank='overall'`);
+  const values=run(`refinementCandidates().map(({offer})=>offerEstimatedSubValue(offer,'${basis}')??-1)`);
+  assert(values.every((value,i)=>i===0||values[i-1]>=value),`Dollar order uses the ${basis} estimate`);
+  run("data.profile.refineRank='efficiency'");
+  const returns=run(`refinementCandidates().map(({offer})=>subReturnRange(offer)?.${basis}??-1)`);
+  assert(returns.every((value,i)=>i===0||returns[i-1]>=value),`Efficiency order uses the ${basis} estimate`);
+}
+run("data.profile.bonusEstimateBasis='low';data.profile.refineRank='efficiency'");
+assert.equal(run('refinementCandidates()[0].offer.id'),8005);
+assert.equal(run(`refinementCandidates().filter(({offer})=>offer.tags.includes('airline')).length`),23);
+run('simpleStep=0');
+assert.match(run('apply()'),/Best welcome bonus value per dollar spent/);
+assert.match(run('apply()'),/Estimated bonus value:<\/b> \$1,000–\$1,120/);
+assert.match(run('apply()'),/Estimated bonus return:<\/b> 100\.0%–112\.0%/);
+run("data.profile.refineRank='overall';data.profile.simpleBonusRank='cashBonus'");
+assert.equal(run(`refinementCandidates().some(({offer})=>offer.tags.includes('airline'))`),false);
+run("data.profile.simpleBonusRank='pointsBonus'");
+assert.equal(run(`refinementCandidates().filter(({offer})=>offer.tags.includes('airline')).length`),23);
+for(const bonusRank of ['cashBonus','pointsBonus']){
+  run(`data.profile.simpleBonusRank='${bonusRank}';data.profile.bonusEstimateBasis='low'`);
+  const lowIds=getCandidateIds();
+  assert.doesNotMatch(run('apply()'),/id="bonusEstimateBasis"/);
+  run("data.profile.bonusEstimateBasis='high'");
+  assert.deepEqual(getCandidateIds(),lowIds,`Selected estimate does not change the ${bonusRank} ranking`);
+}
+console.log('Airline valuation and low/high welcome-bonus ranking checks passed for all 23 cards.');

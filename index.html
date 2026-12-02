@@ -845,7 +845,7 @@ function pathwayOffers(){
   return arr;
 }
 function setCardPath(p){data.profile.cardPath=p;data.profile.businessFirst=p!=='personal';save();showView('applyView')}
-const VALUATION_LAST_UPDATED='2026-09-22';
+const AIRLINE_VALUATIONS_REVIEWED='2026-12-01';
 const POINT_VALUATIONS={
   bofa:{label:'Bank of America points',low:1.00,high:1.00,source:'Bank of America redemption value'},
   hyatt:{label:'World of Hyatt',low:1.50,high:1.65,source:'Frequent Miler / TPG'},
@@ -861,8 +861,34 @@ const POINT_VALUATIONS={
   capitalone:{label:'Capital One miles',low:1.55,high:1.85,source:'Cardimize range / TPG upper reference'},
   wells:{label:'Wells Fargo Rewards',low:1.50,high:1.75,source:'Cardimize range / TPG upper reference'},
   atmos:{label:'Atmos Rewards points',low:1.25,high:1.50,source:'Cardimize estimated travel-redemption range'},
-  united:{label:'United MileagePlus miles',low:1.20,high:1.45,source:'Cardimize estimated travel-redemption range'}
+  united:{label:'United MileagePlus miles',low:1.20,high:1.45,source:'Cardimize estimated travel-redemption range'},
+  southwest:{label:'Southwest Rapid Rewards points',low:1.25,high:1.40,source:'The Points Guy / NerdWallet'},
+  aadvantage:{label:'American AAdvantage miles',low:1.30,high:1.45,source:'Frequent Miler / The Points Guy'},
+  avios:{label:'Avios',low:1.00,high:1.20,source:'Frequent Miler / NerdWallet'},
+  aeroplan:{label:'Air Canada Aeroplan points',low:1.00,high:1.25,source:'NerdWallet / Frequent Miler'},
+  'flying blue':{label:'Air France–KLM Flying Blue miles',low:0.90,high:1.15,source:'NerdWallet / Frequent Miler'}
 };
+const AIRLINE_WELCOME_CURRENCIES={
+  'rapid rewards points':'southwest',
+  'southwest rapid rewards points':'southwest',
+  'united miles':'united',
+  'united mileageplus miles':'united',
+  'atmos points':'atmos',
+  'atmos rewards points':'atmos',
+  'aadvantage miles':'aadvantage',
+  'avios':'avios',
+  'aeroplan points':'aeroplan',
+  'flying blue miles':'flying blue'
+};
+function airlineWelcomeCurrency(o){
+  // The catalog's unit names the numeric reward before any separately described perk.
+  const unit=String(o.unit||'').split('+',1)[0].trim().toLowerCase();
+  return Object.hasOwn(AIRLINE_WELCOME_CURRENCIES,unit)?AIRLINE_WELCOME_CURRENCIES[unit]:null;
+}
+function hasUnmappedAirlineBonus(o){
+  const unit=String(o.unit||'').toLowerCase();
+  return Number(o.bonus)>0&&offerTags(o).airline&&(pointsWelcomeBonus(o)>0||!unit.includes('cash'));
+}
 function pointCurrency(o){
   if(o&&o.pointsEarnCurrency&&POINT_VALUATIONS[o.pointsEarnCurrency])return o.pointsEarnCurrency;
   const unit=String(o.unit||'').toLowerCase();
@@ -893,6 +919,7 @@ function pointCurrency(o){
 }
 function cashRedemptionInfo(o){
   if(o.bonusRestricted||o.bonusIsCertificate)return {kind:'none',cpp:0,label:'Restricted reward; not cash back'};
+  if(airlineWelcomeCurrency(o)||hasUnmappedAirlineBonus(o))return {kind:'none',cpp:0,label:'Airline points or miles'};
   const tags=offerTags(o), cur=pointCurrency(o), unit=String(o.unit||'').toLowerCase(), name=String(o.name||'').toLowerCase();
   if(tags.cash||unit.includes('cash'))return {kind:'cash',cpp:1,label:'True cash back'};
   // Cash redemption value is intentionally separate from travel-point valuation.
@@ -916,7 +943,7 @@ function cashWelcomeValue(o){
   const x=cashRedemptionInfo(o), bonus=Number(o.bonus||0), extra=Number(o.bonusCashExtra||0);
   if(!bonus&&!extra)return 0;
   const unit=String(o.unit||'').toLowerCase();
-  if(unit.includes('cash'))return bonus+extra;
+  if(x.kind==='cash'&&unit.includes('cash'))return bonus+extra;
   if(x.cpp>0)return Math.round(bonus*x.cpp/100)+extra;
   return extra;
 }
@@ -927,10 +954,12 @@ function cashRewardText(o){
   const mode=x.kind==='cash'?'true cash-back rewards':x.kind==='equivalent'?`points readily redeemable at about ${pct}¢ each`:`points redeemable for cash at about ${pct}¢ each`;
   return `<div class="small" style="margin-top:6px;color:#0b6b3a"><b>Cash-back treatment:</b> ${mode}. Cardimize uses cash redemption value—not travel valuation—for this recommendation.</div>`;
 }
-function bonusValueRange(o){
+function bonusValueRange(o,amount=o.bonus){
   if(o.bonusIsCertificate||o.bonusRestricted)return null;
-  const cur=pointCurrency(o), pts=Number(o.bonus||0);
-  if(!cur||!pts||!POINT_VALUATIONS[cur])return null;
+  const airline=airlineWelcomeCurrency(o);
+  const cur=airline||(hasUnmappedAirlineBonus(o)?null:pointCurrency(o));
+  const pts=Number(amount);
+  if(!cur||!Number.isFinite(pts)||pts<=0)return null;
   const v=POINT_VALUATIONS[cur];
   const low=Math.round(pts*v.low/100), high=Math.round(pts*v.high/100);
   return {currency:cur,label:v.label,cppLow:v.low,cppHigh:v.high,low,high,mid:(low+high)/2,source:v.source};
@@ -940,6 +969,11 @@ function bonusValueText(o){
   const v=bonusValueRange(o);
   const unit=String(o.unit||'').toLowerCase();
   if(!v){
+    if(!o.bonusIsCertificate&&hasUnmappedAirlineBonus(o)){
+      const extraCash=Number(o.bonusCashExtra||0);
+      return '<div class="small" style="margin-top:5px"><b>Estimated point value:</b> Unavailable</div>'
+        +(extraCash?`<div class="small" style="margin-top:2px"><b>Additional fixed cash:</b> ${fmt(extraCash)}</div>`:'');
+    }
     if(Number(o.bonus||0)>0 && unit.includes('cash')){
       const cash=Number(o.bonus||0);
       const isTransferableInk = o.issuer==='Chase' && /Ink Business (Unlimited|Cash)/i.test(String(o.name||'')) && (o.tags||[]).includes('ultimate rewards');
@@ -1114,7 +1148,7 @@ function perksHTML(o){
   return `<div style="margin-top:9px"><div class="small"><b>Key card perks</b></div>${perks.map(p=>`<div class="small" style="margin-top:4px;color:#157347">✓ ${p}</div>`).join('')}</div>`;
 }
 function valuationInfoHTML(){
-  return `<details class="card" style="margin-top:14px"><summary><b>How Cardimize values points</b></summary><div class="small" style="margin-top:9px"><b>Estimated values only.</b> Point and mile values are estimates based on typical redemption values and can vary significantly depending on how, when, and where you redeem. They are not cash values or guaranteed redemption rates. When Cash back is selected, Cardimize instead uses the reward's cash redemption value and does not substitute a higher travel valuation.</div><div class="small" style="margin-top:8px">Cardimize uses valuation ranges rather than a single fixed value. Current ranges include Bank of America points, Hyatt, Marriott, Hilton, IHG, Wyndham, Choice, Bilt, Chase Ultimate Rewards, Amex Membership Rewards, Citi ThankYou, Capital One miles, and Wells Fargo Rewards.</div><div class="small" style="margin-top:8px">Sources include current independent valuation references such as Frequent Miler and The Points Guy where available. <b>Last updated ${VALUATION_LAST_UPDATED}.</b></div><div class="small" style="margin-top:8px">Free-night certificates and other non-point perks are shown separately because their value depends heavily on the specific redemption.</div></details>`;
+  return `<details class="card" style="margin-top:14px"><summary><b>How Cardimize values points</b></summary><div class="small" style="margin-top:9px"><b>Estimated values only.</b> Point and mile estimates reflect typical travel redemptions. The amount you get varies by booking. For estimated welcome-bonus and spend-return rankings, choose the low or high end of the range. When Cash back is selected, Cardimize instead uses the reward's cash redemption value and does not substitute a higher travel valuation.</div><div class="small" style="margin-top:8px">Cardimize uses valuation ranges rather than a single fixed value. Current ranges include Bank of America points, Hyatt, Marriott, Hilton, IHG, Wyndham, Choice, Bilt, Chase Ultimate Rewards, Amex Membership Rewards, Citi ThankYou, Capital One miles, and Wells Fargo Rewards, plus Atmos, United MileagePlus, Southwest Rapid Rewards, AAdvantage, Avios, Aeroplan, and Flying Blue.</div><div class="small" style="margin-top:8px">Airline ranges reviewed ${AIRLINE_VALUATIONS_REVIEWED}. References include <a href="https://www.nerdwallet.com/travel/learn/airline-miles-and-hotel-points-valuations" target="_blank" rel="noopener noreferrer">NerdWallet</a>, <a href="https://frequentmiler.com/reasonable-redemption-values-rrvs/" target="_blank" rel="noopener noreferrer">Frequent Miler</a>, and <a href="https://thepointsguy.com/loyalty-programs/monthly-valuations?mod=article_inline" target="_blank" rel="noopener noreferrer">The Points Guy</a>.</div><div class="small" style="margin-top:8px">Free-night certificates and other non-point perks are shown separately because their value depends heavily on the specific redemption.</div></details>`;
 }
 function feeRule(o){const p=data.profile.feePref||'any',af=Number(o.af||0);const limits={0:0,none:0,95:95,250:250,550:550,895:895};if(Object.prototype.hasOwnProperty.call(limits,p)&&af>limits[p])return {blocked:true,msg:`The annual fee exceeds your ${limits[p]===0?'$0':'$'+limits[p]} maximum.`};return {blocked:false,msg:''}}
 function benefitIsActive(benefit){return !benefit.redeemed&&daysTo(benefit.expires)>=0}
@@ -1385,7 +1419,7 @@ function rankedOffers(){
         const av=cashWelcomeValue(a.offer), bv=cashWelcomeValue(b.offer);
         if(bv!==av)return bv-av;
       }else if(!pointsOnly){
-        const av=offerEstimatedSubValue(a.offer), bv=offerEstimatedSubValue(b.offer);
+        const av=offerEstimatedSubValue(a.offer)??-1, bv=offerEstimatedSubValue(b.offer)??-1;
         if(bv!==av)return bv-av;
       }
       const aspend=Number(a.offer.spend ?? Infinity), bSpend=Number(b.offer.spend ?? Infinity);
@@ -1442,7 +1476,7 @@ function relationshipsPage(){const r=data.profile.relationships||{};return `<div
 function offerCashValue(o){
   if(o.bonusRestricted||o.bonusIsCertificate)return Number(o.bonusCashExtra||0);
   const unit=String(o.unit||'').toLowerCase();
-  const isPointOffer=!!pointCurrency(o);
+  const isPointOffer=airlineWelcomeCurrency(o)||hasUnmappedAirlineBonus(o)||pointCurrency(o);
   const fixedCash=(!isPointOffer && unit.includes('cash')) ? Number(o.bonus||0) : 0;
   return fixedCash + Number(o.bonusCashExtra||0);
 }
@@ -1456,33 +1490,39 @@ function pointsWelcomeBonus(o){
   const unit=String(o.unit||'').trim();
   return /\b(points?|miles?|avios|worldpoints|wells fargo rewards)\b/i.test(unit) ? Number(o.bonus||0) : 0;
 }
-function offerEstimatedSubValue(o){
-  if(o.bonusRestricted||o.bonusIsCertificate)return Number(o.bonusCashExtra||0);
-  const unit=String(o.unit||'').toLowerCase();
-  const v=bonusValueRange(o);
-  const fixedCash=(!v && unit.includes('cash')) ? Number(o.bonus||0) : 0;
+function welcomeBonusValues(o,amount=o.bonus){
   const extraCash=Number(o.bonusCashExtra||0);
-  const pointsMid=v?Number(v.mid||0):0;
-  return fixedCash + extraCash + pointsMid;
+  if(o.bonusRestricted||o.bonusIsCertificate)return {low:extraCash,high:extraCash,estimated:false};
+  const pointValue=bonusValueRange(o,amount);
+  if(pointValue)return {low:pointValue.low+extraCash,high:pointValue.high+extraCash,estimated:true};
+  if(Number(amount)>0&&hasUnmappedAirlineBonus(o))return null;
+  const fixedCash=String(o.unit||'').toLowerCase().includes('cash')?Number(amount||0):0;
+  return {low:fixedCash+extraCash,high:fixedCash+extraCash,estimated:false};
+}
+function offerEstimatedSubValue(o,basis='mid'){
+  const value=welcomeBonusValues(o);
+  if(!value)return null;
+  return basis==='mid'?(value.low+value.high)/2:value[basis];
 }
 function subReturnRange(o){
   if(o.bonusRestricted||o.bonusIsCertificate)return null;
-  const spend=Number(o.spend||0);
-  if(!spend)return null;
-  const unit=String(o.unit||'').toLowerCase();
-  const v=bonusValueRange(o);
-  const fixedCash=(!v && unit.includes('cash')) ? Number(o.bonus||0) : 0;
-  const extraCash=Number(o.bonusCashExtra||0);
-  const lowValue=fixedCash+extraCash+(v?Number(v.low||0):0);
-  const highValue=fixedCash+extraCash+(v?Number(v.high||0):0);
-  if(!lowValue&&!highValue)return null;
-  return {low:lowValue/spend*100,high:highValue/spend*100,mid:((lowValue+highValue)/2)/spend*100,lowValue,highValue};
+  const spend=Number(o.spend);
+  if(!Number.isFinite(spend)||spend<=0)return null;
+  const value=welcomeBonusValues(o,o.spendQualifiedBonus??o.bonus);
+  if(!value||(!value.low&&!value.high))return null;
+  const {low,high,estimated}=value;
+  return {low:low/spend*100,high:high/spend*100,mid:((low+high)/2)/spend*100,lowValue:low,highValue:high,estimated};
+}
+function subReturnPercent(r){
+  const low=r.low.toFixed(1), high=r.high.toFixed(1);
+  return low===high?`${low}%`:`${low}%–${high}%`;
 }
 function subReturnText(o){
   const r=subReturnRange(o);
   if(!r)return '';
-  const pct=Math.abs(r.low-r.high)<0.05?`${r.low.toFixed(1)}%`:`${r.low.toFixed(1)}%–${r.high.toFixed(1)}%`;
-  return `<div class="small" style="margin-top:5px;color:#365d96"><b>sign-up bonus return on required spend:</b> ${pct}</div><div class="small" style="margin-top:2px;color:#667085">Bonus value ÷ required spend. Excludes rewards earned from the purchases themselves, annual fee, credits, and other card benefits.</div>`;
+  const pct=subReturnPercent(r);
+  const label=r.estimated?'Estimated bonus return on required spend':'Cash bonus return on required spend';
+  return `<div class="small" style="margin-top:5px;color:#365d96"><b>${label}:</b> ${pct}</div><div class="small" style="margin-top:2px;color:#667085">Value of the bonus tied to this spending requirement ÷ required spend. Excludes purchase rewards, annual fees, and ongoing benefits.</div>`;
 }
 function refinementRewardFocus(){
   const ints=data.profile.interests||[];
@@ -1498,14 +1538,28 @@ function pointCatchAllMid(o){
   return ((x.estimatedLow??x.rate)+(x.estimatedHigh??x.rate))/2;
 }
 function pointCategoryMid(o){return bestPointCategory(o)?.estimatedMid||0}
+const welcomeBonusRankLabels={
+  cashBonus:'Highest cash welcome bonus',
+  pointsBonus:'Highest point bonus',
+  estimatedBonus:'Highest estimated welcome bonus value'
+};
+function bonusEstimateBasis(){
+  return data.profile.bonusEstimateBasis==='high'?'high':'low';
+}
+function setBonusEstimateBasis(basis){
+  data.profile.bonusEstimateBasis=basis==='high'?'high':'low';
+  save();
+  $('#bonusEstimateBasis')?.focus({preventScroll:true});
+}
 function primaryBonusRank(){
   if(data.profile.simpleGoal!=='bonus')return null;
-  return data.profile.simpleBonusRank?simpleBonusRank():'bonus';
+  return data.profile.simpleBonusRank?simpleBonusRank():'estimatedBonus';
 }
 function primaryBonusCandidates(pool, rank){
-  if(rank==='bonus'){
-    return pool.sort((a,b)=>offerEstimatedSubValue(b.offer)-offerEstimatedSubValue(a.offer)
-      ||(subReturnRange(b.offer)?.mid??-1)-(subReturnRange(a.offer)?.mid??-1)
+  if(rank==='estimatedBonus'){
+    const basis=bonusEstimateBasis();
+    return pool.sort((a,b)=>(offerEstimatedSubValue(b.offer,basis)??-1)-(offerEstimatedSubValue(a.offer,basis)??-1)
+      ||(subReturnRange(b.offer)?.[basis]??-1)-(subReturnRange(a.offer)?.[basis]??-1)
       ||Number(a.offer.spend??Infinity)-Number(b.offer.spend??Infinity)||b.fit.score-a.fit.score);
   }
   const amount=rank==='cashBonus'?fixedCashWelcomeBonus:pointsWelcomeBonus;
@@ -1542,7 +1596,8 @@ function refinementCandidates(){
       .sort((a,b)=>historicalHighInfo(b.offer).ratio-historicalHighInfo(a.offer).ratio);
   }
   if(rank==='efficiency'){
-    return pool.sort((a,b)=>(subReturnRange(b.offer)?.mid??-1)-(subReturnRange(a.offer)?.mid??-1));
+    const basis=bonusEstimateBasis();
+    return pool.sort((a,b)=>(subReturnRange(b.offer)?.[basis]??-1)-(subReturnRange(a.offer)?.[basis]??-1));
   }
   if(rank==='rewards'||rank==='categoryRewards'){
     const focus=refinementRewardFocus();
@@ -2000,11 +2055,14 @@ function home(){
   ${[['cash','💵','Earn more cash back','Because “thanks for your purchase” isn’t a reward.'],['travel','✈️','Help pay for travel','Your grocery bill could use a side hustle. Preferably airfare.'],['bonus','🎉','Go big on the welcome bonus','Make the bank roll out the red carpet—in cash or points. Meet the spending requirement. Collect your welcome bonus.']].map(([key,icon,title,sub])=>`<button class="goal-card" onclick="chooseSimpleGoal('${key}')"><span class="goal-icon" aria-hidden="true">${icon}</span><span><b>${title}</b><small>${sub}</small></span><span class="goal-arrow" aria-hidden="true">›</span></button>`).join('')}</div>
   <div class="calm-footer">Card math. With a pulse.<br><span>Preferences stay on this device.</span></div><button class="text-link" onclick="browseCards()">Just here to window-shop? Browse cards →</button></div>`;
 }
-function simpleBonusRank(){return data.profile.simpleBonusRank==='pointsBonus'?'pointsBonus':'cashBonus';}
+function simpleBonusRank(){
+  const rank=data.profile.simpleBonusRank;
+  return Object.hasOwn(welcomeBonusRankLabels,rank)?rank:'cashBonus';
+}
 function simpleBonusRankHTML(){
   if(data.profile.simpleGoal!=='bonus')return '';
   const selected=simpleBonusRank();
-  return `<label for="simpleBonusRank">Welcome bonus ranking</label><select id="simpleBonusRank" onchange="data.profile.simpleBonusRank=this.value;save()">${['cashBonus','pointsBonus'].map(rank=>`<option value="${rank}"${rank===selected?' selected':''}>${rank==='cashBonus'?'Highest cash welcome bonus':'Highest point bonus'}</option>`).join('')}</select>`;
+  return `<label for="simpleBonusRank">Welcome bonus ranking</label><select id="simpleBonusRank" onchange="data.profile.simpleBonusRank=this.value;save()">${Object.entries(welcomeBonusRankLabels).map(([rank,label])=>`<option value="${rank}"${rank===selected?' selected':''}>${label}</option>`).join('')}</select>`;
 }
 function simpleWizard(){
   const step=simpleStep===1?2:3;
@@ -2018,11 +2076,34 @@ function earningPreview(o){
   const text=c?(c.kind==='first-year-match'?`${c.statedRate}% in ${c.category}, plus first-year match`:c.note):flat?`${flat.effective}% cash back on eligible general purchases`:'';
   return text?`<div class="earning-preview">${htmlSafe(text)}<small>Activation, spending caps or other limits may apply. See offer details.</small></div>`:'';
 }
+function showsBonusEstimates(){
+  const rank=nextPriority();
+  return rank==='efficiency'||(rank==='overall'&&primaryBonusRank()==='estimatedBonus');
+}
+function bonusEstimateBasisHTML(){
+  const basis=bonusEstimateBasis();
+  return `<div class="field"><label for="bonusEstimateBasis">Rank estimates by</label>
+    <select id="bonusEstimateBasis" class="input" onchange="setBonusEstimateBasis(this.value)">
+      <option value="low"${basis==='low'?' selected':''}>Low estimate (conservative)</option>
+      <option value="high"${basis==='high'?' selected':''}>High estimate</option>
+    </select></div>`;
+}
+function rankedBonusEstimateHTML(o){
+  const value=welcomeBonusValues(o);
+  if(!value)return '<div class="small"><b>Estimated point value:</b> Unavailable</div>';
+  const {low,high,estimated}=value;
+  const dollars=low===high?fmt(low):`${fmt(low)}–${fmt(high)}`;
+  const label=estimated?'Estimated bonus value':'Fixed cash bonus';
+  const roi=nextPriority()==='efficiency'?subReturnRange(o):null;
+  const returnLabel=estimated?'Estimated bonus return':'Cash bonus return';
+  const returnText=roi?`<div class="small"><b>${returnLabel}:</b> ${subReturnPercent(roi)}</div>`:'';
+  return high?`<div class="small"><b>${label}:</b> ${dollars}</div>${returnText}`:'';
+}
 function calmOfferCard(x,rank=0,showReason=false){
   const o=x.offer,fit=x.fit||offerFit(o),checked=!offerDataQuality(o).needsReview;
   const reason=fit.reasons?.find(r=>!r.includes('5/24'))||(showReason?fit.label:'Matches the goals and limits in your search.');
   const caution=fit.cautions?.[0];
-  return `<article class="calm-offer ${rank===1?'best-offer':''}">${rank?`<div class="offer-eyebrow">${rank===1?'THE FRONT-RUNNER':`ALSO IN THE RUNNING · ${rank}`}</div>`:''}<div class="issuer-label">${htmlSafe(o.issuer)} · ${htmlSafe(o.type)}</div><h3>${htmlSafe(o.name)}</h3>${!checked?'<div class="pending-label">Offer needs verification</div>':''}<div class="offer-reward">${htmlSafe(friendlyOfferLabel(o))}</div>${checked?offerVisualBadgesHTML(o):''}${earningPreview(o)}<div class="offer-metrics"><div><span>To earn the bonus</span><b>${htmlSafe(o.spend===0?'No minimum purchase amount':currentSpendLabel(o))}</b></div><div><span>Annual fee</span><b>${annualFeeLabel(o)}</b></div></div>${(rank||showReason)?`<p class="fit-line">${htmlSafe(reason)}</p>`:''}${caution?`<p class="essential-caution">${htmlSafe(caution)}</p>`:''}<div class="calm-card-actions">${saveCardButtonHTML(o)}<button class="btn secondary" onclick="showView('savedCardsView')">Compare saved</button></div>
+  return `<article class="calm-offer ${rank===1?'best-offer':''}">${rank?`<div class="offer-eyebrow">${rank===1?'THE FRONT-RUNNER':`ALSO IN THE RUNNING · ${rank}`}</div>`:''}<div class="issuer-label">${htmlSafe(o.issuer)} · ${htmlSafe(o.type)}</div><h3>${htmlSafe(o.name)}</h3>${!checked?'<div class="pending-label">Offer needs verification</div>':''}<div class="offer-reward">${htmlSafe(friendlyOfferLabel(o))}</div>${rank&&showsBonusEstimates()?rankedBonusEstimateHTML(o):''}${checked?offerVisualBadgesHTML(o):''}${earningPreview(o)}<div class="offer-metrics"><div><span>To earn the bonus</span><b>${htmlSafe(o.spend===0?'No minimum purchase amount':currentSpendLabel(o))}</b></div><div><span>Annual fee</span><b>${annualFeeLabel(o)}</b></div></div>${(rank||showReason)?`<p class="fit-line">${htmlSafe(reason)}</p>`:''}${caution?`<p class="essential-caution">${htmlSafe(caution)}</p>`:''}<div class="calm-card-actions">${saveCardButtonHTML(o)}<button class="btn secondary" onclick="showView('savedCardsView')">Compare saved</button></div>
   ${o.status==='closed-new'?'':issuerLinkHTML(o)}
   <details class="calm-details"><summary>Offer details</summary><div class="detail-body">${bonusValueText(o)}${subReturnText(o)}${cashPromoText(o)}${categoryCashBackText(o)}${pointEarningText(o)}${catchAllCashText(o)}${personalReportingWarningHTML(o)}${perksHTML(o)}${lifestyleGuidanceHTML(o)}${bofaOngoingText(o)}${bonusEligibilityText(o)}${rank?five24AfterApprovalHTML(o):''}<p class="small">${htmlSafe(o.offerNote||'')}</p><p class="small">${htmlSafe(historicalOfferText(o))}</p>${cardHistoryActionsHTML(o)}<p class="small">${checked?'Checked '+htmlSafe(o.verifiedDate):'Terms need verification'} · Confirm the offer and eligibility with the issuer.</p></div></details></article>`;
 }
@@ -2034,7 +2115,7 @@ function apply(){
   const rank=nextPriority();
   const bonusRank=primaryBonusRank();
   const pool=refinementCandidates();
-  return `<div class="results-heading"><div class="preview-tag">THE SHORTLIST. FINALLY.</div><h2>A shorter list.<br>You’re welcome.</h2><p>${htmlSafe(pathLabel())} · ${htmlSafe(feePrefLabel())}</p>${rank!=='overall'?`<p>${nextPriorityLabels[rank]}</p>`:bonusRank==='cashBonus'?'<p>Ranked by fixed cash welcome bonus before annual fees.</p>':bonusRank==='pointsBonus'?'<p>Ranked by the number of points or miles. Redemption values vary by program.</p>':''}<button class="text-link" onclick="changeFindAnswers()">✏️ Change my search</button><button class="text-link" onclick="restartFindFlow()">↻ Start over</button></div>
+  return `<div class="results-heading"><div class="preview-tag">THE SHORTLIST. FINALLY.</div><h2>A shorter list.<br>You’re welcome.</h2><p>${htmlSafe(pathLabel())} · ${htmlSafe(feePrefLabel())}</p>${rank!=='overall'?`<p>${nextPriorityLabels[rank]}</p>`:bonusRank==='cashBonus'?'<p>Ranked by fixed cash welcome bonus before annual fees.</p>':bonusRank==='pointsBonus'?'<p>Ranked by the number of points or miles. Redemption values vary by program.</p>':bonusRank==='estimatedBonus'?'<p>Ranked by welcome bonus value before annual fees.</p>':''}${showsBonusEstimates()?bonusEstimateBasisHTML():''}<button class="text-link" onclick="changeFindAnswers()">✏️ Change my search</button><button class="text-link" onclick="restartFindFlow()">↻ Start over</button></div>
   <div class="list" id="recommendationResults">${pool.length?pool.slice(0,simpleLimit).map((x,i)=>calmOfferCard(x,i+1)).join(''):`<div class="empty-state"><h3>Well, that’s a picky combination.</h3><p>No confirmed offers fit these settings. Try different filters—your budget still gets the final say.</p><button onclick="changeFindAnswers()">Change search</button><button class="btn ghost" onclick="clearRefinement()">Reset fine-tuning</button></div>`}</div>
   ${pool.length>simpleLimit?`<button class="btn ghost more-matches" onclick="simpleLimit+=5;render();showView('applyView',true)">Show next ${Math.min(5,pool.length-simpleLimit)} matches ↓</button>`:''}<p class="quiet-note">Recommendations use available offer terms and your preferences. Approval and welcome-bonus eligibility are determined by the issuer.</p><details class="calm-details"><summary>How estimates work</summary>${valuationInfoHTML().replace(/^<details[^>]*><summary>.*?<\/summary>|<\/details>$/g,'')}</details>
   ${additionalMatchGroupsHTML(pool)}
