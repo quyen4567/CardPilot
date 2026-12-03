@@ -4891,7 +4891,19 @@
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
       "offerReviewDate": "2026-11-16",
-      "confidence": "official-public-source"
+      "confidence": "official-public-source",
+      "pointsCatchAllRate": 1,
+      "pointsCategories": [
+        {
+          "rate": 4,
+          "category": "eligible dining, takeout and delivery",
+          "capNote": "4X on the first $2,000 each quarter, then 1X."
+        },
+        {
+          "rate": 2,
+          "category": "eligible grocery, gas, EV charging and streaming"
+        }
+      ]
     },
     {
       "id": 8603,
@@ -4935,7 +4947,27 @@
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
       "offerReviewDate": "2026-11-16",
-      "confidence": "official-public-source"
+      "confidence": "official-public-source",
+      "pointsCatchAllRate": 1,
+      "pointsCategories": [
+        {
+          "rate": 5,
+          "category": "prepaid hotels and car rentals through the U.S. Bank Travel Center"
+        },
+        {
+          "rate": 4,
+          "category": "eligible travel"
+        },
+        {
+          "rate": 4,
+          "category": "eligible gas and EV charging",
+          "capNote": "4X on the first $1,000 each quarter, then 1X."
+        },
+        {
+          "rate": 2,
+          "category": "eligible dining, streaming and grocery"
+        }
+      ]
     },
     {
       "id": 8604,
@@ -5790,7 +5822,18 @@
       "confidence": "official-public-source",
       "offerExpires": "2027-01-03",
       "histComparable": false,
-      "lastSuccessfulCheck": "2026-12-02T12:26:53.467Z"
+      "lastSuccessfulCheck": "2026-12-02T12:26:53.467Z",
+      "pointsCatchAllRate": 1,
+      "pointsCategories": [
+        {
+          "rate": 4,
+          "category": "eligible travel"
+        },
+        {
+          "rate": 3,
+          "category": "eligible dining"
+        }
+      ]
     },
     {
       "id": 8901,
@@ -5837,7 +5880,18 @@
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/royal-one-credit-card/",
-      "issuerUrlVerified": "2026-11-16"
+      "issuerUrlVerified": "2026-11-16",
+      "pointsCatchAllRate": 1,
+      "pointsCategories": [
+        {
+          "rate": 3,
+          "category": "eligible Royal Caribbean, Celebrity and Silversea purchases"
+        },
+        {
+          "rate": 2,
+          "category": "eligible grocery, gas and EV charging"
+        }
+      ]
     },
     {
       "id": 8902,
@@ -5885,7 +5939,18 @@
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/royal-one-plus-credit-card/",
-      "issuerUrlVerified": "2026-11-16"
+      "issuerUrlVerified": "2026-11-16",
+      "pointsCatchAllRate": 1,
+      "pointsCategories": [
+        {
+          "rate": 4,
+          "category": "eligible Royal Caribbean, Celebrity and Silversea purchases"
+        },
+        {
+          "rate": 2,
+          "category": "eligible airline, hotel, dining, grocery, gas and EV charging"
+        }
+      ]
     },
     {
       "id": 8903,
@@ -5922,15 +5987,26 @@
         "issuerUrl": null
       },
       "offerReviewDate": "2026-11-16",
-      "offerSourceUrl": "https://www.bankofamerica.com/credit-cards/",
+      "offerSourceUrl": "https://www.bankofamerica.com/credit-cards/products/norwegian-cruise-lines-credit-card/",
       "offerSourceCheckedDate": "2026-11-16",
       "monitorExpected": [],
       "spendPeriod": "90 days",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
-      "issuerUrl": "https://www.bankofamerica.com/credit-cards/",
-      "issuerUrlVerified": "2026-11-16"
+      "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/norwegian-cruise-lines-credit-card/",
+      "issuerUrlVerified": "2026-11-16",
+      "pointsCatchAllRate": 1,
+      "pointsCategories": [
+        {
+          "rate": 3,
+          "category": "eligible Norwegian Cruise Line purchases"
+        },
+        {
+          "rate": 2,
+          "category": "eligible air and hotel purchases"
+        }
+      ]
     },
     {
       "id": 8022,

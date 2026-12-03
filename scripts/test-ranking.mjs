@@ -280,3 +280,65 @@ for(const bonusRank of ['cashBonus','pointsBonus']){
   assert.deepEqual(getCandidateIds(),lowIds,`Selected estimate does not change the ${bonusRank} ranking`);
 }
 console.log('Airline valuation and low/high welcome-bonus ranking checks passed for all 23 cards.');
+
+// Issuer-specific redemptions and point multipliers for non-airline programs.
+const expectedNonAirline = new Map([
+  [7504, [562.5, 750, 562.5, 3.75, 5, 'Estimated point value']],
+  [8602, [150, 200, 150, 3, 4, 'Estimated point value']],
+  [8603, [160, 200, 160, 4, 5, 'Estimated point value']],
+  [8809, [500, 500, 500, 4, 4, 'Cash-equivalent value']],
+  [8901, [300, 300, 0, 3, 3, 'Eligible cruise redemption value']],
+  [8902, [600, 600, 0, 4, 4, 'Eligible cruise redemption value']],
+  [8903, [200, 200, 0, 3, 3, 'Eligible cruise redemption value']],
+]);
+for (const [id, [low, high, cash, rateLow, rateHigh, label]] of expectedNonAirline) {
+  const card = context.reviewedCatalog.find(offer => offer.id === id);
+  context.reviewOffer = card;
+  const value = run('welcomeBonusValues(reviewOffer)');
+  assert.deepEqual([value.low, value.high], [low, high], card.name);
+  assert.equal(run('offerEstimatedSubValue(reviewOffer, "low")'), low, card.name);
+  assert.equal(run('offerEstimatedSubValue(reviewOffer, "high")'), high, card.name);
+  const roi = run('subReturnRange(reviewOffer)');
+  assert.deepEqual([roi.low, roi.high], [low / card.spend * 100, high / card.spend * 100], card.name);
+  const category = run('bestPointCategory(reviewOffer)');
+  assert.deepEqual([category.estimatedLow, category.estimatedHigh], [rateLow, rateHigh], card.name);
+  assert.equal(run('pointCatchAllMid(reviewOffer)'), run('pointCatchAllInfo(reviewOffer).estimatedMid'));
+  assert.equal(run('cashWelcomeValue(reviewOffer)'), cash, card.name);
+  assert.equal(run('fixedCashWelcomeBonus(reviewOffer)'), 0, card.name);
+  assert.equal(run('pointsWelcomeBonus(reviewOffer)'), card.bonus, card.name);
+  assert.match(run('bonusValueText(reviewOffer)'), new RegExp(label), card.name);
+  assert.equal(run('welcomeBonusValues(reviewOffer).cruiseValue'), label.includes('cruise'), card.name);
+  assert.equal(run('cashRedemptionInfo(reviewOffer).kind'),
+    id === 8903 ? 'unknown' : id === 8809 ? 'equivalent' : id >= 8900 ? 'none' : 'discounted');
+  if (id === 8903) assert.equal(run('cashRedemptionInfo(reviewOffer).cpp'), null);
+}
+
+context.unknownNonAirline = {...base, id: 9910, name: 'Unpriced points', tags: ['points'],
+  bonus: 10000, unit: 'Unpriced points + cash credit', bonusCashExtra: 50, spend: 3000,
+  pointsCatchAllRate: 5, pointsCategories: [{rate: 9, category: 'eligible travel'}]};
+context.pricedNonAirline = context.reviewedCatalog.find(offer => offer.id === 7504);
+assert.equal(run('offerEstimatedSubValue(unknownNonAirline)'), null);
+assert.equal(run('subReturnRange(unknownNonAirline)'), null);
+assert.equal(run('offerCashValue(unknownNonAirline)'), 50);
+assert.equal(run('pointsWelcomeBonus(unknownNonAirline)'), 10000);
+assert.equal(run('pointCatchAllMid(unknownNonAirline)'), null);
+assert.equal(run('pointCategoryMid(unknownNonAirline)'), null);
+assert.equal(run('bestPointCategory(unknownNonAirline).rate'), 9);
+assert.match(run('pointEarningText(unknownNonAirline)'), /9X.*Dollar-equivalent reward rate unavailable/);
+run(`data.offers=[unknownNonAirline,pricedNonAirline];data.cards=[];
+  data.profile={cardPath:'business',interests:['points'],subInterests:{points:['category']},
+    feePref:'any',subSpendPref:'10000plus',ownedCardMode:'include', simpleGoal:'bonus',
+    simpleBonusRank:'estimatedBonus',refineRank:'categoryRewards'}`);
+assert.equal(run('pointsRateScore(unknownNonAirline).score'), 0);
+assert.equal(run('rankedOffers()[0].offer.id'), 7504);
+assert.equal(run('refinementCandidates()[0].offer.id'), 7504);
+
+const compare = `p=>primaryBonusCandidates(
+  [pricedNonAirline,{...fixtures[0],bonus:650,spend:6000}].map(offer=>({offer,fit:{score:0}})),p
+)[0].offer.id`;
+run("data.profile.bonusEstimateBasis='low'");
+assert.equal(run(`(${compare})('estimatedBonus')`), 1);
+run("data.profile.bonusEstimateBasis='high'");
+assert.equal(run(`(${compare})('estimatedBonus')`), 7504);
+assert.equal(run(`(${compare})('pointsBonus')`), 7504);
+console.log('Non-airline bonus, redemption, ongoing rewards and ranking checks passed for all seven cards.');
