@@ -1099,19 +1099,22 @@ function pointsRateScore(o){
   const score=val>=8?24:val>=6?21:val>=4?18:val>=3?14:val>=2?9:4;
   return {score,reason:`Ongoing points/miles earning: ${label}; Cardimize estimates roughly ${val.toFixed(1)}% reward value at its current midpoint valuation. Raw multipliers are not compared as if every point were worth the same.`};
 }
+function isVariablePublicOffer(o){
+  return !!o && (o.bonusIsUpTo===true || o.offerState==='variable-public' || o.offerType==='public-variable');
+}
 function currentOfferLabel(o){
   const bonus=Number(o.bonus||0), extra=Number(o.bonusCashExtra||0);
   if(bonus>0){
     const lodging=welcomeFreeNightValue(o);
     const freeNights=lodging&&!o.bonusIsCertificate
       ? ` + ${lodging.count} free-night ${lodging.count===1?'award':'awards'}` : '';
-    const main=(o.bonusIsUpTo?'Up to ':'')+bonus.toLocaleString()+' '+(o.unit||'')+freeNights;
+    const main=(isVariablePublicOffer(o)?'Variable — as high as ':'')+bonus.toLocaleString()+' '+(o.unit||'')+freeNights;
     return extra>0 ? `${main} + ${fmt(extra)} ${String(o.issuer||'').toLowerCase()==='bilt'?'Bilt Cash':'cash'}` : main;
   }
   if(o.offerState==='first-year-cashback-match') return /miles/i.test(o.name||'')?'Unlimited first-year miles match':'Unlimited first-year Cashback Match';
   if(o.offerState==='no-standard-public-sub') return 'No sign-up bonus';
   if(o.offerState==='invitation-waitlist') return 'Invitation / waitlist offer';
-  if(o.offerState==='personalized') return 'Personalized / up-to offer';
+  if(o.offerState==='personalized') return 'Personalized / variable offer';
   if(o.offerState==='historical-only') return 'No current public sign-up bonus verified';
   return 'Current public offer not yet verified';
 }
@@ -1155,12 +1158,13 @@ function historicalOfferText(o){
 function historicalHighInfo(o){
   const hist=Number(o.hist||0), current=Number(o.bonus||0);
   const status=String(o.histStatus||'').toLowerCase();
-  const comparable=o.histComparable!==false;
+  const comparable=o.histComparable!==false && !isVariablePublicOffer(o);
   const known=hist>0 && !['research-pending','unknown',''].includes(status);
   const ratio=(known&&current>0)?current/hist:0;
   return {known,comparable,ratio,isHigh:known&&comparable&&ratio>=0.999};
 }
 function currentBonusStrength(o){
+  if(isVariablePublicOffer(o))return false;
   const est=offerEstimatedSubValue(o);
   const h=historicalHighInfo(o);
   // Conservative badge: large absolute current value, or at least 90% of a known high
@@ -1600,11 +1604,13 @@ function welcomeBonusBeforeFreeNights(o,amount){
   return {low:fixedCash+extraCash,high:fixedCash+extraCash,estimated:false};
 }
 function offerEstimatedSubValue(o,basis='mid'){
+  if(isVariablePublicOffer(o))return null;
   const value=welcomeBonusValues(o);
   if(!value)return null;
   return basis==='mid'?(value.low+value.high)/2:value[basis];
 }
 function subReturnRange(o){
+  if(isVariablePublicOffer(o))return null;
   if(o.bonusRestricted||(o.bonusIsCertificate&&!welcomeFreeNightValue(o)))return null;
   const spend=Number(o.spend);
   if(!Number.isFinite(spend)||spend<=0)return null;
