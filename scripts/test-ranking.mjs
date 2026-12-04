@@ -58,12 +58,55 @@ assert.equal(run('data.offers.find(x=>x.id===7201).spend'),40000);
 assert.equal(run('data.offers.find(x=>x.id===7201).maximumCombinedBonus'),300000);
 assert.equal(run('data.offers.find(x=>x.id===7501).spendPeriod'),'180 days','Preserve day-based deadlines without converting to calendar months');
 // Restricted currencies and certificates must not inflate cash or point values.
-for(const id of [8012,8016,8507,8816]){
+for(const id of [8507,8816]){
   context.reviewOffer=context.reviewedCatalog.find(c=>c.id===id);
   assert.equal(run('cashWelcomeValue(reviewOffer)'),0,`Restricted reward ${id} must not be cash`);
   assert.equal(run('bonusValueRange(reviewOffer)'),null);
   assert.equal(run('offerEstimatedSubValue(reviewOffer)'),0);
 }
+// December 3 welcome awards. Read data through the browser ranking functions.
+const hotelOffers=[
+  [8012,0,0,360,960,5000,95,0],
+  [8016,0,0,324,840,3000,95,0],
+  [8109,245,280,365,630,2000,0,70000],
+  [8110,455,520,575,870,3000,150,130000],
+  [7111,525,600,645,950,8000,195,150000],
+];
+for(const [id,beforeLow,beforeHigh,low,high,spend,fee,points] of hotelOffers){
+  context.reviewOffer=context.reviewedCatalog.find(c=>c.id===id);
+  assert.equal(run('offerEstimatedSubValue(reviewOffer,"low")'),low);
+  assert.equal(run('offerEstimatedSubValue(reviewOffer,"high")'),high);
+  assert.equal(run('offerEstimatedSubValue({...reviewOffer,welcomeFreeNights:undefined},"low")'),beforeLow);
+  assert.equal(run('offerEstimatedSubValue({...reviewOffer,welcomeFreeNights:undefined},"high")'),beforeHigh);
+  assert.equal(run('offerEstimatedSubValue({...reviewOffer,welcomeFreeNights:{...reviewOffer.welcomeFreeNights,checkedDate:"2026-10-01"}},"high")'),beforeHigh);
+  assert.equal(run('offerEstimatedSubValue({...reviewOffer,offerExpires:"2026-12-02"},"high")'),beforeHigh);
+  assert.equal(run('offerEstimatedSubValue({...reviewOffer,welcomeFreeNights:{...reviewOffer.welcomeFreeNights,count:1.5}},"high")'),beforeHigh);
+  assert.equal(run('subReturnRange(reviewOffer).low'),low/spend*100);
+  assert.equal(run('subReturnRange(reviewOffer).high'),high/spend*100);
+  assert.equal(run('pointsWelcomeBonus(reviewOffer)'),points);
+  assert.equal(run('fixedCashWelcomeBonus(reviewOffer)'),0);
+  assert.equal(run('cashWelcomeValue(reviewOffer)'),0);
+  assert.match(run('bonusValueText(reviewOffer)'),/Estimated accommodation savings.*expires unused saves \$0/);
+  assert.match(run('rankedBonusEstimateHTML(reviewOffer)'),/After first-year annual fee/);
+  assert(run('rankedBonusEstimateHTML(reviewOffer)').includes(
+    new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(low-fee)));
+}
+context.reviewOffer=context.reviewedCatalog.find(c=>c.id===8110);
+assert.match(run('currentOfferLabel(reviewOffer)'),/130,000 Hilton points \+ 1 free-night award/i);
+assert.equal(run('welcomeBonusValues({...reviewOffer,spendQualifiedBonus:100000},100000).high'),400);
+assert.match(run('netWelcomeBonusText({...reviewOffer,firstYearAnnualFee:0},welcomeBonusValues(reviewOffer))'),/\$575–\$870/);
+assert.equal(run('netWelcomeBonusText({...reviewOffer,af:null},welcomeBonusValues(reviewOffer))'),'');
+assert.equal(run("welcomeFreeNightValue(reviewedCatalog.find(c=>c.id===8111))"),null,'Aspire renewal award must stay out of welcome bonus');
+context.hotelSubset=context.reviewedCatalog.filter(c=>[8012,8016,8109,8110,7111,8014,7006].includes(c.id));
+const idsFor=rank=>run(`primaryBonusCandidates(hotelSubset.map(offer=>({offer,fit:{score:0}})),'${rank}').map(x=>x.offer.id).join()`);
+run("data.profile.bonusEstimateBasis='low'");
+assert.equal(idsFor('estimatedBonus'),'7006,8014,7111,8110,8109,8012,8016');
+run("data.profile.bonusEstimateBasis='high'");
+assert.equal(idsFor('estimatedBonus'),'7006,8012,7111,8110,8014,8016,8109');
+assert.equal(idsFor('pointsBonus'),'7111,8014,8110,8109,7006');
+assert.equal(idsFor('cashBonus'),'');
+delete context.hotelSubset;
+run("delete data.profile.bonusEstimateBasis");
 context.reviewOffer=context.reviewedCatalog.find(c=>c.id===8817);
 assert.equal(run('offerCashValue(reviewOffer)'),0,'Bilt Cash must not be unrestricted cash');
 assert.equal(run('pointCurrency(reviewOffer)'),'bilt','Palladium points remain points');

@@ -1007,6 +1007,16 @@ function bonusValueRange(o,amount=o.bonus){
   return {currency:program?.currency||cur,label:v.label,cppLow:v.low,cppHigh:v.high,low,high,mid:(low+high)/2,source:v.source,program};
 }
 function bonusValueText(o){
+  const lodging=welcomeFreeNightValue(o);
+  const otherRewards=bonusValueWithoutFreeNightsText(o);
+  if(!lodging)return otherRewards;
+  const total=welcomeBonusValues(o);
+  const combined=total&&(!o.bonusIsCertificate||Number(o.bonusCashExtra)>0)
+    ? `<div class="small"><b>Combined estimated welcome bonus:</b> ${bonusDollarRange(total)}</div>` : '';
+  return otherRewards+`<div class="small" style="margin-top:5px"><b>Estimated accommodation savings:</b> ${bonusDollarRange(lodging)} across ${lodging.count} free-night ${lodging.count===1?'award':'awards'}. Any award that expires unused saves $0.</div>
+    <div class="small">${lodging.detail}</div>${combined}${netWelcomeBonusText(o,total)}`;
+}
+function bonusValueWithoutFreeNightsText(o){
   if(o.bonusRestricted)return '<div class="small" style="margin-top:5px">Restricted reward currency; excluded from cash and point-value estimates. See offer terms.</div>';
   const v=bonusValueRange(o);
   const unit=String(o.unit||'').toLowerCase();
@@ -1032,7 +1042,7 @@ function bonusValueText(o){
   const totalRange=totalLow===totalHigh?fmt(totalLow):`${fmt(totalLow)}–${fmt(totalHigh)}`;
   const extraCashLabel=v.currency==='bilt'?'Bilt Cash':'cash';
   const extraCashText=extraCash?`<div class="small" style="margin-top:2px"><b>Additional fixed ${extraCashLabel}:</b> ${fmt(extraCash)}</div><div class="small" style="margin-top:2px;color:#365d96"><b>Estimated total sign-up bonus value:</b> ${totalRange}</div>`:'';
-  const cert=/free night/i.test(String(o.unit||'')+' '+String(o.offerNote||''))?`<div class="small" style="margin-top:2px;color:#667085">Point estimate excludes any free-night certificate; Cardimize values certificates separately from points.</div>`:'';
+  const cert=/free night/i.test(String(o.unit||'')+' '+String(o.offerNote||''))?`<div class="small" style="margin-top:2px;color:#667085">Point estimate covers the points portion of the offer.</div>`:'';
   const bofaPotential=v.currency==='bofa'&&String(o.name||'').toLowerCase().includes('premium rewards elite')?`<div class="small" style="margin-top:2px;color:#365d96"><b>Potential airfare value:</b> up to about ${fmt(Math.round(Number(o.bonus||0)*0.0125))} if points receive the card's current 20% airfare savings when redeemed under eligible terms.</div>`:'';
   if(v.program){
     const label=v.program.cruiseValue?'Eligible cruise redemption value':v.program.fixedCashEquivalent?'Cash-equivalent value':'Estimated point value';
@@ -1092,7 +1102,10 @@ function pointsRateScore(o){
 function currentOfferLabel(o){
   const bonus=Number(o.bonus||0), extra=Number(o.bonusCashExtra||0);
   if(bonus>0){
-    const main=(o.bonusIsUpTo?'Up to ':'')+bonus.toLocaleString()+' '+(o.unit||'');
+    const lodging=welcomeFreeNightValue(o);
+    const freeNights=lodging&&!o.bonusIsCertificate
+      ? ` + ${lodging.count} free-night ${lodging.count===1?'award':'awards'}` : '';
+    const main=(o.bonusIsUpTo?'Up to ':'')+bonus.toLocaleString()+' '+(o.unit||'')+freeNights;
     return extra>0 ? `${main} + ${fmt(extra)} ${String(o.issuer||'').toLowerCase()==='bilt'?'Bilt Cash':'cash'}` : main;
   }
   if(o.offerState==='first-year-cashback-match') return /miles/i.test(o.name||'')?'Unlimited first-year miles match':'Unlimited first-year Cashback Match';
@@ -1202,7 +1215,7 @@ function perksHTML(o){
   return `<div style="margin-top:9px"><div class="small"><b>Key card perks</b></div>${perks.map(p=>`<div class="small" style="margin-top:4px;color:#157347">✓ ${p}</div>`).join('')}</div>`;
 }
 function valuationInfoHTML(){
-  return `<details class="card" style="margin-top:14px"><summary><b>How Cardimize values points</b></summary><div class="small" style="margin-top:9px"><b>Estimated values only.</b> Point and mile estimates reflect typical travel redemptions. The amount you get varies by booking. For estimated welcome-bonus and spend-return rankings, choose the low or high end of the range. When Cash back is selected, Cardimize instead uses the reward's cash redemption value and does not substitute a higher travel valuation.</div><div class="small" style="margin-top:8px">Cardimize uses valuation ranges rather than a single fixed value. Current ranges include Bank of America points, Hyatt, Marriott, Hilton, IHG, Wyndham, Choice, Bilt, Chase Ultimate Rewards, Amex Membership Rewards, Citi ThankYou, Capital One miles, and Wells Fargo Rewards, plus Atmos, United MileagePlus, Southwest Rapid Rewards, AAdvantage, Avios, Aeroplan, and Flying Blue.</div><div class="small" style="margin-top:8px">Airline ranges reviewed ${AIRLINE_VALUATIONS_REVIEWED}. References include <a href="https://www.nerdwallet.com/travel/learn/airline-miles-and-hotel-points-valuations" target="_blank" rel="noopener noreferrer">NerdWallet</a>, <a href="https://frequentmiler.com/reasonable-redemption-values-rrvs/" target="_blank" rel="noopener noreferrer">Frequent Miler</a>, and <a href="https://thepointsguy.com/loyalty-programs/monthly-valuations?mod=article_inline" target="_blank" rel="noopener noreferrer">The Points Guy</a>.</div><div class="small" style="margin-top:8px">Free-night certificates and other non-point perks are shown separately because their value depends heavily on the specific redemption.</div></details>`;
+  return `<details class="card" style="margin-top:14px"><summary><b>How Cardimize values points</b></summary><div class="small" style="margin-top:9px"><b>Estimated values only.</b> Point and mile estimates reflect typical travel redemptions. The amount you get varies by booking. For estimated welcome-bonus and spend-return rankings, choose the low or high end of the range. When Cash back is selected, Cardimize instead uses the reward's cash redemption value and does not substitute a higher travel valuation.</div><div class="small" style="margin-top:8px">Cardimize uses valuation ranges rather than a single fixed value. Current ranges include Bank of America points, Hyatt, Marriott, Hilton, IHG, Wyndham, Choice, Bilt, Chase Ultimate Rewards, Amex Membership Rewards, Citi ThankYou, Capital One miles, and Wells Fargo Rewards, plus Atmos, United MileagePlus, Southwest Rapid Rewards, AAdvantage, Avios, Aeroplan, and Flying Blue.</div><div class="small" style="margin-top:8px">Airline ranges reviewed ${AIRLINE_VALUATIONS_REVIEWED}. References include <a href="https://www.nerdwallet.com/travel/learn/airline-miles-and-hotel-points-valuations" target="_blank" rel="noopener noreferrer">NerdWallet</a>, <a href="https://frequentmiler.com/reasonable-redemption-values-rrvs/" target="_blank" rel="noopener noreferrer">Frequent Miler</a>, and <a href="https://thepointsguy.com/loyalty-programs/monthly-valuations?mod=article_inline" target="_blank" rel="noopener noreferrer">The Points Guy</a>.</div><div class="small" style="margin-top:8px">Verified welcome free-night awards contribute estimated accommodation savings. The low estimate counts 60% of a lower room-savings assumption to allow for awards going unused. The high estimate assumes all awards are used at a higher room-savings assumption. An award that expires unused saves $0. Cash and raw-points rankings use the cash or points in the offer. Annual and spending-based perks outside the welcome offer are excluded.</div></details>`;
 }
 function feeRule(o){const p=data.profile.feePref||'any',af=Number(o.af||0);const limits={0:0,none:0,95:95,250:250,550:550,895:895};if(Object.prototype.hasOwnProperty.call(limits,p)&&af>limits[p])return {blocked:true,msg:`The annual fee exceeds your ${limits[p]===0?'$0':'$'+limits[p]} maximum.`};return {blocked:false,msg:''}}
 function benefitIsActive(benefit){return !benefit.redeemed&&daysTo(benefit.expires)>=0}
@@ -1548,7 +1561,34 @@ function pointsWelcomeBonus(o){
   const unit=String(o.unit||'').trim();
   return /\b(points?|miles?|avios|worldpoints|wells fargo rewards)\b/i.test(unit) ? Number(o.bonus||0) : 0;
 }
+const HOTEL_WELCOME_NIGHT_ESTIMATES={
+  hyattCat1to4:{lowRoomSavings:150,highRoomSavings:240,
+    detail:'Available standard rooms in categories 1–4. Miraval, Hyatt Zilara and Hyatt Ziva are excluded. Complete the stay before the award expires 12 months after issue.'},
+  marriott50k:{lowRoomSavings:180,highRoomSavings:280,
+    detail:'Standard award rooms up to 50,000 points. Add up to 25,000 of your own points per night if needed. Deduct the value of those points and any fees still due when comparing a booking. Awards expire 12 months after issue.'},
+  hiltonStandard:{lowRoomSavings:200,highRoomSavings:350,
+    detail:'Available standard rewards for double occupancy at eligible Hilton hotels. Complete the stay by expiration, 12 months after issue. Call Hilton to redeem.'}
+};
+function welcomeFreeNightValue(o){
+  const award=o.welcomeFreeNights;
+  if(!award||o.bonusRestricted||!Object.hasOwn(HOTEL_WELCOME_NIGHT_ESTIMATES,award.type)
+    ||!Number.isSafeInteger(award.count)||award.count<1
+    ||(o.bonusIsCertificate&&award.count!==Number(o.bonus))
+    ||offerDataQuality(o).needsReview
+    ||offerDataQuality({...o,verifiedDate:award.checkedDate}).needsReview)return null;
+  const {lowRoomSavings,highRoomSavings,detail}=HOTEL_WELCOME_NIGHT_ESTIMATES[award.type];
+  return {count:award.count,low:Math.round(award.count*lowRoomSavings*0.60),
+    high:award.count*highRoomSavings,detail};
+}
 function welcomeBonusValues(o,amount=o.bonus){
+  const base=welcomeBonusBeforeFreeNights(o,amount);
+  if(!base)return null;
+  const lodging=welcomeFreeNightValue(o);
+  // A separate points tier may have a different spend requirement.
+  if(!lodging||Number(amount)!==Number(o.bonus))return base;
+  return {...base,low:base.low+lodging.low,high:base.high+lodging.high,estimated:true,lodging};
+}
+function welcomeBonusBeforeFreeNights(o,amount){
   const extraCash=Number(o.bonusCashExtra||0);
   if(o.bonusRestricted||o.bonusIsCertificate)return {low:extraCash,high:extraCash,estimated:false};
   const pointValue=bonusValueRange(o,amount);
@@ -1565,13 +1605,22 @@ function offerEstimatedSubValue(o,basis='mid'){
   return basis==='mid'?(value.low+value.high)/2:value[basis];
 }
 function subReturnRange(o){
-  if(o.bonusRestricted||o.bonusIsCertificate)return null;
+  if(o.bonusRestricted||(o.bonusIsCertificate&&!welcomeFreeNightValue(o)))return null;
   const spend=Number(o.spend);
   if(!Number.isFinite(spend)||spend<=0)return null;
   const value=welcomeBonusValues(o,o.spendQualifiedBonus??o.bonus);
   if(!value||(!value.low&&!value.high))return null;
   const {low,high,estimated,cruiseValue}=value;
   return {low:low/spend*100,high:high/spend*100,mid:((low+high)/2)/spend*100,lowValue:low,highValue:high,estimated,cruiseValue};
+}
+function bonusDollarRange({low,high}){
+  return low===high?fmt(low):`${fmt(low)}–${fmt(high)}`;
+}
+function netWelcomeBonusText(o,value){
+  const fee=o.firstYearAnnualFee??o.af;
+  if(!value||!Number.isFinite(fee)||fee<0)return '';
+  const net={low:value.low-fee,high:value.high-fee};
+  return `<div class="small"><b>After first-year annual fee:</b> ${bonusDollarRange(net)}</div>`;
 }
 function subReturnPercent(r){
   const low=r.low.toFixed(1), high=r.high.toFixed(1);
@@ -2150,13 +2199,13 @@ function bonusEstimateBasisHTML(){
 function rankedBonusEstimateHTML(o){
   const value=welcomeBonusValues(o);
   if(!value)return '<div class="small"><b>Estimated point value:</b> Unavailable</div>';
-  const {low,high,estimated}=value;
-  const dollars=low===high?fmt(low):`${fmt(low)}–${fmt(high)}`;
-  const label=value.cruiseValue?'Eligible cruise redemption value':value.cashEquivalent?'Cash-equivalent bonus value':estimated?'Estimated bonus value':'Fixed cash bonus';
-  const roi=nextPriority()==='efficiency'?subReturnRange(o):null;
+  const {high,estimated,lodging}=value;
+  const label=lodging?(o.bonusIsCertificate&&!Number(o.bonusCashExtra)?'Estimated accommodation savings':'Estimated bonus value with accommodation savings')
+    :value.cruiseValue?'Eligible cruise redemption value':value.cashEquivalent?'Cash-equivalent bonus value':estimated?'Estimated bonus value':'Fixed cash bonus';
+  const roi=subReturnRange(o);
   const returnLabel=value.cruiseValue?'Cruise bonus return':estimated?'Estimated bonus return':'Cash bonus return';
   const returnText=roi?`<div class="small"><b>${returnLabel}:</b> ${subReturnPercent(roi)}</div>`:'';
-  return high?`<div class="small"><b>${label}:</b> ${dollars}</div>${returnText}`:'';
+  return high?`<div class="small"><b>${label}:</b> ${bonusDollarRange(value)}</div>${returnText}${netWelcomeBonusText(o,value)}`:'';
 }
 function calmOfferCard(x,rank=0,showReason=false){
   const o=x.offer,fit=x.fit||offerFit(o),checked=!offerDataQuality(o).needsReview;

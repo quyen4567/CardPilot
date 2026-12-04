@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026-12-03.1",
-  "generatedAt": "2026-12-03T16:33:24.610Z",
+  "catalogVersion": "2026-12-04.1",
+  "generatedAt": "2026-12-04T05:37:46.616Z",
   "cards": [
     {
       "id": 7001,
@@ -1030,8 +1030,8 @@
       "af": 195,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 150,000 Hilton points; $8,000 qualifying purchases within 6 months; $195 ongoing annual fee. A separate Free Night Reward is included; not counted as unrestricted points or cash. Certificate restrictions apply.",
+      "verifiedDate": "2026-12-03",
+      "offerNote": "Public offer checked 2026-12-03. Hilton and American Express confirmed 150,000 points plus one Free Night Reward after $8,000 in six months. Confirm eligibility and terms when applying.",
       "tags": [
         "hotel",
         "hilton"
@@ -1069,14 +1069,19 @@
         "confirmedCurrentOffer": false
       },
       "monitorExpected": [],
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-03",
       "offerSourceUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-03",
       "spendPeriod": "6 months",
       "offerType": "public-channel-specific",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-03",
       "offerExpires": "2027-01-13",
-      "offerRequirementType": "split"
+      "offerRequirementType": "split",
+      "welcomeFreeNights": {
+        "type": "hiltonStandard",
+        "count": 1,
+        "checkedDate": "2026-12-03"
+      }
     },
     {
       "id": 7201,
@@ -2783,8 +2788,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 4 Category 1–4 Hyatt Free Night Awards; $5,000 qualifying purchases within 3 months; $95 ongoing annual fee. Certificate award count is not unrestricted points; redemption limits and restrictions apply.",
+      "verifiedDate": "2026-12-03",
+      "offerNote": "Public offer checked 2026-12-03. Chase confirmed four Category 1–4 Free Night Awards after $5,000 in three months. Confirm eligibility and terms when applying.",
       "tags": [
         "hotel",
         "hyatt"
@@ -2809,18 +2814,23 @@
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-03",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-03",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-03",
       "confidence": "official-public-source",
       "histComparable": false,
       "offerRequirementType": "certificate",
-      "bonusIsCertificate": true
+      "bonusIsCertificate": true,
+      "welcomeFreeNights": {
+        "type": "hyattCat1to4",
+        "count": 4,
+        "checkedDate": "2026-12-03"
+      }
     },
     {
       "id": 8013,
@@ -2997,8 +3007,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 3 Free Night Awards; $3,000 qualifying purchases within 3 months; $95 ongoing annual fee. Certificate award count is not unrestricted points; redemption limits and restrictions apply. Each Free Night Award is capped at 50,000 points; separate airline credits have additional requirements and are excluded from the numeric bonus.",
+      "verifiedDate": "2026-12-03",
+      "offerNote": "Public offer checked 2026-12-03. Chase confirmed three 50,000-point Free Night Awards after $3,000 in three months. Separate airline credits have additional requirements. Confirm eligibility and terms when applying.",
       "tags": [
         "hotel",
         "marriott"
@@ -3039,18 +3049,23 @@
         "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
       },
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-03",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-03",
       "offerType": "public-channel-specific",
       "offerVerificationMethod": "Manual review of official issuer/partner page",
       "spendPeriod": "3 months",
       "histComparable": false,
       "monitorExpected": [],
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-03",
       "confidence": "official-public-source",
       "offerRequirementType": "certificate",
-      "bonusIsCertificate": true
+      "bonusIsCertificate": true,
+      "welcomeFreeNights": {
+        "type": "marriott50k",
+        "count": 3,
+        "checkedDate": "2026-12-03"
+      }
     },
     {
       "id": 8017,
@@ -3303,8 +3318,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 70,000 Hilton points; $2,000 qualifying purchases within 6 months; $0 ongoing annual fee. A separate Free Night Reward is included; not counted as unrestricted points or cash. Certificate restrictions apply.",
+      "verifiedDate": "2026-12-03",
+      "offerNote": "Public offer checked 2026-12-03. Hilton and American Express confirmed 70,000 points plus one Free Night Reward after $2,000 in six months. Confirm eligibility and terms when applying.",
       "tags": [
         "hotel",
         "hilton"
@@ -3354,16 +3369,21 @@
       },
       "spendPeriod": "6 months",
       "issuerUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-03",
       "offerSourceUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-03",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-03",
       "confidence": "official-public-source",
       "offerExpires": "2027-01-13",
-      "offerRequirementType": "split"
+      "offerRequirementType": "split",
+      "welcomeFreeNights": {
+        "type": "hiltonStandard",
+        "count": 1,
+        "checkedDate": "2026-12-03"
+      }
     },
     {
       "id": 8110,
@@ -3378,8 +3398,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 130,000 Hilton points; $3,000 qualifying purchases within 6 months; $150 ongoing annual fee. A separate Free Night Reward is included; not counted as unrestricted points or cash. Certificate restrictions apply.",
+      "verifiedDate": "2026-12-03",
+      "offerNote": "Public offer checked 2026-12-03. Hilton and American Express confirmed 130,000 points plus one Free Night Reward after $3,000 in six months. Confirm eligibility and terms when applying.",
       "tags": [
         "hotel",
         "hilton"
@@ -3434,16 +3454,21 @@
       },
       "spendPeriod": "6 months",
       "issuerUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-03",
       "offerSourceUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-03",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-03",
       "confidence": "official-public-source",
       "offerExpires": "2027-01-13",
-      "offerRequirementType": "split"
+      "offerRequirementType": "split",
+      "welcomeFreeNights": {
+        "type": "hiltonStandard",
+        "count": 1,
+        "checkedDate": "2026-12-03"
+      }
     },
     {
       "id": 8111,
