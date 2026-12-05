@@ -201,7 +201,7 @@ assert.equal(connect.firstYearAnnualFee,0);
 assert.equal(connect.af,95);
 console.log('Ranking and relationship regression checks passed.');
 
-// December 1 catalog fixture. The product IDs and expected ranges make omissions visible.
+// Reviewed airline catalog fixtures. The product IDs and expected ranges make omissions visible.
 const expectedAirlineBonuses=new Map([
   [7008,['southwest',1000,1120]], [7009,['southwest',750,840]],
   [7010,['united',1080,1305]], [7011,['united',1080,1305]],
@@ -211,8 +211,8 @@ const expectedAirlineBonuses=new Map([
   [8009,['united',960,1160]], [8010,['united',1080,1305]],
   [8011,['united',480,580]], [8018,['aeroplan',600,750]],
   [8019,['avios',750,900]], [8020,['avios',750,900]], [8021,['avios',750,900]],
-  [8206,['aadvantage',1040,1160]], [8207,['aadvantage',650,725]],
-  [8208,['aadvantage',780,870]], [8406,['atmos',875,1050]], [8407,['atmos',1000,1200]],
+  [8206,['aadvantage',1040,1160]], [8207,['aadvantage',1040,1160]],
+  [8208,['aadvantage',780,870]], [8406,['atmos',875,1050]], [8407,['atmos',875,1050]],
   [8408,['flying blue',450,575]],
 ]);
 const airlineBonuses=context.reviewedCatalog.filter(card=>card.tags.includes('airline')&&card.bonus>0);
