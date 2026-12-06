@@ -21,4 +21,24 @@ assert.equal(app.run('toggleSavedCard(8406,{animate(){throw Error("Animation una
 assert.deepEqual(JSON.parse(persisted).savedCardIds,['8406']);
 app.run('savedMotion=()=>{throw Error("Visual feedback unavailable")}');assert.equal(app.run('toggleSavedCard(8501,{})'),true,'A feedback failure must not undo a successful save');assert.deepEqual(JSON.parse(persisted).savedCardIds,['8406','8501']);
 failStorage=true;const before=persisted;assert.equal(app.run('toggleSavedCard(8001,{})'),false);assert.equal(persisted,before);assert.equal(app.run('isCardSaved(8001)'),false);assert.equal(alerts,1,'Storage failure must be visible rather than falsely reporting success');
+failStorage=false;
+const savedSearch={...JSON.parse(persisted).profile,simpleGoal:'bonus',setupComplete:true,cardPath:'business',
+  subSpendPref:'5000',feePref:'95'};
+delete savedSearch.combinedBonusDefaultApplied;
+for(const rank of ['cashBonus','pointsBonus','estimatedBonus','netBonus']){
+  persisted=JSON.stringify({profile:{...savedSearch,simpleBonusRank:rank},savedCardIds:['8501']});
+  app=boot();
+  assert.equal(app.run('primaryBonusRank()'),rank==='netBonus'?'netBonus':'estimatedBonus');
+  assert.equal(app.run('data.profile.cardPath'),'business');
+  assert.equal(app.run('data.profile.subSpendPref'),'5000');
+  assert.equal(app.run('data.profile.feePref'),'95');
+  assert.equal(app.run('data.profile.setupComplete'),true);
+  assert.equal(app.run('isCardSaved(8501)'),true);
+}
+persisted=JSON.stringify({profile:{...savedSearch,simpleGoal:'cashBonus',refineRank:'cashBonus'},offers:[]});
+app=boot();
+assert.equal(app.run('primaryBonusRank()'),'estimatedBonus','Legacy welcome-bonus goals also use the combined default');
+app.run("data.profile.simpleBonusRank='pointsBonus';save()");
+app=boot();
+assert.equal(app.run('primaryBonusRank()'),'pointsBonus','A deliberate choice after the update survives reload');
 console.log('Save regression checks passed: unavailable/failed animation, reload, unsave, wallet retention, storage failure.');
