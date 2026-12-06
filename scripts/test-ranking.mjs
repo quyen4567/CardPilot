@@ -221,7 +221,7 @@ console.log('Ranking and relationship regression checks passed.');
 const expectedAirlineBonuses=new Map([
   [7008,['southwest',1000,1120]], [7009,['southwest',750,840]],
   [7010,['united',1080,1305]], [7011,['united',1080,1305]],
-  [7301,['aadvantage',975,1088]], [7404,['atmos',875,1050]],
+  [7301,['aadvantage',975,1088]], [7404,['atmos',1125,1350]],
   [8005,['southwest',1000,1120]], [8006,['southwest',1063,1190]],
   [8007,['southwest',1125,1260]], [8008,['united',840,1015]],
   [8009,['united',960,1160]], [8010,['united',1080,1305]],
@@ -253,6 +253,14 @@ for(const card of airlineBonuses){
   assert.match(run('subReturnText(reviewOffer)'),/Estimated bonus return on required spend/);
 }
 assert.equal(airlineBonuses.length,expectedAirlineBonuses.size);
+
+context.atmosBusiness=context.reviewedCatalog.find(card=>card.id===7404);
+assert.deepEqual([context.atmosBusiness.spend,context.atmosBusiness.spendPeriod,context.atmosBusiness.af],[6000,'90 days',195]);
+assert.match(run('currentOfferLabel(atmosBusiness)'),/90,000 Atmos points/i);
+assert.equal(run('offerTags(atmosBusiness).companion'),false);
+assert.equal(run("benefitSignature(ownedOfferForCard({name:atmosBusiness.name,opened:'2026-11-17',af:95})).companion"),true);
+assert.equal(run("benefitSignature(ownedOfferForCard({name:atmosBusiness.name,af:95})).companion"),true);
+assert.equal(run("benefitSignature(ownedOfferForCard({name:atmosBusiness.name,opened:'2026-11-18',af:195})).companion"),false);
 
 const splitUnited=context.reviewedCatalog.find(card=>card.id===7010);
 context.reviewOffer={...splitUnited,unit:'United miles + PQP',bonus:100000,pointsEarnCurrency:'ur'};
