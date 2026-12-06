@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const script=html.split('<script>')[1].split('</script>')[0].replace(/bootstrap\(\);\s*$/,'');
 const storage=new Map();
-const element={classList:{add(){},remove(){},toggle(){}},addEventListener(){},scrollIntoView(){},style:{}};
+const element={classList:{add(){},remove(){},toggle(){}},addEventListener(){},scrollIntoView(){},focus(){},style:{}};
 const context=vm.createContext({console,Date,Intl,URL,Set,Map,JSON,Math,Number,String,Array,Object,
   document:{documentElement:element,querySelector:()=>element,querySelectorAll:()=>[],getElementById:()=>element},
   localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},
@@ -113,15 +113,25 @@ assert.equal(run('pointCurrency(reviewOffer)'),'bilt','Palladium points remain p
 context.reviewOffer=context.reviewedCatalog.find(c=>c.id===8704);
 assert.equal(run('reviewOffer.bonus'),45000,'Wyndham hotel-spend tier must not inflate base bonus');
 assert.equal(run('reviewOffer.maximumCombinedBonus'),100000);
-// Both ranking choices run through the welcome bonus wizard and respect the search filters.
+// The default compares cash and points, with separate rankings available by choice.
 assert.match(run('home()'),/chooseSimpleGoal\('bonus'\)/);
 assert.doesNotMatch(run('home()'),/chooseSimpleGoal\('cashBonus'\)/);
 run("chooseSimpleGoal('bonus');chooseSimplePath('business');data.profile.reduceMotion=true");
-assert.match(run('simpleWizard()'),/value="cashBonus" selected>Highest cash welcome bonus/);
-assert.match(run('simpleWizard()'),/value="pointsBonus">Highest point bonus/);
-assert.match(run('simpleWizard()'),/value="estimatedBonus">Highest estimated welcome bonus value/);
-const fields={simpleSpend:{value:'10000plus'},simpleFee:{value:'any'},simpleBonusRank:{value:'cashBonus'}};
+const bonusWizard=run('simpleWizard()');
+const defaultBonusRank=bonusWizard.match(/<option value="([^"]+)" selected>Cash and travel points/)[1];
+assert.equal(defaultBonusRank,'estimatedBonus');
+assert.match(bonusWizard,/value="cashBonus">Highest cash welcome bonus/);
+assert.match(bonusWizard,/value="pointsBonus">Highest point bonus/);
+const fields={simpleSpend:{value:'10000plus'},simpleFee:{value:'any'},simpleBonusRank:{value:defaultBonusRank}};
 context.document.getElementById=id=>fields[id]||element;
+run('finishSimpleSearch()');
+assert.equal(run('primaryBonusRank()'),'estimatedBonus');
+assert.match(run('apply()'),/Cash and travel points are ranked together/);
+const mixedBusiness=run('refinementCandidates().map(({offer})=>offer.id)');
+assert(mixedBusiness.includes(7204),'Include Spark Cash Plus by default');
+assert(mixedBusiness.includes(7010),'Include United Business miles by default');
+
+fields.simpleBonusRank.value='cashBonus';
 run('finishSimpleSearch()');
 assert.equal(run('primaryBonusRank()'),'cashBonus');
 const refinementPanel=run('refinementPanelHTML()');
@@ -166,6 +176,12 @@ assert(refinedPoints.every((offer,i)=>i===0||refinedPoints[i-1].ratio>=offer.rat
 run('clearRefinement()');
 assert.equal(run('nextPriority()'),'overall');
 assert.equal(run('refinementCandidates().map(({offer})=>offer.id).join()'),pointBonuses.map(o=>o.id).join());
+run("simpleStep=0");
+assert.match(run('apply()'),/onclick="compareCashAndTravelBonuses\(\)">Compare cash and travel points/);
+run('compareCashAndTravelBonuses()');
+assert.equal(run('primaryBonusRank()'),'estimatedBonus');
+assert.equal(run('refinementCandidates().map(({offer})=>offer.id).join()'),mixedBusiness.join());
+assert.equal(run("JSON.parse(localStorage.getItem('cardpilotData')).profile.simpleBonusRank"),'estimatedBonus');
 
 assert.equal(run("pointsWelcomeBonus({unit:'Free Night Awards',bonus:4,bonusIsCertificate:true})"),0);
 assert.equal(run("pointsWelcomeBonus({unit:'OneKeyCash',bonus:250,bonusRestricted:true})"),0);
