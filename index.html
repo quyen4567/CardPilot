@@ -156,13 +156,20 @@
     .credit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:10px;margin-top:12px}
     .credit-card{min-width:0;overflow-wrap:anywhere}
     .credit-period{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:9px;padding-top:9px}
-    .credit-actions,.credit-templates{flex-wrap:wrap;gap:8px;margin-top:9px}
+    .credit-actions{flex-wrap:wrap;gap:8px;margin-top:9px}
     .credit-actions a{align-self:center}
     .credit-note,.credit-history{margin:9px 0 0}
     .credit-history summary{cursor:pointer;font-size:.9rem}
     .credit-history ul{margin:8px 0;padding-left:20px;font-size:.82rem}
-    .credit-templates{display:flex}
-    .credit-form{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:12px}
+    .credit-form,.credit-setup{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:12px}
+    .credit-setup h4{margin:0 0 10px}
+    .credit-setup .credit-form{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0 0}
+    #creditForm{scroll-margin-top:86px}
+    #creditSetupActions[hidden]{display:none}
+    .credit-settings .formgrid{margin-top:10px}
+    .credit-setup select,.credit-form input,.credit-form select{font-size:1rem}
+    .credit-setup button,.credit-heading button{min-height:44px}
+    @media(max-width:480px){.credit-form .formgrid{grid-template-columns:1fr}}
   </style>
 <link rel="stylesheet" href="redesign.css?v=12" />
 <link rel="stylesheet" href="motion.css" />
@@ -1982,6 +1989,7 @@ function filterMarket(){
 }
 
 const creditPeriods={monthly:1,quarterly:3,semiannual:6,annual:12};
+const creditFrequency={monthly:'month',quarterly:'quarter',semiannual:'half-year',annual:'year'};
 const recurringCreditTemplates=[
   {name:'ChatGPT Business credit',program:'Amex Business Platinum',cadence:'annual',cap:300,note:'Enroll. Eligible U.S. ChatGPT Business purchases directly with OpenAI.',source:'https://global.americanexpress.com/card-benefits/terms/business-platinum'},
   {name:'ChatGPT Business credit',program:'Amex Business Gold',cadence:'annual',cap:300,note:'Enroll. Eligible U.S. ChatGPT Business purchases directly with OpenAI.',source:'https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/'},
@@ -2061,7 +2069,7 @@ function creditPeriodRow(credit,index,period){
 function creditCard(credit,index,periods){
   return `<article class="item credit-card">
     <div class="item-title">${htmlSafe(credit.name)}</div>
-    <div class="meta">${htmlSafe(credit.program)} · ${creditAmount(credit.cap,credit.unit)} / ${credit.cadence==='semiannual'?'half-year':{monthly:'month',quarterly:'quarter',annual:'year'}[credit.cadence]}</div>
+    <div class="meta">${htmlSafe(credit.program)} · ${creditAmount(credit.cap,credit.unit)} / ${creditFrequency[credit.cadence]}</div>
     ${periods.map(period=>creditPeriodRow(credit,index,period)).join('')||'<p class="small">Tracking ended.</p>'}
     ${credit.value?`<p class="small credit-note">${htmlSafe(credit.value)}</p>`:''}
     <div class="row credit-actions">
@@ -2080,39 +2088,71 @@ function recurringCredits(){
   const active=credits.filter(row=>row.periods.length).sort((a,b)=>a.periods[0].deadline.localeCompare(b.periods[0].deadline));
   const past=credits.filter(row=>!row.periods.length);
   return `<div class="card credit-board">
-    <div class="between credit-heading"><div><h3>Recurring benefits</h3><div class="small">Optional tracking on this device.</div></div><button type="button" onclick="showCreditForm()">+ Track benefit</button></div>
+    <div class="between credit-heading"><h3>Recurring benefits</h3><button type="button" id="addRecurringBenefit" onclick="showCreditSetup()">+ Add recurring benefit</button></div>
     <div id="creditForm"></div>
     ${active.length?`<div class="credit-grid">${active.map(row=>creditCard(row.credit,row.index,row.periods)).join('')}</div>`:'<p class="small">Add a statement credit or other recurring perk to track its usage and deadline.</p>'}
     ${past.length?`<details class="credit-history"><summary>Ended and archived (${past.length})</summary><div class="credit-grid">${past.map(row=>creditCard(row.credit,row.index,[])).join('')}</div></details>`:''}
-    <details class="credit-history"><summary>Issuer templates</summary><div class="credit-templates">
-      ${recurringCreditTemplates.map((template,index)=>`<button type="button" class="btn ghost" onclick="showCreditForm(null,${index})">${htmlSafe(template.program+' · '+template.name)}</button>`).join('')}
-    </div></details>
   </div>`;
 }
-function showCreditForm(index=null,templateIndex=null){
+function showCreditSetup(){
+  const cards=[...new Set(recurringCreditTemplates.map(template=>template.program))];
+  $('#creditForm').innerHTML=`<div class="credit-setup">
+    <h4 id="creditSetupTitle" tabindex="-1">Add recurring benefit</h4>
+    <label class="field-label" for="creditPreset">Choose a benefit</label>
+    <select id="creditPreset" onchange="chooseCreditPreset(this.value)">
+      <option value="">Select a benefit</option>
+      ${cards.map(card=>`<optgroup label="${htmlSafe(card)}">
+        ${recurringCreditTemplates.map((template,index)=>template.program===card
+          ?`<option value="${index}">${htmlSafe(template.name)} · ${creditAmount(template.cap*100,'usd')} / ${creditFrequency[template.cadence]}</option>`:'').join('')}
+      </optgroup>`).join('')}
+      <option value="custom">Add a custom benefit</option>
+    </select>
+    <div id="creditPresetForm"></div>
+    <div class="row credit-actions" id="creditSetupActions"><button type="button" class="btn ghost" onclick="closeCreditForm()">Cancel</button></div>
+  </div>`;
+  $('#creditSetupTitle').focus({preventScroll:true});
+  $('#creditForm').scrollIntoView({block:'center'});
+}
+function chooseCreditPreset(value){
+  $('#creditSetupActions').hidden=value!=='';
+  if(value==='')$('#creditPresetForm').replaceChildren();
+  else showCreditForm(null,value==='custom'?null:Number(value),$('#creditPresetForm'));
+}
+function closeCreditForm(){
+  $('#creditForm').replaceChildren();
+  $('#addRecurringBenefit').focus();
+}
+function showCreditForm(index=null,templateIndex=null,box=$('#creditForm')){
   const template=recurringCreditTemplates[templateIndex];
   const credit=index===null?(template||{}):data.benefits[index];
   if(!credit||index!==null&&credit.kind!=='recurring')return;
-  const box=$('#creditForm');
   const locked=Boolean(credit.entries?.length);
   const choice=credit.cadence||'annual';
-  box.innerHTML=`<form class="credit-form" onsubmit="event.preventDefault();saveCredit(${index},${templateIndex})">
-    <h4>${index===null?'Track recurring benefit':'Edit recurring benefit'}</h4>
-    <div class="formgrid">
-      <div class="field"><label class="field-label" for="creditName">Benefit</label><input id="creditName" required value="${htmlSafe(credit.name)}"></div>
-      <div class="field"><label class="field-label" for="creditProgram">Card or account label</label><input id="creditProgram" value="${htmlSafe(credit.program)}"></div>
-      <div class="field"><label class="field-label" for="creditCadence">Calendar period</label><select id="creditCadence" ${locked?'disabled':''}>${Object.keys(creditPeriods).map(cadence=>`<option ${cadence===choice?'selected':''}>${cadence}</option>`).join('')}</select></div>
+  const settings=`<div class="formgrid">
+      <div class="field"><label class="field-label" for="creditName">Benefit name</label><input id="creditName" autocomplete="off" required value="${htmlSafe(credit.name)}"></div>
+      <div class="field"><label class="field-label" for="creditProgram">Card label (optional)</label><input id="creditProgram" autocomplete="off" value="${htmlSafe(credit.program)}"></div>
+      <div class="field"><label class="field-label" for="creditCadence">Resets</label><select id="creditCadence" ${locked?'disabled':''}>${Object.keys(creditPeriods).map(cadence=>`<option value="${cadence}" ${cadence===choice?'selected':''}>Every ${creditFrequency[cadence]}</option>`).join('')}</select></div>
       <div class="field"><label class="field-label" for="creditUnit">Track in</label><select id="creditUnit" ${locked?'disabled':''}><option value="usd">US dollars</option><option value="uses" ${credit.unit==='uses'?'selected':''}>Number of uses</option></select></div>
       <div class="field"><label class="field-label" for="creditCap">Limit per period</label><input id="creditCap" required inputmode="decimal" value="${credit.cap?(template||credit.unit==='uses'?credit.cap:credit.cap/100):''}" ${locked?'disabled':''}></div>
       <div class="field"><label class="field-label" for="creditEnd">Final end date (optional)</label><input id="creditEnd" type="date" value="${htmlSafe(credit.end)}" ${locked?'disabled':''}></div>
       <div class="field"><label class="field-label" for="creditExtraDays">Extra days after each period</label><input id="creditExtraDays" type="number" min="0" max="27" value="${credit.extraDays||0}" ${locked?'disabled':''}></div>
       <div class="field"><label class="field-label" for="creditNote">Notes</label><input id="creditNote" value="${htmlSafe(template?.note||credit.value)}"></div>
-    </div>
+    </div>`;
+  box.innerHTML=`<form class="credit-form" onsubmit="event.preventDefault();saveCredit(${index},${templateIndex})">
+    ${template?`<h4>${htmlSafe(template.name)}</h4>
+      <div class="meta">${htmlSafe(template.program)} · ${creditAmount(template.cap*100,'usd')} / ${creditFrequency[template.cadence]}</div>
+      <p class="small credit-note">${htmlSafe(template.note)} <a href="${htmlSafe(template.source)}" target="_blank" rel="noopener noreferrer">Issuer terms</a></p>
+      <details class="credit-history credit-settings"><summary>Edit preset details</summary>${settings}</details>`:
+      `<h4 id="creditFormTitle" tabindex="-1">${index===null?'Custom benefit':'Edit recurring benefit'}</h4>${settings}`}
     ${locked?'<p class="small">Period settings are fixed once activity is recorded. Archive and start a new tracker if the issuer terms change.</p>':''}
-    <div class="row credit-actions"><button type="submit">Save benefit</button><button type="button" class="btn ghost" onclick="this.form.parentElement.replaceChildren()">Cancel</button></div>
+    <div class="row credit-actions"><button type="submit">${index===null?'Track benefit':'Save changes'}</button><button type="button" class="btn ghost" onclick="closeCreditForm()">Cancel</button></div>
   </form>`;
-  box.scrollIntoView({block:'nearest'});
-  $('#creditName').focus();
+  const presetSettings=box.querySelector('.credit-settings');
+  presetSettings?.addEventListener('invalid',()=>{presetSettings.open=true},true);
+  if(index!==null){
+    $('#creditFormTitle').focus({preventScroll:true});
+    box.scrollIntoView({block:'start'});
+  }
 }
 function saveCredit(index,templateIndex){
   const previous=index===null?{id:Date.now(),kind:'recurring',entries:[]}:data.benefits[index];
