@@ -291,8 +291,12 @@ data.profile.relationships=data.profile.relationships||{bofaPersonal:'none',bofa
 // v10.10.26: quick setup reordered to annual fee → desired benefits → personal/business/either.
 // v10.10.18: add effective catch-all cash-back rates (including relationship boosts) and prioritize stronger baseline cash-back when selected.
 if(data.profile.simpleGoal==='cashBonus')data.profile.simpleGoal='bonus';
-if(data.profile.simpleGoal==='bonus'&&!data.profile.simpleBonusRank&&['cashBonus','pointsBonus'].includes(data.profile.refineRank)){
-  data.profile.simpleBonusRank=data.profile.refineRank;
+// Switch older single-type searches to the combined default once.
+if(!data.profile.combinedBonusDefaultApplied){
+  if(['cashBonus','pointsBonus'].includes(data.profile.simpleBonusRank)){
+    data.profile.simpleBonusRank='estimatedBonus';
+  }
+  data.profile.combinedBonusDefaultApplied=true;
 }
 if(!['efficiency','hist100','rewards','categoryRewards'].includes(data.profile.refineRank)){
   data.profile.refineRank=({
