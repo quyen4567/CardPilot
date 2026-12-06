@@ -73,6 +73,18 @@ assert.equal(unitedDetected.changed,false);
 assert.equal(unitedDetected.confidence,'high');
 parser.text=unitedBonus+'$0 annual fee for the first year.';
 assert.equal(vm.runInContext('extractOffer(text,card).confidence',parser),'review','A first-year fee without an ongoing amount is ambiguous');
+parser.text=unitedBonus;
+assert.equal(vm.runInContext('extractOffer(text,card).changed',parser),false,'Unknown fees are not changes');
+assert.equal(vm.runInContext('extractOffer(text,card).confidence',parser),'review');
+parser.text=unitedBonus+'$150 annual fee.';
+assert.equal(vm.runInContext('extractOffer(text,card).changed',parser),false);
+assert.equal(vm.runInContext('extractOffer(text,card).confidence',parser),'review','Missing waiver evidence cannot reconfirm a recorded waiver');
+parser.text=unitedBonus+'$25 intro annual fee for the first year, then $150.';
+assert.equal(vm.runInContext('extractOffer(text,card).changed',parser),true,'Explicit fee changes must still be detected');
+parser.text=unitedBonus+'$175 annual fee.';
+const ongoingFeeChange=vm.runInContext('extractOffer(text,card)',parser);
+assert.equal(ongoingFeeChange.changed,true,'Missing waiver evidence cannot mask an explicit ongoing fee change');
+assert.equal(ongoingFeeChange.confidence,'review');
 parser.text=unitedBonus.replace('Explorer','Gateway')+'$0 intro annual fee for the first year, then $150.';
 assert.equal(vm.runInContext('extractOffer(text,card).confidence',parser),'review','A shared word in two product names cannot confirm a match');
 
@@ -108,6 +120,16 @@ async function check(card,body,finalUrl=card.issuerUrl){
   parser.fetch=async()=>({status:200,url:finalUrl,text:async()=>body});
   return vm.runInContext('fetchCard(card)',parser);
 }
+// Replay the detected terms from the December 5, 2026 monitoring report.
+const unitedMissingFees=await check(unitedExplorer,'<h1>United Explorer</h1>'+
+  '<p>70,000 Miles: To qualify, you must make $3,000 in purchases during the first 3 months from account opening.</p>');
+assert.equal(unitedMissingFees.status,'needs_review');
+assert.equal(unitedMissingFees.detectedOffer.confidence,'review');
+assert.equal(unitedMissingFees.detectedOffer.changed,false);
+for(const [field,value] of Object.entries({bonus:70000,spend:3000,spendPeriod:'3 months',af:null,firstYearAnnualFee:null})){
+  assert.equal(unitedMissingFees.detectedOffer[field],value,field);
+}
+
 const htmlFixture=renderHilton(sections);
 for(const card of hiltonCards){
   const r=await check(card,htmlFixture);
@@ -160,6 +182,8 @@ try{
   output=update(original,{...result,status:'blocked_by_issuer',httpStatus:403,detectedOffer:null});assert.equal(output.cards[0].bonus,50000);
   output=update({...original,offerRequirementType:'personalized'},result);assert.equal(output.cards[0].bonus,50000,'Personalized offers require review');
   output=update(original,{...result,url:'https://wrong.example'});assert.equal(output.cards[0].bonus,50000,'Wrong source must not update');
+  assert.deepEqual(update(unitedExplorer,unitedMissingFees).cards[0],unitedExplorer,
+    'Unknown fees must not update the offer or renew verification');
   output=update({...original,verifiedDate:'2000-01-01'},{...result,status:'verified',detectedOffer:{confidence:'high',changed:false,af:95}});
   assert.notEqual(output.cards[0].verifiedDate,'2000-01-01','Unchanged successful checks must persist renewed verification');
   assert.notEqual(output.catalogVersion,'fixture-v1','Verification-only changes must persist and update the catalog revision');
