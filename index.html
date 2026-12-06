@@ -148,6 +148,21 @@
     .shortlist-table th{color:#667085;font-weight:600}
     .shortlist-table th:first-child{width:40%}
     @media(max-width:350px){.rec-buttons{grid-template-columns:1fr}}
+
+    @media(min-width:760px){.app:has(#benefitsView:not(.hidden)){max-width:820px}}
+    .credit-board{margin:0 0 12px}
+    .credit-heading,.credit-period{gap:10px;flex-wrap:wrap}
+    .credit-heading h3,.credit-form h4{margin:0 0 4px}
+    .credit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:10px;margin-top:12px}
+    .credit-card{min-width:0;overflow-wrap:anywhere}
+    .credit-period{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:9px;padding-top:9px}
+    .credit-actions,.credit-templates{flex-wrap:wrap;gap:8px;margin-top:9px}
+    .credit-actions a{align-self:center}
+    .credit-note,.credit-history{margin:9px 0 0}
+    .credit-history summary{cursor:pointer;font-size:.9rem}
+    .credit-history ul{margin:8px 0;padding-left:20px;font-size:.82rem}
+    .credit-templates{display:flex}
+    .credit-form{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:12px}
   </style>
 <link rel="stylesheet" href="redesign.css?v=12" />
 <link rel="stylesheet" href="motion.css" />
@@ -1966,6 +1981,198 @@ function filterMarket(){
   });
 }
 
+const creditPeriods={monthly:1,quarterly:3,semiannual:6,annual:12};
+const recurringCreditTemplates=[
+  {name:'ChatGPT Business credit',program:'Amex Business Platinum',cadence:'annual',cap:300,note:'Enroll. Eligible U.S. ChatGPT Business purchases directly with OpenAI.',source:'https://global.americanexpress.com/card-benefits/terms/business-platinum'},
+  {name:'ChatGPT Business credit',program:'Amex Business Gold',cadence:'annual',cap:300,note:'Enroll. Eligible U.S. ChatGPT Business purchases directly with OpenAI.',source:'https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/'},
+  {name:'Hilton statement credit',program:'Amex Business Platinum',cadence:'quarterly',cap:50,note:'Enroll in the card benefit. Eligible purchases directly with Hilton properties.',source:'https://global.americanexpress.com/card-benefits/detail/hilton-statement-credit/business-platinum'},
+  {name:'Hotel credit',program:'Amex Business Platinum',cadence:'semiannual',cap:300,note:'Eligible prepaid Fine Hotels + Resorts or The Hotel Collection bookings via Amex Travel. Hotel Collection requires two nights.',source:'https://global.americanexpress.com/card-benefits/detail/lodging-credit/business-platinum'},
+  {name:'Wireless credit',program:'Amex Business Platinum',cadence:'monthly',cap:10,note:'Enroll. Eligible service purchases directly with a U.S. wireless provider.',source:'https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/'},
+  {name:'Airline statement credit',program:'Chase IHG Premier Select',cadence:'annual',cap:200,end:'2027-12-31',note:'Record the $200 credit after earning it by spending $250 on eligible flights bought directly from an airline. Offer runs through Dec 31, 2027.',source:'https://www.chase.com/personal/credit-cards/ihg/premierselect'},
+  {name:'United TravelBank Cash',program:'Chase IHG Premier Business',cadence:'semiannual',cap:25,extraDays:15,note:'One-time registration. Check United for each deposit and balance. January–June deposits expire July 15. July–December deposits expire January 15.',source:'https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier?CELL=6303&CID=PAID&iCELL=61GK&jp_cmp=cc%2FRAF-General_Brand_Exact_RAF_SEM_US_NA_Standard_NA%2Fsea%2Fp62630794481%2FGeneric+Brand+Terms'}
+];
+const creditCurrency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',trailingZeroDisplay:'stripIfInteger'});
+function creditAmount(amount,unit){return unit==='uses'?amount+(amount===1?' use':' uses'):creditCurrency.format(amount/100)}
+function creditToday(now=new Date()){
+  return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+}
+function creditISO(date){return date.toISOString().slice(0,10)}
+function creditPeriod(credit,date){
+  const [year,month]=date.split('-').map(Number);
+  const length=creditPeriods[credit.cadence];
+  const first=Math.floor((month-1)/length)*length;
+  const start=creditISO(new Date(Date.UTC(year,first,1)));
+  const close=creditISO(new Date(Date.UTC(year,first+length,0)));
+  const deadline=creditISO(new Date(Date.UTC(year,first+length,credit.extraDays||0)));
+  return {start,close,deadline:credit.end&&credit.end<deadline?credit.end:deadline};
+}
+function creditOpenPeriods(credit,today){
+  const current=creditPeriod(credit,today);
+  const priorDate=new Date(current.start+'T00:00:00Z');
+  priorDate.setUTCDate(0);
+  const previous=creditPeriod(credit,creditISO(priorDate));
+  return [previous,current].filter(p=>p.start<=p.deadline&&today<=p.deadline);
+}
+function creditEntries(credit,start){return (credit.entries||[]).filter(entry=>entry.period===start)}
+function creditRemaining(entries){
+  let remaining=null;
+  for(const entry of entries){
+    if(entry.mode==='balance'||entry.mode==='full')remaining=entry.amount;
+    else if(remaining!==null)remaining-=entry.amount;
+  }
+  return remaining;
+}
+function creditReadAmount(text,unit){
+  const pattern=unit==='uses'?/^\d+$/:/^\d+(\.\d{1,2})?$/;
+  if(!pattern.test(text.trim()))return null;
+  const amount=Math.round(Number(text)*(unit==='uses'?1:100));
+  return Number.isSafeInteger(amount)?amount:null;
+}
+function creditLogMessage(credit,period,entry,today){
+  if(!['balance','use','full'].includes(entry.mode)||!Number.isSafeInteger(entry.amount)||entry.amount<0||entry.amount>credit.cap||
+    entry.date<period.start||entry.date>period.deadline||entry.date>today)return 'Check the amount and date for this period.';
+  const entries=creditEntries(credit,period.start);
+  if(entries.some(prior=>prior.date>entry.date))return 'Choose a date on or after the last recorded entry.';
+  if(entry.mode==='balance'||entry.mode==='full')return '';
+  if(entry.amount===0)return 'Enter an amount greater than zero.';
+  const available=creditRemaining(entries);
+  if(available!==null&&entry.amount>available)return 'That amount exceeds your recorded remaining balance.';
+  return '';
+}
+function creditDateLabel(value){
+  return new Date(value+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+}
+function creditHistory(credit){
+  const entries=credit.entries||[];
+  if(!entries.length)return '';
+  return `<details class="credit-history"><summary>History (${entries.length})</summary><ul>${[...entries].reverse().map(entry=>`<li>
+    ${creditDateLabel(entry.date)} · ${entry.mode==='full'?'Marked fully used':`${entry.mode==='balance'?'Balance checked':'Used'} <b>${creditAmount(entry.amount,credit.unit)}</b>`}
+    · Period starting ${creditDateLabel(entry.period)}${entry.note?' · '+htmlSafe(entry.note):''}
+  </li>`).join('')}</ul></details>`;
+}
+function creditPeriodRow(credit,index,period){
+  const remaining=creditRemaining(creditEntries(credit,period.start));
+  const status=remaining===null?'Balance unconfirmed':creditAmount(remaining,credit.unit)+' left';
+  return `<div class="credit-period">
+    <div><strong>${status}</strong><div class="small">${period.deadline>period.close?'Deposit window ends '+creditDateLabel(period.close)+' · ':''}Use by ${creditDateLabel(period.deadline)}</div></div>
+    <button type="button" class="btn ghost" onclick="showCreditLog(${index},'${period.start}')">Log activity</button>
+  </div>`;
+}
+function creditCard(credit,index,periods){
+  return `<article class="item credit-card">
+    <div class="item-title">${htmlSafe(credit.name)}</div>
+    <div class="meta">${htmlSafe(credit.program)} · ${creditAmount(credit.cap,credit.unit)} / ${credit.cadence==='semiannual'?'half-year':{monthly:'month',quarterly:'quarter',annual:'year'}[credit.cadence]}</div>
+    ${periods.map(period=>creditPeriodRow(credit,index,period)).join('')||'<p class="small">Tracking ended.</p>'}
+    ${credit.value?`<p class="small credit-note">${htmlSafe(credit.value)}</p>`:''}
+    <div class="row credit-actions">
+      <button type="button" class="btn ghost" onclick="showCreditForm(${index})">Edit</button>
+      <button type="button" class="btn ghost" onclick="setCreditArchived(${index},${!credit.archived})">${credit.archived?'Restore':'Archive'}</button>
+      ${credit.source?`<a class="small" href="${htmlSafe(credit.source)}" target="_blank" rel="noopener noreferrer">Issuer terms</a>`:''}
+    </div>
+    ${creditHistory(credit)}
+    <div id="creditLog${index}"></div>
+  </article>`;
+}
+function recurringCredits(){
+  const today=creditToday();
+  const credits=data.benefits.flatMap((credit,index)=>credit.kind==='recurring'
+    ?[{credit,index,periods:credit.archived?[]:creditOpenPeriods(credit,today)}]:[]);
+  const active=credits.filter(row=>row.periods.length).sort((a,b)=>a.periods[0].deadline.localeCompare(b.periods[0].deadline));
+  const past=credits.filter(row=>!row.periods.length);
+  return `<div class="card credit-board">
+    <div class="between credit-heading"><div><h3>Recurring benefits</h3><div class="small">Optional tracking on this device.</div></div><button type="button" onclick="showCreditForm()">+ Track benefit</button></div>
+    <div id="creditForm"></div>
+    ${active.length?`<div class="credit-grid">${active.map(row=>creditCard(row.credit,row.index,row.periods)).join('')}</div>`:'<p class="small">Add a statement credit or other recurring perk to track its usage and deadline.</p>'}
+    ${past.length?`<details class="credit-history"><summary>Ended and archived (${past.length})</summary><div class="credit-grid">${past.map(row=>creditCard(row.credit,row.index,[])).join('')}</div></details>`:''}
+    <details class="credit-history"><summary>Issuer templates</summary><div class="credit-templates">
+      ${recurringCreditTemplates.map((template,index)=>`<button type="button" class="btn ghost" onclick="showCreditForm(null,${index})">${htmlSafe(template.program+' · '+template.name)}</button>`).join('')}
+    </div></details>
+  </div>`;
+}
+function showCreditForm(index=null,templateIndex=null){
+  const template=recurringCreditTemplates[templateIndex];
+  const credit=index===null?(template||{}):data.benefits[index];
+  if(!credit||index!==null&&credit.kind!=='recurring')return;
+  const box=$('#creditForm');
+  const locked=Boolean(credit.entries?.length);
+  const choice=credit.cadence||'annual';
+  box.innerHTML=`<form class="credit-form" onsubmit="event.preventDefault();saveCredit(${index},${templateIndex})">
+    <h4>${index===null?'Track recurring benefit':'Edit recurring benefit'}</h4>
+    <div class="formgrid">
+      <div class="field"><label class="field-label" for="creditName">Benefit</label><input id="creditName" required value="${htmlSafe(credit.name)}"></div>
+      <div class="field"><label class="field-label" for="creditProgram">Card or account label</label><input id="creditProgram" value="${htmlSafe(credit.program)}"></div>
+      <div class="field"><label class="field-label" for="creditCadence">Calendar period</label><select id="creditCadence" ${locked?'disabled':''}>${Object.keys(creditPeriods).map(cadence=>`<option ${cadence===choice?'selected':''}>${cadence}</option>`).join('')}</select></div>
+      <div class="field"><label class="field-label" for="creditUnit">Track in</label><select id="creditUnit" ${locked?'disabled':''}><option value="usd">US dollars</option><option value="uses" ${credit.unit==='uses'?'selected':''}>Number of uses</option></select></div>
+      <div class="field"><label class="field-label" for="creditCap">Limit per period</label><input id="creditCap" required inputmode="decimal" value="${credit.cap?(template||credit.unit==='uses'?credit.cap:credit.cap/100):''}" ${locked?'disabled':''}></div>
+      <div class="field"><label class="field-label" for="creditEnd">Final end date (optional)</label><input id="creditEnd" type="date" value="${htmlSafe(credit.end)}" ${locked?'disabled':''}></div>
+      <div class="field"><label class="field-label" for="creditExtraDays">Extra days after each period</label><input id="creditExtraDays" type="number" min="0" max="27" value="${credit.extraDays||0}" ${locked?'disabled':''}></div>
+      <div class="field"><label class="field-label" for="creditNote">Notes</label><input id="creditNote" value="${htmlSafe(template?.note||credit.value)}"></div>
+    </div>
+    ${locked?'<p class="small">Period settings are fixed once activity is recorded. Archive and start a new tracker if the issuer terms change.</p>':''}
+    <div class="row credit-actions"><button type="submit">Save benefit</button><button type="button" class="btn ghost" onclick="this.form.parentElement.replaceChildren()">Cancel</button></div>
+  </form>`;
+  box.scrollIntoView({block:'nearest'});
+  $('#creditName').focus();
+}
+function saveCredit(index,templateIndex){
+  const previous=index===null?{id:Date.now(),kind:'recurring',entries:[]}:data.benefits[index];
+  if(previous?.kind!=='recurring')return;
+  const name=$('#creditName').value.trim(),unit=$('#creditUnit').value;
+  const cap=creditReadAmount($('#creditCap').value,unit);
+  const cadence=$('#creditCadence').value,extraDays=Number($('#creditExtraDays').value||0);
+  if(!name||!cap||!Object.hasOwn(creditPeriods,cadence)||!Number.isInteger(extraDays)||extraDays<0||extraDays>27){
+    alert('Enter a name, a positive period limit, and 0 to 27 extra days.');return;
+  }
+  const terms=previous.entries?.length?{}:{unit,cap,cadence,extraDays,end:$('#creditEnd').value};
+  const credit={...previous,...terms,name,program:$('#creditProgram').value.trim(),value:$('#creditNote').value.trim()};
+  if(templateIndex!==null)credit.source=recurringCreditTemplates[templateIndex].source;
+  const benefits=[...data.benefits];
+  if(index===null)benefits.push(credit);
+  else benefits[index]=credit;
+  saveBenefits(benefits);
+}
+function setCreditArchived(index,archived){
+  if(data.benefits[index]?.kind!=='recurring')return;
+  const benefits=[...data.benefits];
+  benefits[index]={...benefits[index],archived};
+  saveBenefits(benefits);
+}
+function showCreditLog(index,start){
+  const credit=data.benefits[index],today=creditToday();
+  if(credit?.kind!=='recurring'||credit.archived)return;
+  const period=creditOpenPeriods(credit,today).find(p=>p.start===start);
+  if(!period)return;
+  const box=$('#creditLog'+index);
+  box.innerHTML=`<form class="credit-form" onsubmit="event.preventDefault();saveCreditLog(${index},'${start}')">
+    <h4>Log activity · ${creditDateLabel(period.start)}</h4>
+    <div class="formgrid">
+      <div class="field"><label class="field-label" for="creditLogMode${index}">Activity</label><select id="creditLogMode${index}" onchange="document.getElementById('creditLogAmount${index}').disabled=this.value==='full'"><option value="use">Record partial use</option><option value="balance">Set checked balance</option><option value="full">Mark fully used</option></select></div>
+      <div class="field"><label class="field-label" for="creditLogAmount${index}">Amount (${credit.unit==='uses'?'uses':'USD'})</label><input id="creditLogAmount${index}" inputmode="decimal" required></div>
+      <div class="field"><label class="field-label" for="creditLogDate${index}">Date</label><input id="creditLogDate${index}" type="date" min="${start}" max="${today}" value="${today}" required></div>
+      <div class="field"><label class="field-label" for="creditLogNote${index}">Note (optional)</label><input id="creditLogNote${index}"></div>
+    </div>
+    <p class="small">Set the remaining amount you checked with the issuer. Record later uses to subtract them from that balance.</p>
+    <div class="row credit-actions"><button type="submit">Save activity</button><button type="button" class="btn ghost" onclick="this.form.parentElement.replaceChildren()">Cancel</button></div>
+  </form>`;
+  box.scrollIntoView({block:'nearest'});
+  $('#creditLogAmount'+index).focus();
+}
+function saveCreditLog(index,start){
+  const credit=data.benefits[index],today=creditToday();
+  if(credit?.kind!=='recurring'||credit.archived)return;
+  const period=creditOpenPeriods(credit,today).find(p=>p.start===start);
+  if(!period)return;
+  const mode=$('#creditLogMode'+index).value;
+  const amount=mode==='full'?0:creditReadAmount($('#creditLogAmount'+index).value,credit.unit);
+  const entry={period:start,mode,amount,
+    date:$('#creditLogDate'+index).value,note:$('#creditLogNote'+index).value.trim()};
+  const warning=creditLogMessage(credit,period,entry,today);
+  if(warning){alert(warning);return}
+  const benefits=[...data.benefits];
+  benefits[index]={...credit,entries:[...(credit.entries||[]),entry]};
+  saveBenefits(benefits);
+}
+
 const benefitTypes={
   general:'General benefit',
   single:'Single-use companion fare / certificate',
@@ -1992,17 +2199,18 @@ function benefitRow(benefit,index){
     <div class="meta" style="overflow-wrap:anywhere">${htmlSafe(details.join(' • '))}</div>
     <div class="row" style="margin-top:8px;flex-wrap:wrap">
       <button class="btn ghost" type="button" onclick="showBenefitForm(${index})">Edit</button>
-      ${type==='single'?`<button class="btn ghost" type="button" onclick="toggleBenefitRedemption(${index})">${redeemed?'Undo redemption':'Mark redeemed'}</button>`:''}
+      ${['general','single'].includes(type)?`<button class="btn ghost" type="button" onclick="toggleBenefitRedemption(${index})">${redeemed?'Undo redemption':'Mark redeemed'}</button>`:''}
       <button class="btn ghost danger" type="button" onclick="removeBenefit(${index})">Remove</button>
     </div>
   </div>`;
 }
 function benefits(){
   const sorted=data.benefits.map((benefit,index)=>({benefit,index}))
+    .filter(({benefit})=>benefit.kind!=='recurring')
     .sort((a,b)=>(a.benefit.expires||'9999-12-31').localeCompare(b.benefit.expires||'9999-12-31'));
   const sw=savedStrategy('southwest_cp');
-  return `<div class="between"><div class="section" style="margin-top:0">Benefits & Strategies</div><button type="button" onclick="showBenefitForm()">+ Add</button></div>
-    <div class="card strategy-card" style="margin-bottom:12px"><h3>Track passes, fares, and certificates</h3>
+  return `${recurringCredits()}
+    <div class="card strategy-card" style="margin-bottom:12px"><div class="between credit-heading"><h3>Other benefits</h3><button type="button" onclick="showBenefitForm()">+ Add benefit</button></div>
       <div class="small">Mark single-use fares and certificates redeemed after use. Reusable passes stay available through expiration. Recommendations use unredeemed companion benefits with a current expiration date.</div>
     </div>
     <div id="addBenefitBox"></div>
@@ -2011,7 +2219,7 @@ function benefits(){
 }
 function showBenefitForm(index=null){
   const benefit=index===null?{}:data.benefits[index];
-  if(!benefit)return;
+  if(!benefit||benefit.kind==='recurring')return;
   const type=benefitType(benefit);
   const options=Object.entries(benefitTypes).filter(([key])=>key!=='companion'||type==='companion');
   const box=$('#addBenefitBox');
@@ -2031,7 +2239,7 @@ function showBenefitForm(index=null){
 }
 function saveBenefit(index){
   const previous=index===null?{id:Date.now()}:data.benefits[index];
-  if(!previous)return;
+  if(!previous||previous.kind==='recurring')return;
   const name=$('#bn').value.trim();
   if(!name){alert('Enter a benefit name.');return}
   const type=$('#bk').value;
@@ -2041,7 +2249,7 @@ function saveBenefit(index){
   };
   if(type==='single'||type==='reusable')benefit.companionType=type;
   else delete benefit.companionType;
-  if(type!=='single')delete benefit.redeemed;
+  if(type!=='single'&&type!=='general')delete benefit.redeemed;
   const benefits=[...data.benefits];
   if(index===null)benefits.push(benefit);
   else benefits[index]=benefit;
@@ -2049,18 +2257,27 @@ function saveBenefit(index){
 }
 function toggleBenefitRedemption(index){
   const benefit=data.benefits[index];
-  if(!benefit||benefitType(benefit)!=='single')return;
+  if(!benefit||benefit.kind==='recurring'||!['general','single'].includes(benefitType(benefit)))return;
   const benefits=[...data.benefits];
   benefits[index]={...benefit,redeemed:!benefit.redeemed};
   saveBenefits(benefits);
 }
 function removeBenefit(index){
   const benefit=data.benefits[index];
-  if(!benefit||!confirm(`Remove ${benefit.name}?`))return;
+  if(!benefit||benefit.kind==='recurring'||!confirm(`Remove ${benefit.name}?`))return;
   saveBenefits(data.benefits.filter((_,i)=>i!==index));
 }
 function saveBenefits(benefits){
-  try{localStorage.setItem('cardpilotData',JSON.stringify({...data,benefits}));}
+  try{
+    const latest=JSON.parse(localStorage.getItem('cardpilotData')||'null');
+    if(latest&&JSON.stringify(latest.benefits||[])!==JSON.stringify(data.benefits)){
+      data.benefits=latest.benefits||[];
+      render();
+      alert('Benefits were updated in another tab. Review the current entries and try again.');
+      return;
+    }
+    localStorage.setItem('cardpilotData',JSON.stringify({...data,...latest,benefits}));
+  }
   catch{alert('Could not save your benefit changes on this device.');return}
   data.benefits=benefits;
   render();
@@ -2096,7 +2313,7 @@ function morePage(){
   <button class="more-row" onclick="showView('savedCardsView')"><span><b>Saved cards (${data.savedCardIds.length})</b><span>Compare cards you’re considering for later.</span></span><span class="more-arrow">›</span></button>
   <button class="more-row" onclick="showView('bankRulesView')"><span><b>Bank application rules</b><span>Official bonus rules and reported approval patterns.</span></span><span class="more-arrow">›</span></button>
   <button class="more-row" onclick="showView('relationshipsView')"><span><b>Banking & investment relationships</b><span>BofA/Merrill, Citi, Schwab, Morgan Stanley, Bilt, Robinhood, and more.</span></span><span class="more-arrow">›</span></button>
-  <button class="more-row" onclick="showView('benefitsView')"><span><b>Benefits & saved strategies</b><span>Companion benefits, expiration dates, and saved timing strategies.</span></span><span class="more-arrow">›</span></button>
+  <button class="more-row" onclick="showView('benefitsView')"><span><b>Benefits & saved strategies</b><span>Statement credits, companion benefits, and saved timing strategies.</span></span><span class="more-arrow">›</span></button>
   <button class="more-row" onclick="openPreferencePicker()"><span><b>Advanced preferences</b><span>5/24 preservation, spend limits, reward categories, overlap, and eligibility.</span></span><span class="more-arrow">›</span></button>
   <button class="more-row" onclick="browseCards()"><span><b>Browse all cards</b><span>Search the full Cardimize market database.</span></span><span class="more-arrow">›</span></button>
   </div><div class="card" style="margin-top:14px"><div class="small">DATA</div><h3 style="margin-top:4px">Cardimize market catalog</h3><div class="small">${data.offers.length} cards loaded • catalog ${data.catalogVersion||CATALOG_VERSION}. Current offers and issuer links are maintained separately from the UI.</div></div><div class="card motion-settings"><label for="reduceMotion"><span><b>Less jazz hands?</b><small>Reduce decorative motion and skip the card shuffle.</small></span><input type="checkbox" role="switch" id="reduceMotion" ${data.profile.reduceMotion?'checked':''} onchange="setMotionPreference(this.checked)"></label><p class="small">Your device’s reduced-motion setting is always respected.</p></div>`;
