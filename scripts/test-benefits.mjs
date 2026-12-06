@@ -120,3 +120,92 @@ run('removeBenefit(2)');
 assert.deepEqual(saved().benefits.map(b=>b.id),[10,20],'Removing a row preserves the other entries');
 assert.equal(score(),withoutOverlap);
 console.log('Benefit regression checks passed: legacy data, edits, redemption and undo, expiration, reusable passes, removal, storage failure, and scoring.');
+
+// Recurring credits and older general benefits share the real app persistence layer.
+now=new NativeDate(2026,11,6,12).getTime();
+assert.doesNotMatch(run('benefits()'),/Balance unconfirmed/,'Templates do not create trackers');
+
+saveForm(null,{name:'Older general credit',type:'general',expires:'2026-12-31'});
+assert.match(run('benefitRow(data.benefits[2],2)'),/Mark redeemed/);
+run('toggleBenefitRedemption(2)');
+saveForm(2,{name:'Older general credit edited',type:'general',expires:'2027-01-01'});
+assert.equal(saved().benefits[2].redeemed,true);
+run('toggleBenefitRedemption(2)');
+assert.equal(saved().benefits[2].redeemed,false);
+
+function assertPeriod(cadence,date,expected){
+  const result=run(`creditPeriod({cadence:${JSON.stringify(cadence)}},${JSON.stringify(date)})`);
+  assert.equal([result.start,result.deadline].join(),expected);
+}
+assertPeriod('monthly','2028-02-29','2028-02-01,2028-02-29');
+assertPeriod('quarterly','2027-01-01','2027-01-01,2027-03-31');
+assertPeriod('semiannual','2027-06-30','2027-01-01,2027-06-30');
+assertPeriod('annual','2027-12-31','2027-01-01,2027-12-31');
+assert.equal(run('creditOpenPeriods({cadence:"annual",end:"2026-12-05"},"2026-12-06").length'),0);
+assert.equal(run(`creditOpenPeriods({cadence:'semiannual',extraDays:15},'2027-01-15')
+  .map(period=>period.deadline).join()`),'2027-01-15,2027-07-15','TravelBank windows can overlap');
+assert.equal(run(`creditOpenPeriods({cadence:'semiannual',extraDays:15},'2027-01-16')
+  .map(period=>period.start).join()`),'2027-01-01');
+
+const creditFields=values=>{
+  for(const [id,value] of Object.entries(values))app.field('#'+id).value=value;
+};
+creditFields({creditName:'Hilton credit',creditProgram:'Amex',creditUnit:'usd',creditCap:'50',
+  creditCadence:'quarterly',creditExtraDays:'0',creditEnd:'',creditNote:'<private>'});
+run('saveCredit(null,null)');
+assert.match(run('benefits()'),/Balance unconfirmed/);
+assert.match(run('benefits()'),/&lt;private&gt;/);
+assert.equal(saved().benefits[3].cap,5000);
+assert.equal(run('activeCompanionBenefits().length'),0);
+
+const logCredit=(mode,amount,date='2026-12-06',period='2026-10-01')=>{
+  creditFields({creditLogMode3:mode,creditLogAmount3:amount,creditLogDate3:date,creditLogNote3:'Test entry'});
+  run(`saveCreditLog(3,${JSON.stringify(period)})`);
+};
+logCredit('use','5.43','2026-12-04');
+assert.match(run('benefits()'),/Balance unconfirmed/,'Partial logging does not establish an unknown baseline');
+logCredit('balance','44.57','2026-12-05');
+logCredit('use','10.02');
+assert.match(run('benefits()'),/\$34\.55 left/);
+logCredit('use','34.56');
+logCredit('use','0.001');
+logCredit('use','5','2026-12-07');
+logCredit('balance','40','2026-12-04');
+assert.equal(saved().benefits[3].entries.length,3,'Reject overdraw, fractions of cents, future and out-of-order entries');
+assert.equal(run('creditReadAmount("1.5","uses")'),null);
+assert.equal(run('creditReadAmount("2","uses")'),2);
+const beforeFailure=structuredClone(saved().benefits[3]);
+failStorage=true;
+logCredit('use','1');
+assert.deepEqual(saved().benefits[3],beforeFailure);
+assert.match(run('benefits()'),/\$34\.55 left/);
+failStorage=false;
+
+creditFields({creditName:'Hilton December',creditProgram:'Amex Business Platinum',creditUnit:'uses',
+  creditCap:'60',creditCadence:'monthly',creditExtraDays:'5',creditEnd:'2026-12-06',creditNote:'Revised'});
+run('saveCredit(3,null)');
+assert.deepEqual(saved().benefits[3],{...beforeFailure,name:'Hilton December',program:'Amex Business Platinum',value:'Revised'});
+logCredit('full','');
+assert.match(run('benefits()'),/\$0 left/);
+assert.match(run('benefits()'),/Marked fully used/);
+run('setCreditArchived(3,true)');
+assert.match(run('benefits()'),/Ended and archived/);
+app=boot();
+assert.equal(saved().benefits[3].entries.length,4);
+run('setCreditArchived(3,false)');
+assert.match(run('benefits()'),/\$0 left/);
+
+now=new NativeDate(2027,0,1,0,1).getTime();
+assert.match(run('benefits()'),/Balance unconfirmed/,'A new quarter starts with an unchecked balance');
+assert.doesNotMatch(run('benefits()'),/\$0 left/);
+assert.match(run('benefits()'),/History \(4\)/);
+logCredit('balance','50','2027-01-01','2027-01-01');
+assert.match(run('benefits()'),/\$50 left/);
+assert.equal(saved().benefits[3].entries.length,5,'A new quarter preserves prior activity');
+console.log('Recurring credit checks passed: optional tracking, all cadences, overlap, expiration, partial and full use, validation, persistence, archive, and rollover.');
+const otherTab=saved();
+otherTab.benefits[3].entries.push({period:'2027-01-01',mode:'use',amount:500,date:'2027-01-01'});
+persisted=JSON.stringify(otherTab);
+logCredit('use','6','2027-01-01','2027-01-01');
+assert.deepEqual(saved().benefits,otherTab.benefits,'A stale tab must preserve newer entries');
+assert.match(run('benefits()'),/\$45 left/,'A stale tab shows current activity before retry');
