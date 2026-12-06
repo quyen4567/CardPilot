@@ -1685,10 +1685,10 @@ function pointCatchAllMid(o){
 }
 function pointCategoryMid(o){return bestPointCategory(o)?.estimatedMid??null}
 const welcomeBonusRankLabels={
+  estimatedBonus:'Cash and travel points (highest estimated value)',
+  netBonus:'Highest net first-year welcome bonus value',
   cashBonus:'Highest cash welcome bonus',
-  pointsBonus:'Highest point bonus',
-  estimatedBonus:'Highest estimated welcome bonus value',
-  netBonus:'Highest net first-year welcome bonus value'
+  pointsBonus:'Highest point bonus'
 };
 function bonusEstimateBasis(){
   return data.profile.bonusEstimateBasis==='high'?'high':'low';
@@ -1700,7 +1700,7 @@ function setBonusEstimateBasis(basis){
 }
 function primaryBonusRank(){
   if(data.profile.simpleGoal!=='bonus')return null;
-  return data.profile.simpleBonusRank?simpleBonusRank():'estimatedBonus';
+  return simpleBonusRank();
 }
 function primaryBonusCandidates(pool, rank){
   if(rank==='netBonus'){
@@ -2453,7 +2453,7 @@ function home(){
 }
 function simpleBonusRank(){
   const rank=data.profile.simpleBonusRank;
-  return Object.hasOwn(welcomeBonusRankLabels,rank)?rank:'cashBonus';
+  return Object.hasOwn(welcomeBonusRankLabels,rank)?rank:'estimatedBonus';
 }
 function simpleBonusRankHTML(){
   if(data.profile.simpleGoal!=='bonus')return '';
@@ -2478,6 +2478,13 @@ function showsNetBonusEstimates(){
 function showsBonusEstimates(){
   const rank=nextPriority();
   return showsNetBonusEstimates()||rank==='efficiency'||(rank==='overall'&&primaryBonusRank()==='estimatedBonus');
+}
+function compareCashAndTravelBonuses(){
+  data.profile.simpleBonusRank='estimatedBonus';
+  data.profile.refineRank='overall';
+  simpleLimit=3;
+  save();
+  $('#bonusEstimateBasis')?.focus({preventScroll:true});
 }
 function bonusEstimateBasisHTML(){
   const basis=bonusEstimateBasis();
@@ -2516,7 +2523,8 @@ function apply(){
   const rank=nextPriority();
   const bonusRank=primaryBonusRank();
   const pool=refinementCandidates();
-  return `<div class="results-heading"><div class="preview-tag">THE SHORTLIST. FINALLY.</div><h2>A shorter list.<br>You’re welcome.</h2><p>${htmlSafe(pathLabel())} · ${htmlSafe(feePrefLabel())}</p>${rank!=='overall'?`<p>${nextPriorityLabels[rank]}</p>`:bonusRank==='cashBonus'?'<p>Ranked by fixed cash welcome bonus before annual fees.</p>':bonusRank==='pointsBonus'?'<p>Ranked by the number of points or miles. Redemption values vary by program.</p>':bonusRank==='estimatedBonus'?'<p>Ranked by welcome bonus value before annual fees.</p>':bonusRank==='netBonus'?'<p>Ranked by estimated welcome bonus value after the first-year annual fee. Excludes purchase rewards and ongoing benefits.</p>':''}${showsBonusEstimates()?bonusEstimateBasisHTML():''}<button class="text-link" onclick="changeFindAnswers()">✏️ Change my search</button><button class="text-link" onclick="restartFindFlow()">↻ Start over</button></div>
+  const compareBonuses=bonusRank==='cashBonus'||bonusRank==='pointsBonus';
+  return `<div class="results-heading"><div class="preview-tag">THE SHORTLIST. FINALLY.</div><h2>A shorter list.<br>You’re welcome.</h2><p>${htmlSafe(pathLabel())} · ${htmlSafe(feePrefLabel())}</p>${rank!=='overall'?`<p>${nextPriorityLabels[rank]}</p>`:bonusRank==='cashBonus'?'<p>Ranked by fixed cash welcome bonus before annual fees.</p>':bonusRank==='pointsBonus'?'<p>Ranked by the number of points or miles. Redemption values vary by program.</p>':bonusRank==='estimatedBonus'?'<p>Cash and travel points are ranked together by estimated dollar value before annual fees.</p>':bonusRank==='netBonus'?'<p>Ranked by estimated welcome bonus value after the first-year annual fee. Excludes purchase rewards and ongoing benefits.</p>':''}${showsBonusEstimates()?bonusEstimateBasisHTML():''}${compareBonuses?'<button class="text-link" onclick="compareCashAndTravelBonuses()">Compare cash and travel points</button>':''}<button class="text-link" onclick="changeFindAnswers()">✏️ Change my search</button><button class="text-link" onclick="restartFindFlow()">↻ Start over</button></div>
   <div class="list" id="recommendationResults">${pool.length?pool.slice(0,simpleLimit).map((x,i)=>calmOfferCard(x,i+1)).join(''):`<div class="empty-state">${showsNetBonusEstimates()?'<h3>No ranked matches</h3><p>No matching offers have a usable welcome-bonus estimate and first-year annual fee.</p>':'<h3>Well, that’s a picky combination.</h3><p>No confirmed offers fit these settings. Try different filters—your budget still gets the final say.</p>'}<button onclick="changeFindAnswers()">Change search</button><button class="btn ghost" onclick="clearRefinement()">Reset fine-tuning</button></div>`}</div>
   ${pool.length>simpleLimit?`<button class="btn ghost more-matches" onclick="simpleLimit+=5;render();showView('applyView',true)">Show next ${Math.min(5,pool.length-simpleLimit)} matches ↓</button>`:''}<p class="quiet-note">Recommendations use available offer terms and your preferences. Approval and welcome-bonus eligibility are determined by the issuer.</p><details class="calm-details"><summary>How estimates work</summary>${valuationInfoHTML().replace(/^<details[^>]*><summary>.*?<\/summary>|<\/details>$/g,'')}</details>
   ${additionalMatchGroupsHTML(pool)}
