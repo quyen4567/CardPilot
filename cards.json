@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026-11-24.1",
-  "generatedAt": "2026-11-24T01:40:23.219Z",
+  "catalogVersion": "2026-12-05.1",
+  "generatedAt": "2026-12-05T21:53:40.367Z",
   "cards": [
     {
       "id": 7001,
@@ -15,7 +15,7 @@
       "af": 0,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-24",
+      "verifiedDate": "2026-12-05",
       "offerNote": "Public source reviewed 2026-11-16: $750 cash back after $6,000 in purchases in the first 3 months from account opening; $0 annual fee. Offer applies to the linked channel and can change.",
       "offerType": "public-current",
       "confidence": "official-issuer",
@@ -61,7 +61,7 @@
       "offerSourceCheckedDate": "2026-11-16",
       "bonusIsUpTo": false,
       "offerRequirementType": "standard-spend",
-      "lastSuccessfulCheck": "2026-11-24T01:40:02.835Z"
+      "lastSuccessfulCheck": "2026-12-05T21:53:15.700Z"
     },
     {
       "id": 7002,
@@ -75,7 +75,7 @@
       "af": 0,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-24",
+      "verifiedDate": "2026-12-05",
       "offerNote": "Public source reviewed 2026-11-16: $750 cash back after $6,000 in purchases in the first 3 months from account opening; $0 annual fee. Offer applies to the linked channel and can change.",
       "offerType": "public-current",
       "confidence": "official-issuer",
@@ -121,7 +121,7 @@
       "offerSourceCheckedDate": "2026-11-16",
       "bonusIsUpTo": false,
       "offerRequirementType": "standard-spend",
-      "lastSuccessfulCheck": "2026-11-24T01:40:02.835Z"
+      "lastSuccessfulCheck": "2026-12-05T21:53:15.700Z"
     },
     {
       "id": 7003,
@@ -1030,8 +1030,8 @@
       "af": 195,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 150,000 Hilton points; $8,000 qualifying purchases within 6 months; $195 ongoing annual fee. A separate Free Night Reward is included; not counted as unrestricted points or cash. Certificate restrictions apply.",
+      "verifiedDate": "2026-12-03",
+      "offerNote": "Public offer checked 2026-12-03. Hilton and American Express confirmed 150,000 points plus one Free Night Reward after $8,000 in six months. Confirm eligibility and terms when applying.",
       "tags": [
         "hotel",
         "hilton"
@@ -1069,14 +1069,19 @@
         "confirmedCurrentOffer": false
       },
       "monitorExpected": [],
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-03",
       "offerSourceUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-03",
       "spendPeriod": "6 months",
       "offerType": "public-channel-specific",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-03",
       "offerExpires": "2027-01-13",
-      "offerRequirementType": "split"
+      "offerRequirementType": "split",
+      "welcomeFreeNights": {
+        "type": "hiltonStandard",
+        "count": 1,
+        "checkedDate": "2026-12-03"
+      }
     },
     {
       "id": 7201,
@@ -1229,7 +1234,7 @@
       "af": 0,
       "reports": true,
       "verified": true,
-      "verifiedDate": "2026-11-24",
+      "verifiedDate": "2026-12-05",
       "reportingNote": "Capital One reports primary cardholder activity for this business card to personal credit bureaus, so it can add a personal account for 5/24 purposes.",
       "tags": [
         "travel",
@@ -1269,7 +1274,7 @@
         "3 months"
       ],
       "offerNote": "Official public source reviewed 2026-11-16: 50,000 Capital One miles after $4,500 in the first 3 months; $0 ongoing annual fee. Terms apply to the linked channel.",
-      "lastSuccessfulCheck": "2026-11-24T01:40:02.835Z"
+      "lastSuccessfulCheck": "2026-12-05T21:53:15.700Z"
     },
     {
       "id": 7204,
@@ -2313,7 +2318,7 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-24",
+      "verifiedDate": "2026-12-05",
       "offerNote": "Official public channel reviewed 2026-11-16: 200 cash / UR; $500 qualifying purchases within 3 months; $0 ongoing annual fee. Opened official product page and welcome-offer terms. Channel-specific public offer.",
       "tags": [
         "cash",
@@ -2348,7 +2353,7 @@
       "confidence": "official-public-source",
       "issuerUrl": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited",
       "issuerUrlVerified": "2026-11-16",
-      "lastSuccessfulCheck": "2026-11-24T01:40:02.835Z"
+      "lastSuccessfulCheck": "2026-12-05T21:53:15.700Z"
     },
     {
       "id": 8004,
@@ -2730,7 +2735,7 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-24",
+      "verifiedDate": "2026-12-05",
       "offerNote": "Official public channel reviewed 2026-11-16: 40,000 United miles; $1,000 qualifying purchases within 3 months; $0 ongoing annual fee. An additional 10,000 miles/points requires an authorized user within 3 months and is excluded from the base bonus. PQP, where offered, is not redeemable miles.",
       "tags": [
         "airline",
@@ -2768,7 +2773,7 @@
       "offerRequirementType": "split",
       "additionalRequirement": "Add an authorized user within the first 3 months; see linked channel terms.",
       "maximumCombinedBonus": 50000,
-      "lastSuccessfulCheck": "2026-11-24T01:40:02.835Z"
+      "lastSuccessfulCheck": "2026-12-05T21:53:15.700Z"
     },
     {
       "id": 8012,
@@ -2783,8 +2788,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 4 Category 1–4 Hyatt Free Night Awards; $5,000 qualifying purchases within 3 months; $95 ongoing annual fee. Certificate award count is not unrestricted points; redemption limits and restrictions apply.",
+      "verifiedDate": "2026-12-03",
+      "offerNote": "Public offer checked 2026-12-03. Chase confirmed four Category 1–4 Free Night Awards after $5,000 in three months. Confirm eligibility and terms when applying.",
       "tags": [
         "hotel",
         "hyatt"
@@ -2809,18 +2814,23 @@
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-03",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-03",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-03",
       "confidence": "official-public-source",
       "histComparable": false,
       "offerRequirementType": "certificate",
-      "bonusIsCertificate": true
+      "bonusIsCertificate": true,
+      "welcomeFreeNights": {
+        "type": "hyattCat1to4",
+        "count": 4,
+        "checkedDate": "2026-12-03"
+      }
     },
     {
       "id": 8013,
@@ -2937,7 +2947,7 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-24",
+      "verifiedDate": "2026-12-05",
       "offerNote": "Official public channel reviewed 2026-11-16: 45,000 Marriott points; $1,000 qualifying purchases within 3 months; $0 ongoing annual fee. Opened official product and offer terms.",
       "tags": [
         "hotel",
@@ -2982,7 +2992,7 @@
       "monitoringStatus": "manual-review-required",
       "offerReviewDate": "2026-11-16",
       "confidence": "official-public-source",
-      "lastSuccessfulCheck": "2026-11-24T01:40:02.835Z"
+      "lastSuccessfulCheck": "2026-12-05T21:53:15.700Z"
     },
     {
       "id": 8016,
@@ -2997,8 +3007,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 3 Free Night Awards; $3,000 qualifying purchases within 3 months; $95 ongoing annual fee. Certificate award count is not unrestricted points; redemption limits and restrictions apply. Each Free Night Award is capped at 50,000 points; separate airline credits have additional requirements and are excluded from the numeric bonus.",
+      "verifiedDate": "2026-12-03",
+      "offerNote": "Public offer checked 2026-12-03. Chase confirmed three 50,000-point Free Night Awards after $3,000 in three months. Separate airline credits have additional requirements. Confirm eligibility and terms when applying.",
       "tags": [
         "hotel",
         "marriott"
@@ -3039,18 +3049,23 @@
         "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
       },
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-03",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-03",
       "offerType": "public-channel-specific",
       "offerVerificationMethod": "Manual review of official issuer/partner page",
       "spendPeriod": "3 months",
       "histComparable": false,
       "monitorExpected": [],
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-03",
       "confidence": "official-public-source",
       "offerRequirementType": "certificate",
-      "bonusIsCertificate": true
+      "bonusIsCertificate": true,
+      "welcomeFreeNights": {
+        "type": "marriott50k",
+        "count": 3,
+        "checkedDate": "2026-12-03"
+      }
     },
     {
       "id": 8017,
@@ -3303,8 +3318,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 70,000 Hilton points; $2,000 qualifying purchases within 6 months; $0 ongoing annual fee. A separate Free Night Reward is included; not counted as unrestricted points or cash. Certificate restrictions apply.",
+      "verifiedDate": "2026-12-03",
+      "offerNote": "Public offer checked 2026-12-03. Hilton and American Express confirmed 70,000 points plus one Free Night Reward after $2,000 in six months. Confirm eligibility and terms when applying.",
       "tags": [
         "hotel",
         "hilton"
@@ -3354,16 +3369,21 @@
       },
       "spendPeriod": "6 months",
       "issuerUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-03",
       "offerSourceUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-03",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-03",
       "confidence": "official-public-source",
       "offerExpires": "2027-01-13",
-      "offerRequirementType": "split"
+      "offerRequirementType": "split",
+      "welcomeFreeNights": {
+        "type": "hiltonStandard",
+        "count": 1,
+        "checkedDate": "2026-12-03"
+      }
     },
     {
       "id": 8110,
@@ -3378,8 +3398,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 130,000 Hilton points; $3,000 qualifying purchases within 6 months; $150 ongoing annual fee. A separate Free Night Reward is included; not counted as unrestricted points or cash. Certificate restrictions apply.",
+      "verifiedDate": "2026-12-03",
+      "offerNote": "Public offer checked 2026-12-03. Hilton and American Express confirmed 130,000 points plus one Free Night Reward after $3,000 in six months. Confirm eligibility and terms when applying.",
       "tags": [
         "hotel",
         "hilton"
@@ -3434,16 +3454,21 @@
       },
       "spendPeriod": "6 months",
       "issuerUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-03",
       "offerSourceUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-03",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-03",
       "confidence": "official-public-source",
       "offerExpires": "2027-01-13",
-      "offerRequirementType": "split"
+      "offerRequirementType": "split",
+      "welcomeFreeNights": {
+        "type": "hiltonStandard",
+        "count": 1,
+        "checkedDate": "2026-12-03"
+      }
     },
     {
       "id": 8111,
@@ -3750,16 +3775,16 @@
       "issuer": "Citi",
       "name": "AAdvantage Platinum Select",
       "type": "Personal",
-      "bonus": 50000,
+      "bonus": 80000,
       "unit": "AAdvantage miles",
       "hist": 80000,
-      "spend": 2500,
+      "spend": 3500,
       "af": 99,
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 50,000 AAdvantage miles; $2,500 qualifying purchases within 3 months; $99 ongoing annual fee. Verified official airline channel. Other Citi marketing channels may differ.",
+      "verifiedDate": "2026-12-04",
+      "offerNote": "Official public Citi/American Airlines channel reviewed 2026-12-04: 80,000 AAdvantage miles after $3,500 in qualifying purchases within 4 months; $0 introductory annual fee for the first year, then $99. Welcome-offer eligibility restrictions apply.",
       "tags": [
         "airline",
         "aadvantage"
@@ -3767,31 +3792,38 @@
       "histResearchDate": "2026-09-27",
       "histStatus": "tracked-catalog-history",
       "offerState": "verified-current",
-      "monitoringStatus": "manual-review-required",
+      "monitoringStatus": "source-configured",
       "previousOfferSnapshot": {
-        "bonus": 80000,
-        "spend": 3500,
-        "spendPeriod": "4 months",
-        "af": 99,
+        "bonus": 50000,
         "unit": "AAdvantage miles",
+        "spend": 2500,
+        "spendPeriod": "3 months",
+        "af": 99,
+        "firstYearAnnualFee": 0,
         "verified": true,
-        "verifiedDate": "2026-10-13",
-        "offerNote": "80,000 AAdvantage miles after $3,500 in purchases within the first 4 months. $0 introductory annual fee for the first year, then $99. Official Citi public offer; eligibility terms apply.",
-        "issuerUrl": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard"
+        "verifiedDate": "2026-11-16",
+        "offerNote": "Official public channel reviewed 2026-11-16: 50,000 AAdvantage miles after $2,500 in qualifying purchases within 3 months; $0 introductory annual fee for the first year, then $99. Other Citi marketing channels may differ.",
+        "issuerUrl": "https://creditcards.aa.com/credit-cards/citi-platinum-card-american-airlines-direct/"
       },
-      "spendPeriod": "3 months",
-      "offerType": "public-channel-specific",
-      "confidence": "official-public-source",
-      "issuerUrl": "https://creditcards.aa.com/credit-cards/citi-platinum-card-american-airlines-direct/",
-      "issuerUrlVerified": "2026-11-16",
-      "offerSourceUrl": "https://creditcards.aa.com/credit-cards/citi-platinum-card-american-airlines-direct/",
-      "offerSourceCheckedDate": "2026-11-16",
-      "offerVerificationMethod": "Official Citi offer listing and user-supplied issuer screenshot",
+      "spendPeriod": "4 months",
+      "offerType": "public-current",
+      "confidence": "official-issuer",
+      "issuerUrl": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard",
+      "issuerUrlVerified": "2026-12-04",
+      "offerSourceUrl": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard",
+      "offerSourceCheckedDate": "2026-12-04",
+      "offerVerificationMethod": "Official Citi public product page and American Airlines public card page",
       "introAnnualFeeNote": "$0 introductory annual fee for the first year, then $99",
-      "monitorExpected": [],
+      "monitorExpected": [
+        "80000",
+        "3500",
+        "4 months"
+      ],
       "monitoringNote": "Citi renders numerical offer fields dynamically. Static checks may require review; preserve the last manually verified terms when extraction fails.",
-      "offerReviewDate": "2026-11-16",
-      "firstYearAnnualFee": 0
+      "offerReviewDate": "2026-12-04",
+      "firstYearAnnualFee": 0,
+      "lastReviewAttemptDate": "2026-12-04",
+      "lastSuccessfulCheck": "2026-12-04"
     },
     {
       "id": 8208,
@@ -3896,7 +3928,7 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-24",
+      "verifiedDate": "2026-12-05",
       "offerNote": "Official public channel reviewed 2026-11-16: 75,000 Capital One miles + travel credit; $4,000 qualifying purchases within 3 months; $95 ongoing annual fee. The $300 first-year restricted stays credit is separate from the miles bonus and is not unrestricted cash.",
       "tags": [
         "travel",
@@ -3941,7 +3973,7 @@
       "confidence": "official-public-source",
       "issuerUrl": "https://www.capitalone.com/credit-cards/venture/",
       "issuerUrlVerified": "2026-11-16",
-      "lastSuccessfulCheck": "2026-11-24T01:40:02.835Z"
+      "lastSuccessfulCheck": "2026-12-05T21:53:15.700Z"
     },
     {
       "id": 8303,
@@ -3956,7 +3988,7 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-24",
+      "verifiedDate": "2026-12-05",
       "offerNote": "Official public channel reviewed 2026-11-16: 20,000 Capital One miles; $500 qualifying purchases within 3 months; $0 ongoing annual fee. Opened official product and welcome-offer terms.",
       "tags": [
         "travel",
@@ -3990,7 +4022,7 @@
       "offerSourceUrl": "https://www.capitalone.com/credit-cards/ventureone/",
       "offerSourceCheckedDate": "2026-11-16",
       "spendPeriod": "3 months",
-      "lastSuccessfulCheck": "2026-11-24T01:40:02.835Z"
+      "lastSuccessfulCheck": "2026-12-05T21:53:15.700Z"
     },
     {
       "id": 8304,
@@ -4409,27 +4441,31 @@
       "issuer": "Bank of America",
       "name": "Atmos Rewards Summit",
       "type": "Personal",
-      "bonus": 80000,
+      "bonus": 70000,
       "unit": "Atmos points",
       "hist": 100000,
-      "spend": 4000,
+      "spend": 3000,
       "af": 395,
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 80,000 Atmos points; $4,000 qualifying purchases within 90 days; $395 ongoing annual fee. A separate 25,000-point Global Companion Award is a restricted award, not unrestricted bonus points; excluded from numeric bonus.",
+      "verifiedDate": "2026-12-04",
+      "offerNote": "Official Bank of America public product page reviewed 2026-12-04: 70,000 Atmos points after $3,000 in qualifying purchases within 90 days; $395 annual fee. A separate 25,000-point Global Companion Award remains part of the welcome offer and is excluded from the unrestricted-points bonus amount.",
       "tags": [
         "airline",
         "atmos",
         "premium"
       ],
       "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/",
-      "monitorExpected": [],
-      "issuerUrlVerified": "2026-11-16",
+      "monitorExpected": [
+        "70000",
+        "3000",
+        "90 days"
+      ],
+      "issuerUrlVerified": "2026-12-04",
       "offerState": "verified-current",
-      "offerType": "public-channel-specific",
-      "confidence": "official-public-source",
+      "offerType": "public-current",
+      "confidence": "official-issuer",
       "histResearchDate": "2026-09-27",
       "histStatus": "tracked-catalog-history",
       "pointsEarnCurrency": "atmos",
@@ -4443,22 +4479,26 @@
       ],
       "pointsEarnVerifiedDate": "2026-10-04",
       "pointsEarnNote": "Eligible Bank of America account holders can receive a 10% rewards bonus on points earned from card purchases.",
-      "monitoringStatus": "manual-review-required",
+      "monitoringStatus": "source-configured",
       "previousOfferSnapshot": {
-        "bonus": 70000,
-        "spend": 3000,
-        "spendPeriod": null,
+        "bonus": 80000,
+        "unit": "Atmos points",
+        "spend": 4000,
+        "spendPeriod": "90 days",
         "af": 395,
-        "unit": "Atmos points + Global Companion Award",
+        "firstYearAnnualFee": 395,
         "verified": true,
-        "verifiedDate": "2026-09-26",
-        "offerNote": "Official Bank of America public offer: 70,000 Atmos points plus a 25,000-point Global Companion Award after $3,000 in purchases within the first 90 days; $395 annual fee.",
+        "verifiedDate": "2026-11-16",
+        "offerNote": "Official public channel reviewed 2026-11-16: 80,000 Atmos points after $4,000 in qualifying purchases within 90 days; $395 annual fee. A separate 25,000-point Global Companion Award was included and excluded from the unrestricted-points bonus amount.",
         "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-04",
       "offerSourceUrl": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/",
-      "offerSourceCheckedDate": "2026-11-16",
-      "spendPeriod": "90 days"
+      "offerSourceCheckedDate": "2026-12-04",
+      "spendPeriod": "90 days",
+      "firstYearAnnualFee": 395,
+      "lastReviewAttemptDate": "2026-12-04",
+      "lastSuccessfulCheck": "2026-12-04"
     },
     {
       "id": 8408,
@@ -4517,7 +4557,7 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-24",
+      "verifiedDate": "2026-12-05",
       "offerNote": "Official public channel reviewed 2026-11-16: 20,000 Wells Fargo Rewards; $1,000 qualifying purchases within 3 months; $0 ongoing annual fee. Official welcome-offer terms on product page.",
       "tags": [
         "travel",
@@ -4552,7 +4592,7 @@
       "monitoringStatus": "manual-review-required",
       "offerReviewDate": "2026-11-16",
       "confidence": "official-public-source",
-      "lastSuccessfulCheck": "2026-11-24T01:40:02.835Z"
+      "lastSuccessfulCheck": "2026-12-05T21:53:15.700Z"
     },
     {
       "id": 8502,
@@ -4567,7 +4607,7 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-24",
+      "verifiedDate": "2026-12-05",
       "offerNote": "Official public channel reviewed 2026-11-16: 60,000 Wells Fargo Rewards; $4,000 qualifying purchases within 3 months; $95 ongoing annual fee. Official welcome-offer terms on product page.",
       "tags": [
         "travel",
@@ -4598,7 +4638,7 @@
       "confidence": "official-public-source",
       "issuerUrl": "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/?sub_channel=WEB&vendor_code=WF",
       "issuerUrlVerified": "2026-11-16",
-      "lastSuccessfulCheck": "2026-11-24T01:40:02.835Z"
+      "lastSuccessfulCheck": "2026-12-05T21:53:15.700Z"
     },
     {
       "id": 8503,
@@ -4891,7 +4931,19 @@
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
       "offerReviewDate": "2026-11-16",
-      "confidence": "official-public-source"
+      "confidence": "official-public-source",
+      "pointsCatchAllRate": 1,
+      "pointsCategories": [
+        {
+          "rate": 4,
+          "category": "eligible dining, takeout and delivery",
+          "capNote": "4X on the first $2,000 each quarter, then 1X."
+        },
+        {
+          "rate": 2,
+          "category": "eligible grocery, gas, EV charging and streaming"
+        }
+      ]
     },
     {
       "id": 8603,
@@ -4935,7 +4987,27 @@
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
       "offerReviewDate": "2026-11-16",
-      "confidence": "official-public-source"
+      "confidence": "official-public-source",
+      "pointsCatchAllRate": 1,
+      "pointsCategories": [
+        {
+          "rate": 5,
+          "category": "prepaid hotels and car rentals through the U.S. Bank Travel Center"
+        },
+        {
+          "rate": 4,
+          "category": "eligible travel"
+        },
+        {
+          "rate": 4,
+          "category": "eligible gas and EV charging",
+          "capNote": "4X on the first $1,000 each quarter, then 1X."
+        },
+        {
+          "rate": 2,
+          "category": "eligible dining, streaming and grocery"
+        }
+      ]
     },
     {
       "id": 8604,
@@ -4950,7 +5022,7 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-24",
+      "verifiedDate": "2026-12-05",
       "offerNote": "Official public channel reviewed 2026-11-16: 200 cash; $1,000 qualifying purchases within 90 days; $0 ongoing annual fee. Official bonus disclosure and no-annual-fee confirmation; preserve 90-day deadline.",
       "tags": [
         "cash",
@@ -4990,7 +5062,7 @@
       "offerSourceUrl": "https://www.usbank.com/credit-cards/cash-plus-visa-signature-credit-card.html",
       "offerSourceCheckedDate": "2026-11-16",
       "spendPeriod": "90 days",
-      "lastSuccessfulCheck": "2026-11-24T01:40:02.835Z"
+      "lastSuccessfulCheck": "2026-12-05T21:53:15.700Z"
     },
     {
       "id": 8606,
@@ -5414,7 +5486,7 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-24",
+      "verifiedDate": "2026-12-05",
       "offerNote": "Official public channel reviewed 2026-11-16: 50,000 Bilt points; $4,000 qualifying purchases within 90 days; $495 ongoing annual fee. 50,000 Bilt Points and Gold status after $4,000 non-housing purchases in 90 days. $300 Bilt Cash upon approval is separate restricted currency, excluded from unrestricted cash valuation.",
       "tags": [
         "bilt",
@@ -5488,7 +5560,7 @@
       "bonusCashExtra": 0,
       "additionalBiltCash": 300,
       "offerRequirementType": "split",
-      "lastSuccessfulCheck": "2026-11-24T01:40:02.835Z"
+      "lastSuccessfulCheck": "2026-12-05T21:53:15.700Z"
     },
     {
       "id": 8802,
@@ -5755,7 +5827,7 @@
       "reports": true,
       "status": "membership",
       "verified": true,
-      "verifiedDate": "2026-11-24",
+      "verifiedDate": "2026-12-05",
       "offerNote": "Official public channel reviewed 2026-11-16: 50,000 points; $4,000 qualifying purchases within 90 days; $95 ongoing annual fee. Legacy flagship URL redirects to Flagship Premier. This record now explicitly names that current product; prior $49 legacy product terms are not assumed interchangeable. Membership eligibility required.",
       "tags": [
         "travel",
@@ -5790,7 +5862,18 @@
       "confidence": "official-public-source",
       "offerExpires": "2027-01-03",
       "histComparable": false,
-      "lastSuccessfulCheck": "2026-11-24T01:40:02.835Z"
+      "lastSuccessfulCheck": "2026-12-05T21:53:15.700Z",
+      "pointsCatchAllRate": 1,
+      "pointsCategories": [
+        {
+          "rate": 4,
+          "category": "eligible travel"
+        },
+        {
+          "rate": 3,
+          "category": "eligible dining"
+        }
+      ]
     },
     {
       "id": 8901,
@@ -5837,7 +5920,18 @@
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/royal-one-credit-card/",
-      "issuerUrlVerified": "2026-11-16"
+      "issuerUrlVerified": "2026-11-16",
+      "pointsCatchAllRate": 1,
+      "pointsCategories": [
+        {
+          "rate": 3,
+          "category": "eligible Royal Caribbean, Celebrity and Silversea purchases"
+        },
+        {
+          "rate": 2,
+          "category": "eligible grocery, gas and EV charging"
+        }
+      ]
     },
     {
       "id": 8902,
@@ -5885,7 +5979,18 @@
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/royal-one-plus-credit-card/",
-      "issuerUrlVerified": "2026-11-16"
+      "issuerUrlVerified": "2026-11-16",
+      "pointsCatchAllRate": 1,
+      "pointsCategories": [
+        {
+          "rate": 4,
+          "category": "eligible Royal Caribbean, Celebrity and Silversea purchases"
+        },
+        {
+          "rate": 2,
+          "category": "eligible airline, hotel, dining, grocery, gas and EV charging"
+        }
+      ]
     },
     {
       "id": 8903,
@@ -5922,15 +6027,26 @@
         "issuerUrl": null
       },
       "offerReviewDate": "2026-11-16",
-      "offerSourceUrl": "https://www.bankofamerica.com/credit-cards/",
+      "offerSourceUrl": "https://www.bankofamerica.com/credit-cards/products/norwegian-cruise-lines-credit-card/",
       "offerSourceCheckedDate": "2026-11-16",
       "monitorExpected": [],
       "spendPeriod": "90 days",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
-      "issuerUrl": "https://www.bankofamerica.com/credit-cards/",
-      "issuerUrlVerified": "2026-11-16"
+      "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/norwegian-cruise-lines-credit-card/",
+      "issuerUrlVerified": "2026-11-16",
+      "pointsCatchAllRate": 1,
+      "pointsCategories": [
+        {
+          "rate": 3,
+          "category": "eligible Norwegian Cruise Line purchases"
+        },
+        {
+          "rate": 2,
+          "category": "eligible air and hotel purchases"
+        }
+      ]
     },
     {
       "id": 8022,

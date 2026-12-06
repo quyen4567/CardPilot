@@ -136,8 +136,8 @@ function extractOffer(text,c,hilton=false){
   const {af,firstYearAnnualFee}=extractFees(t);
   const name=productNameText(c.name);
   const nameSignal=!!name && ` ${productNameText(t.slice(0,30000))} `.includes(` ${name} `);
-  // Unknown fees are not evidence of a change. A known ongoing fee with an
-  // unconfirmed introductory fee must still require review if a waiver is recorded.
+  // Missing fee evidence cannot establish a change. If the catalog records a
+  // first-year fee, require evidence of that fee before reconfirming the offer.
   const introChanged=firstYearAnnualFee!=null && firstYearAnnualFee!==(c.firstYearAnnualFee??null);
   const introUnconfirmed=firstYearAnnualFee==null && c.firstYearAnnualFee!=null;
   const changed=x.bonus!==Number(c.bonus||0) || x.spend!==Number(c.spend||0) || (af!=null && af!==c.af) || introChanged || (x.spendPeriod && normalize(x.spendPeriod)!==normalize(c.spendPeriod||''));
