@@ -208,6 +208,7 @@ data.savedCardIds=Array.isArray(data.savedCardIds)?[...new Set(data.savedCardIds
 // Card catalog is loaded from cards.json so offer/link updates do not require rebuilding the UI.
 let BUSINESS_CATALOG=[];
 let PERSONAL_CATALOG=[];
+let popularCardPick=null;
 const CATALOG_VERSION='2026-10-13.3';
 // v11.3.42: prior ownership is neutral unless a verified official issuer rule restricts eligibility; previously held cards no longer count as current benefit overlap.
 
@@ -2393,6 +2394,7 @@ async function loadCatalog(){
     if(!payload||!Array.isArray(payload.cards)) throw new Error('Invalid cards.json');
     BUSINESS_CATALOG=payload.cards.filter(c=>c.type==='Business');
     PERSONAL_CATALOG=payload.cards.filter(c=>c.type==='Personal');
+    popularCardPick=payload.popularCard||null;
     if(payload.catalogVersion) data.catalogSourceVersion=payload.catalogVersion;
     migrateV8();
     data.catalogLoadStatus='live';
@@ -2455,12 +2457,31 @@ function finishSimpleSearch(){
 }
 function openFindFlow(){if(data.profile.simpleGoal&&data.profile.setupComplete){simpleStep=0;setSearchMode('results');data.profile.editingPreferences=false;save();render();showView('applyView');}else simpleGo(0);}
 function changeFindAnswers(){data.profile.editingPreferences=false;simpleGo(0);}
+function popularCardHTML(){
+  const pick=popularCardPick;
+  if(!pick||data.catalogLoadStatus!=='live'||!/^https:\/\//i.test(pick.sourceUrl))return '';
+  const reviewAge=daysTo(pick.reviewedDate);
+  const daysLeft=daysTo(pick.showThrough);
+  if(!Number.isFinite(reviewAge)||reviewAge>0||!Number.isFinite(daysLeft)||daysLeft<0)return '';
+  const offer=data.offers.find(card=>card.id===pick.cardId);
+  if(!offer||offer.status!=='open'||offerDataQuality(offer).needsReview)return '';
+  const reviewed=new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(pick.reviewedDate));
+  return `<aside class="card" aria-labelledby="popularCardHeading" style="margin-top:16px">
+    <h3 id="popularCardHeading">Most Popular Right Now</h3>
+    <div class="small">Editorial pick based on recent coverage · Reviewed ${htmlSafe(reviewed)}</div>
+    <div class="item-title" style="margin-top:9px">${htmlSafe(offer.issuer)} ${htmlSafe(offer.name)}</div>
+    <div class="meta">${htmlSafe(friendlyOfferLabel(offer))} · ${htmlSafe(currentSpendLabel(offer))} · ${htmlSafe(annualFeeLabel(offer))} annual fee</div>
+    <p class="small">${htmlSafe(pick.reason)} <a href="${htmlSafe(pick.sourceUrl)}" referrerpolicy="no-referrer">Read the coverage</a></p>
+    ${issuerLinkHTML(offer)}
+  </aside>`;
+}
 function home(){
   const returning=data.profile.simpleGoal&&data.profile.setupComplete;
   return `<div class="calm-home"><div class="preview-tag">LESS GUESSWORK. MORE GOOD STUFF.</div><h2>Your money called.<br><span class="hero-punch">It wants better perks.</span></h2><p class="calm-lead">You do the spending. Let the card do something useful for once.</p>
   ${returning?`<button class="resume-search" onclick="openFindFlow()"><span><b>Your matches missed you.</b><small>Same preferences. Zero repeat interrogation.</small></span><span aria-hidden="true">→</span></button>`:''}
   <div class="goal-label">What are we making your next card do?</div><div class="goal-stack">
   ${[['cash','💵','Earn more cash back','Because “thanks for your purchase” isn’t a reward.'],['travel','✈️','Help pay for travel','Your grocery bill could use a side hustle. Preferably airfare.'],['bonus','🎉','Go big on the welcome bonus','Make the bank roll out the red carpet—in cash or points. Meet the spending requirement. Collect your welcome bonus.']].map(([key,icon,title,sub])=>`<button class="goal-card" onclick="chooseSimpleGoal('${key}')"><span class="goal-icon" aria-hidden="true">${icon}</span><span><b>${title}</b><small>${sub}</small></span><span class="goal-arrow" aria-hidden="true">›</span></button>`).join('')}</div>
+  ${popularCardHTML()}
   <div class="calm-footer">Card math. With a pulse.<br><span>Preferences stay on this device.</span></div><button class="text-link" onclick="browseCards()">Just here to window-shop? Browse cards →</button></div>`;
 }
 function simpleBonusRank(){
