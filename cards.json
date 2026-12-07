@@ -6,7 +6,7 @@
     "cardId": 8202,
     "reviewedDate": "2026-12-06",
     "showThrough": "2026-12-20",
-    "reason": "Recent coverage highlighted the welcome bonus and hotel and shopping credits that reset in January.",
+    "reason": "Recent coverage highlighted this card’s welcome offer. Compare it with your own matches before applying.",
     "sourceUrl": "https://www.doctorofcredit.com/citi-strata-elite-signup-bonus-75000-points-300-rakuten-cashback-triple-dip-opportunity/"
   },
   "cards": [
@@ -3778,7 +3778,14 @@
       "spendPeriod": "3 months",
       "offerSourceUrl": "https://www.citi.com/credit-cards/citi-strata-elite-credit-card",
       "offerSourceCheckedDate": "2026-12-06",
-      "offerVerificationMethod": "Manual review of official issuer page"
+      "offerVerificationMethod": "Manual review of official issuer page",
+      "hotTips": [
+        {
+          "text": "Check Rakuten for a separate application incentive before applying. Availability and payout vary by account; follow the portal’s tracking requirements and confirm the issuer offer still matches. Do not assume a payout until confirmed.",
+          "url": "https://www.rakuten.com/",
+          "reviewedDate": "2026-12-07"
+        }
+      ]
     },
     {
       "id": 8205,

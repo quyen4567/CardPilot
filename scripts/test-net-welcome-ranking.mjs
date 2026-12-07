@@ -141,7 +141,8 @@ assert.match(eliteNetText(),/With Citigold Private Client, if eligible:<\/b> \$1
 assert.match(eliteNetText(),/\$595 first-year relationship statement credit. Citi bills the \$595 fee in full/);
 assert.match(eliteNetText(),/At renewal: \$450 after the \$145 relationship statement credit/);
 assert.equal(run('annualFeeLabel(elite)'),'$595');
-assert.match(run('popularCardHTML()'),/With Citigold Private Client, if eligible/);
+assert.match(run('popularCardHTML()'),/with Citigold Private Client credit if eligible/);
+assert.doesNotMatch(run('popularCardHTML()'),/At renewal:|Hot tip|Rakuten/);
 assert.match(run('calmOfferCard({offer:elite})'),/With Citigold Private Client, if eligible/);
 run("data.profile.relationships.citi='citigold'");
 assert.match(eliteNetText(),/With Citigold, if eligible:<\/b> \$750–\$975/);
