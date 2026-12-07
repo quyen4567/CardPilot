@@ -197,8 +197,8 @@ assert.equal(fullReview.records.filter(c=>c.status==='confirmed').length,fullRev
 for(const record of fullReview.records){
   const card=context.reviewedCatalog.find(c=>c.id===record.id);
   assert(record.evidence.sourceUrl);
-  // Business Altitude Connect was verified after the archived review.
-  if(card&&card.id!==7504)assert.equal(card.verified,record.status==='confirmed');
+  // Business Altitude Connect and Citi Strata Elite were verified after this review.
+  if(card&&![7504,8202].includes(card.id))assert.equal(card.verified,record.status==='confirmed');
 }
 context.fetch=async()=>({ok:true,json:async()=>({cards:context.reviewedCatalog})});
 await run('loadCatalog()');
@@ -409,3 +409,30 @@ run("data.profile.bonusEstimateBasis='high'");
 assert.equal(run(`(${compare})('estimatedBonus')`), 7504);
 assert.equal(run(`(${compare})('pointsBonus')`), 7504);
 console.log('Non-airline bonus, redemption, ongoing rewards and ranking checks passed for all seven cards.');
+
+const spotlight={
+  cardId:1,reviewedDate:'2026-12-06',showThrough:'2026-12-20',
+  reason:'Recent coverage',sourceUrl:'https://example.org/review'
+};
+const spotlightCatalog={popularCard:spotlight,cards:[{...context.fixtures[0],status:'open',verifiedDate:spotlight.reviewedDate}]};
+let spotlightDate=new Date(`${spotlight.reviewedDate}T12:00:00`);
+context.Date=class extends Date {
+  constructor(...args){super(...(args.length?args:[spotlightDate]));}
+  static now(){return spotlightDate.getTime();}
+};
+context.fetch=async()=>({ok:true,json:async()=>spotlightCatalog});
+await run('loadCatalog()');
+assert.match(run('home()'), /Most Popular Right Now/);
+assert.match(run('popularCardHTML()'), /Editorial pick based on recent coverage/);
+assert.match(run('popularCardHTML()'), /Fixture Purchase required[\s\S]*\$200 cash back/);
+assert.match(run('popularCardHTML()'), /href="https:\/\/example\.org\/review"/);
+
+run("data.catalogLoadStatus='fallback'");
+assert.equal(run('popularCardHTML()'),'','Fallback data cannot power a current editorial pick');
+run("data.catalogLoadStatus='live';data.offers.find(card=>card.id===popularCardPick.cardId).verified=false");
+assert.equal(run('popularCardHTML()'),'','Unverified offers are hidden from the spotlight');
+run("data.offers.find(card=>card.id===popularCardPick.cardId).verified=true");
+spotlightDate=new Date(`${spotlight.showThrough}T12:00:00`);
+assert.match(run('popularCardHTML()'), /Most Popular Right Now/);
+spotlightDate.setDate(spotlightDate.getDate()+1);
+assert.equal(run('popularCardHTML()'),'','The spotlight expires after the last review date');

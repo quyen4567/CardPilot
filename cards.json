@@ -1,7 +1,14 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026-12-06.2",
-  "generatedAt": "2026-12-06T21:52:01.690Z",
+  "catalogVersion": "2026-12-07.1",
+  "generatedAt": "2026-12-07T00:04:17.384Z",
+  "popularCard": {
+    "cardId": 8202,
+    "reviewedDate": "2026-12-06",
+    "showThrough": "2026-12-20",
+    "reason": "Recent coverage highlighted the welcome bonus and hotel and shopping credits that reset in January.",
+    "sourceUrl": "https://www.doctorofcredit.com/citi-strata-elite-signup-bonus-75000-points-300-rakuten-cashback-triple-dip-opportunity/"
+  },
   "cards": [
     {
       "id": 7001,
@@ -3691,6 +3698,87 @@
       "monitoringStatus": "manual-review-required",
       "offerReviewDate": "2026-11-16",
       "confidence": "official-public-source"
+    },
+    {
+      "id": 8202,
+      "issuer": "Citi",
+      "name": "Strata Elite",
+      "type": "Personal",
+      "bonus": 75000,
+      "unit": "ThankYou points",
+      "hist": 100000,
+      "spend": 6000,
+      "af": 595,
+      "reports": true,
+      "status": "open",
+      "verified": true,
+      "verifiedDate": "2026-12-06",
+      "offerState": "verified-current",
+      "offerNote": "The annual fee is billed in full. Qualifying Citigold Private Clients can receive a $595 first-year relationship statement credit and $145 annually thereafter. Qualifying Citigold clients can receive $145 each year.",
+      "relationshipStatementCredits": {
+        "requiredAnnualFee": 595,
+        "citigold": { "firstYear": 145, "renewal": 145 },
+        "private": { "firstYear": 595, "renewal": 145 }
+      },
+      "tags": [
+        "travel",
+        "transferable",
+        "premium",
+        "citi"
+      ],
+      "issuerUrl": "https://www.citi.com/credit-cards/citi-strata-elite-credit-card",
+      "monitorExpected": [
+        "75,000",
+        "6,000",
+        "3 months",
+        "595"
+      ],
+      "issuerUrlVerified": "2026-12-06",
+      "offerType": "public-current",
+      "confidence": "official-issuer",
+      "histResearchDate": "2026-09-27",
+      "histStatus": "tracked-catalog-history",
+      "eligibilityNote": "Citi states the new-account bonus is not available if you currently have or previously had this same Strata product; other account-history factors can also affect eligibility.",
+      "eligibilityVerifiedDate": "2026-12-06",
+      "pointsEarnCurrency": "thankyou",
+      "pointsCatchAllRate": 1.5,
+      "pointsCategories": [
+        {
+          "rate": 12,
+          "category": "hotels, car rentals and attractions through Citi Travel",
+          "type": "portal"
+        },
+        {
+          "rate": 6,
+          "category": "air travel through Citi Travel",
+          "type": "portal"
+        },
+        {
+          "rate": 6,
+          "category": "restaurants during Citi Nights",
+          "type": "time-window",
+          "capNote": "Citi Nights applies Friday and Saturday from 6 PM–6 AM ET under current terms."
+        },
+        {
+          "rate": 3,
+          "category": "restaurants outside Citi Nights",
+          "type": "fixed"
+        }
+      ],
+      "pointsEarnVerifiedDate": "2026-12-06",
+      "welcomeEligibility": {
+        "status": "verified",
+        "source": "official-issuer",
+        "sourceUrl": "https://www.citi.com/credit-cards/citi-strata-elite-credit-card",
+        "verifiedDate": "2026-12-06",
+        "ruleType": "same-card-ever",
+        "summary": "Citi states the new account bonus is not available if you currently have or previously had a Citi Strata Elite account."
+      },
+      "monitoringStatus": "source-configured",
+      "spendPeriod": "3 months",
+      "offerSourceUrl": "https://www.citi.com/credit-cards/citi-strata-elite-credit-card",
+      "offerSourceCheckedDate": "2026-12-06",
+      "offerVerificationMethod": "Manual review of official issuer page"
     },
     {
       "id": 8205,
