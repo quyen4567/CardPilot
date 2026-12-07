@@ -761,7 +761,11 @@ function relationshipEffect(o){const r=data.profile.relationships||{},tags=offer
     return {score,reasons,cautions};
   }
   if(o.issuer==='Bank of America'||tags.bofa){if(o.type==='Personal'&&r.bofaPersonal&&r.bofaPersonal!=='none'){const m={member:[2,'10%'],'preferred-plus':[4,'25%'],'preferred-honors':[7,'50%'],premier:[10,'75%']}[r.bofaPersonal];if(m){score+=m[0];reasons.push(`Your BofA/Merrill relationship can add a ${m[1]} rewards bonus on eligible personal BofA cards.`)}}if(o.type==='Business'&&r.bofaBusiness&&r.bofaBusiness!=='none'){const m={gold:[4,'25%'],platinum:[7,'50%'],'platinum-honors':[10,'75%']}[r.bofaBusiness];if(m){score+=m[0];reasons.push(`Your Preferred Rewards for Business tier can add a ${m[1]} rewards bonus on eligible BofA business cards.`)}}const bi=bofaOngoingInfo(o);if(bi){if(bi.choiceRate){const cp=cashPromoInfo(o);if(cp&&cp.relationshipAdjusted){reasons.push(`Your BofA relationship raises the first-year eligible choice-category rate to as much as ${cp.rate.toFixed(2)}% (${cp.publicRate.toFixed(0)}% without the relationship boost), then up to ${bi.choiceRate.toFixed(2)}% after year 1, under current caps and terms.`)}else{reasons.push(`Your relationship can raise the eligible choice-category rate to as much as ${bi.choiceRate.toFixed(2)}% under current caps and terms.`)}}else{reasons.push(`Your relationship raises general earning on this card to about ${bi.generalRate.toFixed(3)}% equivalent${bi.travelDiningRate?` and travel/dining earning to ${bi.travelDiningRate.toFixed(2)} points/$`:''}.`);if(bi.spend&&bi.annual){reasons.push(`At ${annualSpendLabel()}, estimated ongoing general-spend rewards are about ${fmt(Math.round(bi.annual))} per year before fees and credits.`);const d=bi.incrementalVs2||0;if(d>=1000)score+=10;else if(d>=500)score+=7;else if(d>=250)score+=4;else if(d>=100)score+=2;}}}}
-  if(o.issuer==='Citi'&&name.includes('strata elite')){if(r.citi==='citigold'){score+=10;reasons.push('Your Citigold relationship can improve Strata Elite economics through relationship credits under current terms.')}if(r.citi==='private'){score+=15;reasons.push('Your Citigold Private Client relationship can materially improve Strata Elite economics through relationship credits under current terms.')}}
+  const citiCredit=citiRelationshipCredit(o);
+  if(citiCredit){
+    score+=r.citi==='private'?15:10;
+    reasons.push(`Your saved Citi tier could qualify you for a ${fmt(citiCredit.firstYear)} first-year relationship statement credit.`);
+  }
   if(name.includes('charles schwab')){if(!r.schwab||r.schwab==='none'){score-=18;cautions.push('This card requires an eligible Schwab relationship.')}else{score+=r.schwab==='eligible'?4:r.schwab==='250k'?8:r.schwab==='1m'?12:18;reasons.push('Your Schwab relationship can improve access and relationship benefits for this card under current terms.')}}
   if(name.includes('morgan stanley')){if(!r.morganStanley||r.morganStanley==='none'){score-=18;cautions.push('This card requires an eligible Morgan Stanley relationship.')}else if(r.morganStanley==='cashplus'){score+=20;reasons.push('Your eligible Morgan Stanley Platinum CashPlus relationship may provide an annual engagement bonus that can offset the Platinum annual fee.')}else{score+=5;reasons.push('You have the eligible Morgan Stanley relationship required for this card.')}}
   if(issuer==='robinhood'||name.includes('robinhood')){if(r.robinhood==='gold-card'){score-=25;cautions.push('You already have the Robinhood Gold Card.')}else if(r.robinhood==='gold'){score+=6;reasons.push('Your Robinhood Gold membership satisfies the current membership requirement for the Gold Card.')}else{cautions.push('The card itself has a $0 annual fee, but an annual Robinhood Gold subscription is required to apply for and maintain the card; waitlist/invitation access also applies.')}}
@@ -1669,9 +1673,37 @@ function netWelcomeBonusRange(o,value=welcomeBonusValues(o)){
   if(!Number.isFinite(value.low)||!Number.isFinite(value.high)||value.high<=0)return null;
   return afterFirstYearAnnualFee(o,value);
 }
+function citiRelationshipCredit(o){
+  const tier=data.profile.relationships?.citi;
+  if(data.profile.applyRelationships===false||o.issuer!=='Citi'
+      ||(tier!=='citigold'&&tier!=='private'))return null;
+  const terms=o.relationshipStatementCredits;
+  if(!terms||o.status!=='open'||offerDataQuality(o).needsReview)return null;
+  const fee=terms.requiredAnnualFee;
+  if(!Number.isFinite(fee)||fee<=0||o.af!==fee||(o.firstYearAnnualFee??o.af)!==fee)return null;
+  const credit=terms[tier];
+  if(!credit||![credit.firstYear,credit.renewal].every(v=>Number.isFinite(v)&&v>0&&v<=fee))return null;
+  return {firstYear:credit.firstYear,renewal:credit.renewal,
+    label:tier==='private'?'Citigold Private Client':'Citigold'};
+}
+function addRelationshipCredit(net,credit){
+  return {low:net.low+credit.firstYear,high:net.high+credit.firstYear};
+}
+function bonusNetForRanking(o){
+  const standard=netWelcomeBonusRange(o);
+  const credit=citiRelationshipCredit(o);
+  return standard&&credit?addRelationshipCredit(standard,credit):standard;
+}
 function netWelcomeBonusText(o,value){
   const net=afterFirstYearAnnualFee(o,value);
-  return net?`<div class="small"><b>After first-year annual fee:</b> ${bonusDollarRange(net)}</div>`:'';
+  if(!net)return '';
+  const standard=`<div class="small"><b>After first-year annual fee:</b> ${bonusDollarRange(net)}</div>`;
+  const credit=citiRelationshipCredit(o);
+  if(!credit||!netWelcomeBonusRange(o,value))return standard;
+  return standard+`<div class="small"><b>With ${credit.label}, if eligible:</b> ${bonusDollarRange(addRelationshipCredit(net,credit))}</div>
+    <div class="small">${fmt(credit.firstYear)} first-year relationship statement credit. Citi bills the ${fmt(o.af)} fee in full.</div>
+    <div class="small">At renewal: ${fmt(o.af-credit.renewal)} after the ${fmt(credit.renewal)} relationship statement credit, if eligible.</div>
+    <div class="small">You must be the primary cardmember and own a deposit account in the qualifying tier when the fee is charged.</div>`;
 }
 function subReturnPercent(r){
   const low=r.low.toFixed(1), high=r.high.toFixed(1);
@@ -1718,7 +1750,7 @@ function primaryBonusRank(){
 function primaryBonusCandidates(pool, rank){
   if(rank==='netBonus'){
     const basis=bonusEstimateBasis();
-    return pool.map(match=>({match,net:netWelcomeBonusRange(match.offer)}))
+    return pool.map(match=>({match,net:bonusNetForRanking(match.offer)}))
       .filter(({net})=>net!==null)
       .sort((a,b)=>b.net[basis]-a.net[basis]
         ||(a.match.offer.spend??Infinity)-(b.match.offer.spend??Infinity)
@@ -2471,6 +2503,7 @@ function popularCardHTML(){
     <div class="small">Editorial pick based on recent coverage · Reviewed ${htmlSafe(reviewed)}</div>
     <div class="item-title" style="margin-top:9px">${htmlSafe(offer.issuer)} ${htmlSafe(offer.name)}</div>
     <div class="meta">${htmlSafe(friendlyOfferLabel(offer))} · ${htmlSafe(currentSpendLabel(offer))} · ${htmlSafe(annualFeeLabel(offer))} annual fee</div>
+    ${netWelcomeBonusText(offer,welcomeBonusValues(offer))}
     <p class="small">${htmlSafe(pick.reason)} <a href="${htmlSafe(pick.sourceUrl)}" referrerpolicy="no-referrer">Read the coverage</a></p>
     ${issuerLinkHTML(offer)}
   </aside>`;
@@ -2546,7 +2579,13 @@ function calmOfferCard(x,rank=0,showReason=false){
   const caution=fit.cautions?.[0];
   return `<article class="calm-offer ${rank===1?'best-offer':''}">${rank?`<div class="offer-eyebrow">${rank===1?'THE FRONT-RUNNER':`ALSO IN THE RUNNING · ${rank}`}</div>`:''}<div class="issuer-label">${htmlSafe(o.issuer)} · ${htmlSafe(o.type)}</div><h3>${htmlSafe(o.name)}</h3>${!checked?'<div class="pending-label">Offer needs verification</div>':''}<div class="offer-reward">${htmlSafe(friendlyOfferLabel(o))}</div>${rank&&showsBonusEstimates()?rankedBonusEstimateHTML(o):''}${checked?offerVisualBadgesHTML(o):''}${earningPreview(o)}<div class="offer-metrics"><div><span>To earn the bonus</span><b>${htmlSafe(o.spend===0?'No minimum purchase amount':currentSpendLabel(o))}</b></div><div><span>Annual fee</span><b>${annualFeeLabel(o)}</b></div></div>${(rank||showReason)?`<p class="fit-line">${htmlSafe(reason)}</p>`:''}${caution?`<p class="essential-caution">${htmlSafe(caution)}</p>`:''}<div class="calm-card-actions">${saveCardButtonHTML(o)}<button class="btn secondary" onclick="showView('savedCardsView')">Compare saved</button></div>
   ${o.status==='closed-new'?'':issuerLinkHTML(o)}
-  <details class="calm-details"><summary>Offer details</summary><div class="detail-body">${bonusValueText(o)}${subReturnText(o)}${cashPromoText(o)}${categoryCashBackText(o)}${pointEarningText(o)}${catchAllCashText(o)}${personalReportingWarningHTML(o)}${perksHTML(o)}${lifestyleGuidanceHTML(o)}${bofaOngoingText(o)}${bonusEligibilityText(o)}${rank?five24AfterApprovalHTML(o):''}<p class="small">${htmlSafe(o.offerNote||'')}</p><p class="small">${htmlSafe(historicalOfferText(o))}</p>${cardHistoryActionsHTML(o)}<p class="small">${checked?'Checked '+htmlSafe(o.verifiedDate):'Terms need verification'} · Confirm the offer and eligibility with the issuer.</p></div></details></article>`;
+  <details class="calm-details"><summary>Offer details</summary><div class="detail-body">${bonusValueText(o)}${o.relationshipStatementCredits&&!(rank&&showsBonusEstimates())?netWelcomeBonusText(o,welcomeBonusValues(o)):''}${subReturnText(o)}${cashPromoText(o)}${categoryCashBackText(o)}${pointEarningText(o)}${catchAllCashText(o)}${personalReportingWarningHTML(o)}${perksHTML(o)}${lifestyleGuidanceHTML(o)}${bofaOngoingText(o)}${bonusEligibilityText(o)}${rank?five24AfterApprovalHTML(o):''}<p class="small">${htmlSafe(o.offerNote||'')}</p><p class="small">${htmlSafe(historicalOfferText(o))}</p>${cardHistoryActionsHTML(o)}<p class="small">${checked?'Checked '+htmlSafe(o.verifiedDate):'Terms need verification'} · Confirm the offer and eligibility with the issuer.</p></div></details></article>`;
+}
+function netBonusRankingDescription(){
+  const tier=data.profile.relationships?.citi;
+  const note=data.profile.applyRelationships!==false&&(tier==='citigold'||tier==='private')
+    ? ' Includes conditional Citi relationship credits where applicable.' : '';
+  return `<p>Ranked by estimated welcome bonus value after the first-year annual fee. Excludes purchase rewards and ongoing benefits.${note}</p>`;
 }
 function apply(){
   if(data.profile.editingPreferences)return `<button class="text-link back-link" onclick="data.profile.editingPreferences=false;save();render();showView('applyView')">← Back to matches</button>`+advancedOnboarding();
@@ -2557,7 +2596,7 @@ function apply(){
   const bonusRank=primaryBonusRank();
   const pool=refinementCandidates();
   const compareBonuses=bonusRank==='cashBonus'||bonusRank==='pointsBonus';
-  return `<div class="results-heading"><div class="preview-tag">THE SHORTLIST. FINALLY.</div><h2>A shorter list.<br>You’re welcome.</h2><p>${htmlSafe(pathLabel())} · ${htmlSafe(feePrefLabel())}</p>${rank!=='overall'?`<p>${nextPriorityLabels[rank]}</p>`:bonusRank==='cashBonus'?'<p>Ranked by fixed cash welcome bonus before annual fees.</p>':bonusRank==='pointsBonus'?'<p>Ranked by the number of points or miles. Redemption values vary by program.</p>':bonusRank==='estimatedBonus'?'<p>Cash and travel points are ranked together by estimated dollar value before annual fees.</p>':bonusRank==='netBonus'?'<p>Ranked by estimated welcome bonus value after the first-year annual fee. Excludes purchase rewards and ongoing benefits.</p>':''}${showsBonusEstimates()?bonusEstimateBasisHTML():''}${compareBonuses?'<button class="text-link" onclick="compareCashAndTravelBonuses()">Compare cash and travel points</button>':''}<button class="text-link" onclick="changeFindAnswers()">✏️ Change my search</button><button class="text-link" onclick="restartFindFlow()">↻ Start over</button></div>
+  return `<div class="results-heading"><div class="preview-tag">THE SHORTLIST. FINALLY.</div><h2>A shorter list.<br>You’re welcome.</h2><p>${htmlSafe(pathLabel())} · ${htmlSafe(feePrefLabel())}</p>${rank!=='overall'?`<p>${nextPriorityLabels[rank]}</p>`:bonusRank==='cashBonus'?'<p>Ranked by fixed cash welcome bonus before annual fees.</p>':bonusRank==='pointsBonus'?'<p>Ranked by the number of points or miles. Redemption values vary by program.</p>':bonusRank==='estimatedBonus'?'<p>Cash and travel points are ranked together by estimated dollar value before annual fees.</p>':bonusRank==='netBonus'?netBonusRankingDescription():''}${showsBonusEstimates()?bonusEstimateBasisHTML():''}${compareBonuses?'<button class="text-link" onclick="compareCashAndTravelBonuses()">Compare cash and travel points</button>':''}<button class="text-link" onclick="changeFindAnswers()">✏️ Change my search</button><button class="text-link" onclick="restartFindFlow()">↻ Start over</button></div>
   <div class="list" id="recommendationResults">${pool.length?pool.slice(0,simpleLimit).map((x,i)=>calmOfferCard(x,i+1)).join(''):`<div class="empty-state">${showsNetBonusEstimates()?'<h3>No ranked matches</h3><p>No matching offers have a usable welcome-bonus estimate and first-year annual fee.</p>':'<h3>Well, that’s a picky combination.</h3><p>No confirmed offers fit these settings. Try different filters—your budget still gets the final say.</p>'}<button onclick="changeFindAnswers()">Change search</button><button class="btn ghost" onclick="clearRefinement()">Reset fine-tuning</button></div>`}</div>
   ${pool.length>simpleLimit?`<button class="btn ghost more-matches" onclick="simpleLimit+=5;render();showView('applyView',true)">Show next ${Math.min(5,pool.length-simpleLimit)} matches ↓</button>`:''}<p class="quiet-note">Recommendations use available offer terms and your preferences. Approval and welcome-bonus eligibility are determined by the issuer.</p><details class="calm-details"><summary>How estimates work</summary>${valuationInfoHTML().replace(/^<details[^>]*><summary>.*?<\/summary>|<\/details>$/g,'')}</details>
   ${additionalMatchGroupsHTML(pool)}

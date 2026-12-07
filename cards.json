@@ -3714,7 +3714,12 @@
       "verified": true,
       "verifiedDate": "2026-12-06",
       "offerState": "verified-current",
-      "offerNote": "Qualifying Citigold Private Clients can receive a $595 first-year relationship statement credit and $145 annually thereafter. Qualifying Citigold clients can receive $145 annually. Citi’s public welcome bonus and eligibility terms apply.",
+      "offerNote": "The annual fee is billed in full. Qualifying Citigold Private Clients can receive a $595 first-year relationship statement credit and $145 annually thereafter. Qualifying Citigold clients can receive $145 each year.",
+      "relationshipStatementCredits": {
+        "requiredAnnualFee": 595,
+        "citigold": { "firstYear": 145, "renewal": 145 },
+        "private": { "firstYear": 595, "renewal": 145 }
+      },
       "tags": [
         "travel",
         "transferable",

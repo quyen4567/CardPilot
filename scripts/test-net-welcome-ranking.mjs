@@ -114,3 +114,55 @@ for(const [mode,expected] of establishedModes){
   assert.equal(run('showsNetBonusEstimates()'),false);
 }
 console.log('Net first-year welcome-bonus ranking and results checks passed.');
+
+const eliteId=8202;
+context.reviewedSpotlight=catalog.popularCard;
+context.elite=context.reviewedCatalog.find(card=>card.id===eliteId);
+context.peer={...cashFixture,id:9916,name:'Comparable cash offer',bonus:1000,af:0};
+const rankPair=()=>Array.from(run("primaryBonusCandidates([elite,peer].map(offer=>({offer,fit:{score:0}})),'netBonus')"),({offer})=>offer.id);
+const rankedElite=()=>JSON.parse(run('JSON.stringify(bonusNetForRanking(elite))'));
+const eliteNetText=()=>run('netWelcomeBonusText(elite,welcomeBonusValues(elite))');
+run("data.profile.applyRelationships=true;data.offers=[elite,peer];popularCardPick=reviewedSpotlight;data.catalogLoadStatus='live'");
+for(const basis of ['low','high']){
+  run(`data.profile.bonusEstimateBasis='${basis}'`);
+  for(const [tier,expected,order] of [
+    ['none',{low:605,high:830},[9916,eliteId]],
+    ['citigold',{low:750,high:975},[9916,eliteId]],
+    ['private',{low:1200,high:1425},[eliteId,9916]]
+  ]){
+    run(`data.profile.relationships={citi:'${tier}'}`);
+    assert.deepEqual(rankedElite(),expected);
+    assert.deepEqual(rankPair(),order);
+    assert.equal(netRange('elite'),'{"low":605,"high":830}');
+  }
+}
+assert.match(eliteNetText(),/After first-year annual fee:<\/b> \$605–\$830/);
+assert.match(eliteNetText(),/With Citigold Private Client, if eligible:<\/b> \$1,200–\$1,425/);
+assert.match(eliteNetText(),/\$595 first-year relationship statement credit. Citi bills the \$595 fee in full/);
+assert.match(eliteNetText(),/At renewal: \$450 after the \$145 relationship statement credit/);
+assert.equal(run('annualFeeLabel(elite)'),'$595');
+assert.match(run('popularCardHTML()'),/With Citigold Private Client, if eligible/);
+assert.match(run('calmOfferCard({offer:elite})'),/With Citigold Private Client, if eligible/);
+run("data.profile.relationships.citi='citigold'");
+assert.match(eliteNetText(),/With Citigold, if eligible:<\/b> \$750–\$975/);
+run("data.profile.relationships.citi='private';setRelationshipUse(false)");
+assert.equal(run("JSON.parse(localStorage.getItem('cardpilotData')).profile.applyRelationships"),false);
+assert.doesNotMatch(eliteNetText(),/relationship statement credit/);
+assert.deepEqual(rankedElite(),{low:605,high:830});
+assert.deepEqual(rankPair(),[9916,eliteId]);
+run('setRelationshipUse(true)');
+assert.deepEqual(rankedElite(),{low:1200,high:1425});
+for(const overrides of [
+  'relationshipStatementCredits:undefined', 'af:550', 'firstYearAnnualFee:0',
+  'verifiedDate:"2026-10-01"', 'status:"closed-new"', 'issuer:"Fixture"',
+  'relationshipStatementCredits:{...elite.relationshipStatementCredits,private:{firstYear:740,renewal:145}}'
+]){
+  assert.equal(run(`citiRelationshipCredit({...elite,${overrides}})`),null,overrides);
+}
+assert.equal(run('annualFeeLabel({...elite,firstYearAnnualFee:0})'),'$0 first year, then $595');
+assert.equal(run('bonusNetForRanking({...elite,bonusRestricted:true})'),null);
+run("data.profile.bonusEstimateBasis='low'");
+assert.deepEqual(Array.from(run("primaryBonusCandidates([elite,peer].map(offer=>({offer,fit:{score:0}})),'estimatedBonus')"),({offer})=>offer.id),[eliteId,9916]);
+run("data.profile.feePref='250';data.profile.subSpendPref='any';data.profile.simpleBonusRank='netBonus'");
+assert.deepEqual(getCandidateIds(),[9916]);
+console.log('Citi relationship amounts, ranking, fee labels, spotlight, and saved preference checks passed.');
