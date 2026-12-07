@@ -2623,7 +2623,7 @@ function rankedBonusEstimateHTML(o){
   const returnText=roi?`<div class="small"><b>${returnLabel}:</b> ${subReturnPercent(roi)}</div>`:'';
   const grossText=`<div class="small"><b>${label}:</b> ${bonusDollarRange(value)}</div>`;
   if(showsNetBonusEstimates())return netWelcomeBonusText(o,value,true)+grossText;
-  return high?grossText+returnText+netWelcomeBonusText(o,value):'';
+  return high?grossText+returnText+netWelcomeBonusText(o,value,true):'';
 }
 function calmOfferCard(x,rank=0,showReason=false){
   const o=x.offer,fit=x.fit||offerFit(o),checked=!offerDataQuality(o).needsReview;
