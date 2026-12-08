@@ -34,3 +34,54 @@ jobs:
 
       - name: Report catalog freshness (advisory)
         run: node scripts/release-audit.mjs cards.json "$RUNNER_TEMP/cardimize-release-audit.json" --report-only
+
+  mobile-browser:
+    name: Mobile browser checks (${{ matrix.device }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: iphone-se
+            browser: webkit
+          - device: pixel-7
+            browser: chromium
+            browser-arguments: --only-shell
+    env:
+      CARDIMIZE_MOBILE_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Install Playwright browser and system dependencies
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/cardimize-mobile"
+          npx playwright install --with-deps ${{ matrix.browser }} ${{ matrix.browser-arguments }} 2>&1 |
+            tee "$RUNNER_TEMP/cardimize-mobile/install.txt"
+
+      - name: Run mobile journeys
+        env:
+          CARDIMIZE_BROWSER_ARTIFACTS: ${{ runner.temp }}/cardimize-mobile
+        run: |
+          npm run test:mobile 2>&1 | tee "$CARDIMIZE_BROWSER_ARTIFACTS/results.txt"
+        shell: bash
+
+      - name: Upload screenshots and run log
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: cardimize-mobile-${{ matrix.device }}
+          path: ${{ runner.temp }}/cardimize-mobile
+          if-no-files-found: ignore
+          retention-days: 14
