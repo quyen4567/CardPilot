@@ -173,6 +173,10 @@
   </style>
 <link rel="stylesheet" href="redesign.css?v=12" />
 <link rel="stylesheet" href="motion.css" />
+<style>
+.consumer-policies{margin:24px 0 12px;padding:16px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.consumer-policies details{margin:8px 0}.consumer-policies summary{cursor:pointer;padding:6px 0;font-weight:600}.consumer-policies p{margin:0 0 10px}.consumer-offer-note{font-size:13px;line-height:1.5;margin:10px 0;color:var(--muted)}
+</style>
 </head>
 <body>
 <div id="stagingBanner" hidden style="background:#fff3cd;padding:10px 16px;text-align:center;font-weight:700">Staging preview · offers are still under review</div>
@@ -188,6 +192,15 @@
     <section id="moreView" class="hidden"></section>
     <section id="bankRulesView" class="hidden"></section>
     <section id="savedCardsView" class="hidden"></section>
+    <footer class="consumer-policies" aria-label="Consumer information">
+    <p><strong>Use credit responsibly.</strong> Spend only what you can afford and pay your full statement balance by the due date every month. Interest and fees can outweigh rewards.</p>
+    <p>We strive for accurate, current information. Offers may change or be personalized. Always verify terms with the issuer before applying.</p>
+    <details><summary>Terms of Use</summary><p>Cardimize provides educational comparisons and estimates, not individualized financial, legal or tax advice. We do not issue cards or guarantee approval, eligibility, savings or rewards. To the extent permitted by law, Cardimize is not responsible for losses resulting from reliance on estimates or changes to issuer terms. Nothing here limits rights that cannot lawfully be waived.</p></details>
+    <details><summary>Privacy Policy</summary><p>Your saved cards and preferences are stored in your browser on this device. Cardimize does not require bank credentials or an account. Hosting providers and external issuer or partner sites may process technical information under their own policies; partner links may use tracking identifiers. Clearing browser storage may remove your saved information.</p></details>
+    <details><summary>Affiliate Disclosure</summary><p>Cardimize may earn commissions or referral rewards through designated links. Compensation does not determine rankings. Issuer-direct alternatives are available alongside reviewed partner links.</p></details>
+    <details><summary>Editorial Policy</summary><p>Rankings use your selected preferences and available offer information, not compensation. We do not cover every product. Verification dates describe recorded checks, not a guarantee that an offer remains available.</p></details>
+    <details><summary>Responsible Credit Use</summary><p>Never overspend to earn rewards or bonuses. Review APR, fees and repayment terms before applying. Avoid unnecessary debt and pay your full statement balance on time.</p></details>
+  </footer>
   </main>
   <nav class="tabs" aria-label="Main navigation"><button class="tab active" data-view="homeView"><span aria-hidden="true">⌕</span>Find a Card</button><button class="tab" data-view="cardsView"><span aria-hidden="true">▣</span>My Cards</button><button class="tab" data-view="savedCardsView"><span aria-hidden="true">♡</span><b data-saved-nav>Saved</b></button></nav>
 </div>
@@ -1882,8 +1895,9 @@ function issuerLinkHTML(o){
   const dest=officialCardUrl(o),official=safeOfferUrl(dest?.url);
   if(!official)return '';
   const partner=reviewedPartnerOffer(o);
-  if(partner)return `<div class="application-choice"><a class="btn ghost issuer-link" href="${htmlSafe(safeOfferUrl(partner.url))}" rel="sponsored noopener noreferrer">View offer / Apply — partner link</a><p class="small">Cardimize may receive compensation if you use this ${partner.type==='referral'?'referral':'partner'} link. The reviewed bonus, spending requirement and fees match the issuer offer. Compensation does not change your ranking.</p><a class="text-link" href="${htmlSafe(official)}" referrerpolicy="no-referrer">View issuer offer directly</a></div>`;
-  return `<a class="btn ghost issuer-link" href="${htmlSafe(official)}" referrerpolicy="no-referrer">${dest.exact?'View offer / Apply at issuer':'Visit official issuer site'}</a>`;
+  const notice=`<p class="consumer-offer-note">${o.verified===true&&/^\d{4}-\d{2}-\d{2}$/.test(o.verifiedDate||'')&&!offerDataQuality(o).needsReview?'Last verified: '+htmlSafe(o.verifiedDate)+'. ':'Current terms need verification. '}Offers may change or be personalized. Verify terms with the issuer before applying. Spend only what you can repay; pay your full statement balance on time.</p>`;
+  if(partner)return `${notice}<div class="application-choice"><a class="btn ghost issuer-link" href="${htmlSafe(safeOfferUrl(partner.url))}" rel="sponsored noopener noreferrer">View offer / Apply — partner link</a><p class="small">Cardimize may receive compensation if you use this ${partner.type==='referral'?'referral':'partner'} link. The reviewed bonus, spending requirement and fees match the issuer offer. Compensation does not change your ranking.</p><a class="text-link" href="${htmlSafe(official)}" referrerpolicy="no-referrer">View issuer offer directly</a></div>`;
+  return `${notice}<a class="btn ghost issuer-link" href="${htmlSafe(official)}" referrerpolicy="no-referrer">${dest.exact?'View offer / Apply at issuer':'Visit official issuer site'}</a>`;
 }
 function cardHotTipsHTML(o){
   const tips=Array.isArray(o.hotTips)?o.hotTips:[];
@@ -2650,7 +2664,7 @@ function apply(){
   const compareBonuses=bonusRank==='cashBonus'||bonusRank==='pointsBonus';
   return `<div class="results-heading"><div class="preview-tag">THE SHORTLIST. FINALLY.</div><h2>A shorter list.<br>You’re welcome.</h2><p>${htmlSafe(pathLabel())} · ${htmlSafe(feePrefLabel())}</p>${rank!=='overall'?`<p>${nextPriorityLabels[rank]}</p>${rank==='keeper'?'<p>Credits default to $0. Set only credits you would use in each card’s details. Excludes welcome bonuses, portal extras and earning rewards.</p>':''}`:bonusRank==='cashBonus'?'<p>Ranked by fixed cash welcome bonus before annual fees.</p>':bonusRank==='pointsBonus'?'<p>Ranked by the number of points or miles. Redemption values vary by program.</p>':bonusRank==='estimatedBonus'?'<p>Cash and travel points are ranked together by estimated dollar value before annual fees.</p>':bonusRank==='netBonus'?netBonusRankingDescription():''}${showsBonusEstimates()?bonusEstimateBasisHTML():''}${compareBonuses?'<button class="text-link" onclick="compareCashAndTravelBonuses()">Compare cash and travel points</button>':''}<button class="text-link" onclick="changeFindAnswers()">✏️ Change my search</button><button class="text-link" onclick="restartFindFlow()">↻ Start over</button></div>
   <div class="list" id="recommendationResults">${pool.length?pool.slice(0,simpleLimit).map((x,i)=>calmOfferCard(x,i+1)).join(''):`<div class="empty-state">${showsNetBonusEstimates()?'<h3>No ranked matches</h3><p>No matching offers have a usable welcome-bonus estimate and first-year annual fee.</p>':'<h3>Well, that’s a picky combination.</h3><p>No confirmed offers fit these settings. Try different filters—your budget still gets the final say.</p>'}<button onclick="changeFindAnswers()">Change search</button><button class="btn ghost" onclick="clearRefinement()">Reset fine-tuning</button></div>`}</div>
-  ${pool.length>simpleLimit?`<button class="btn ghost more-matches" onclick="simpleLimit+=5;render();showView('applyView',true)">Show next ${Math.min(5,pool.length-simpleLimit)} matches ↓</button>`:''}<p class="quiet-note">Recommendations use available offer terms and your preferences. Approval and welcome-bonus eligibility are determined by the issuer.</p><details class="calm-details"><summary>How estimates work</summary>${valuationInfoHTML().replace(/^<details[^>]*><summary>.*?<\/summary>|<\/details>$/g,'')}</details>
+  ${pool.length>simpleLimit?`<button class="btn ghost more-matches" onclick="simpleLimit+=5;render();showView('applyView',true)">Show next ${Math.min(5,pool.length-simpleLimit)} matches ↓</button>`:''}<p class="quiet-note">Recommendations are estimates based on available offer terms and your preferences, not compensation. Approval, eligibility, rewards and savings are not guaranteed.</p><details class="calm-details"><summary>How estimates work</summary>${valuationInfoHTML().replace(/^<details[^>]*><summary>.*?<\/summary>|<\/details>$/g,'')}</details>
   ${additionalMatchGroupsHTML(pool)}
   ${refinementPanelHTML().replace('</details>','<button class="text-link expert-link" onclick="openPreferencePicker()">More controls: banks, travel brands & eligibility →</button></details>')}`;
 }
