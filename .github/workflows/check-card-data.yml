@@ -7,7 +7,7 @@ on:
     - cron: '15 14 * * *'
 
 permissions:
-  contents: write
+  contents: read
   issues: write
 
 concurrency:
@@ -15,93 +15,94 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  check-and-update:
+  monitor:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Checkout monitored commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '22'
+          package-manager-cache: false
 
-      - name: Run existing catalog verification
+      - name: Validate catalog and initialize report directories
+        id: inputs
         shell: bash
         run: |
-          if [ -f scripts/verify-catalog.mjs ]; then
-            node scripts/verify-catalog.mjs
-          else
-            echo 'scripts/verify-catalog.mjs not found; skipping existing catalog verification.'
-          fi
+          report_dir=$(mktemp -d "$RUNNER_TEMP/offer-reports.XXXXXXXX")
+          candidate_dir=$(mktemp -d "$RUNNER_TEMP/offer-candidate.XXXXXXXX")
+          printf 'OFFER_REPORT_DIR=%s\nOFFER_CANDIDATE_DIR=%s\n' "$report_dir" "$candidate_dir" >> "$GITHUB_ENV"
+          node scripts/validate-auto-update.mjs cards.json
+          node scripts/verify-catalog.mjs cards.json
 
-      - name: Validate automation inputs
-        run: node scripts/validate-auto-update.mjs cards.json
-
-      - name: Run existing link checker
-        continue-on-error: true
-        shell: bash
-        run: |
-          if [ -f scripts/check-links.mjs ]; then
-            node scripts/check-links.mjs
-          else
-            echo 'scripts/check-links.mjs not found; skipping link check.'
-          fi
+      - name: Check issuer links
+        id: links
+        run: node scripts/check-links.mjs cards.json "$OFFER_REPORT_DIR/link-report.json"
 
       - name: Check issuer offers
         id: offers
-        continue-on-error: true
-        run: node scripts/check-offers.mjs cards.json offer-report.json
+        # Still produce diagnostic evidence when the link checker has failed.
+        if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
+        run: node scripts/check-offers.mjs cards.json "$OFFER_REPORT_DIR/offer-report.json"
 
-      - name: Apply only high-confidence offer changes
-        if: always()
-        run: node scripts/auto-update-offers.mjs cards.json offer-report.json
-
-      - name: Validate catalog after automatic updates
-        if: always()
-        run: node scripts/validate-auto-update.mjs cards.json
-
-      - name: Re-run existing catalog verification
-        if: always()
-        continue-on-error: true
+      - name: Prepare a catalog patch for review
+        id: candidate
+        if: ${{ success() && steps.links.outcome == 'success' && steps.offers.outcome == 'success' }}
         shell: bash
         run: |
-          if [ -f scripts/verify-catalog.mjs ]; then
-            node scripts/verify-catalog.mjs
+          scripts/prepare-offer-candidate.sh "$OFFER_REPORT_DIR" "$OFFER_CANDIDATE_DIR"
+          if [[ -s "$OFFER_CANDIDATE_DIR/cards.patch" ]]; then
+            echo 'available=true' >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Add automation summary
-        if: always()
-        shell: bash
-        run: |
-          echo '' >> "$GITHUB_STEP_SUMMARY"
-          echo '## CardPilot automatic offer update' >> "$GITHUB_STEP_SUMMARY"
-          if [ -f auto-update-report.json ]; then
-            node -e "const r=require('./auto-update-report.json'); console.log('- Auto-updated: '+(r.autoUpdated||0)+'\n- Needs human review: '+(r.needsHumanReview||0))" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo '- No auto-update report was produced.' >> "$GITHUB_STEP_SUMMARY"
-          fi
+      - name: Upload monitoring reports
+        if: ${{ !cancelled() && env.OFFER_REPORT_DIR != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: offer-monitoring-reports
+          path: ${{ env.OFFER_REPORT_DIR }}/
+          if-no-files-found: ignore
+          retention-days: 30
 
+      - name: Upload review candidate
+        if: steps.candidate.outputs.available == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: offer-catalog-review-candidate
+          path: ${{ env.OFFER_CANDIDATE_DIR }}/
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Create or update review notification issue
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/github-script@v7
+        env:
+          MONITOR_STATUS: ${{ job.status }}
         with:
           script: |
             const fs = require('fs');
+            const path = require('path');
+            const reports = process.env.OFFER_REPORT_DIR;
+            const failedChecks = process.env.MONITOR_STATUS === 'failure';
             const title = '[CardPilot] Offer review needed';
             let offer = {};
             let auto = {};
-            try { offer = JSON.parse(fs.readFileSync('offer-report.json','utf8')); } catch {}
-            try { auto = JSON.parse(fs.readFileSync('auto-update-report.json','utf8')); } catch {}
+            try { offer = JSON.parse(fs.readFileSync(path.join(reports, 'offer-report.json'), 'utf8')); } catch {}
+            try { auto = JSON.parse(fs.readFileSync(path.join(reports, 'auto-update-report.json'), 'utf8')); } catch {}
 
             const needsReview = Number(offer?.counts?.needs_review || 0);
             const blocked = Number(offer?.counts?.blocked_by_issuer || 0);
             const broken = Number(offer?.counts?.broken || 0);
             const human = Number(auto?.needsHumanReview || 0);
-            const shouldNotify = needsReview > 0 || broken > 0 || human > 0;
+            const shouldNotify = failedChecks || needsReview > 0 || blocked > 0 || broken > 0 || human > 0;
 
             const owner = context.repo.owner;
             const repo = context.repo.repo;
@@ -121,6 +122,7 @@ jobs:
               const body = [
                 `@${owner} CardPilot found items that need attention.`,
                 '',
+                `- Workflow step failed: ${failedChecks ? 'yes' : 'no'}`,
                 `- Needs review: ${needsReview}`,
                 `- Human-review offer changes: ${human}`,
                 `- Broken sources: ${broken}`,
@@ -148,27 +150,3 @@ jobs:
               });
               await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed' });
             }
-
-      - name: Commit safe catalog and monitoring changes
-        if: always()
-        shell: bash
-        run: |
-          git add cards.json offer-report.json auto-update-report.json 2>/dev/null || true
-          if git diff --cached --quiet; then
-            echo 'No catalog/report changes to commit.'
-            exit 0
-          fi
-          git config user.name 'cardpilot-offer-bot'
-          git config user.email 'cardpilot-offer-bot@users.noreply.github.com'
-          git commit -m 'chore: automated CardPilot offer check'
-          git push
-
-      - name: Fail only for genuinely broken issuer sources
-        if: steps.offers.outcome == 'failure'
-        shell: bash
-        run: |
-          if [ ! -f offer-report.json ]; then
-            echo 'Offer checker failed before producing offer-report.json.'
-            exit 1
-          fi
-          node -e "const r=require('./offer-report.json'); if ((r.counts?.broken||0)>0) { console.error('Broken issuer sources: '+r.counts.broken); process.exit(1); }"
