@@ -111,8 +111,12 @@ context.reviewOffer=context.reviewedCatalog.find(c=>c.id===8817);
 assert.equal(run('offerCashValue(reviewOffer)'),0,'Bilt Cash must not be unrestricted cash');
 assert.equal(run('pointCurrency(reviewOffer)'),'bilt','Palladium points remain points');
 context.reviewOffer=context.reviewedCatalog.find(c=>c.id===8704);
-assert.equal(run('reviewOffer.bonus'),45000,'Wyndham hotel-spend tier must not inflate base bonus');
-assert.equal(run('reviewOffer.maximumCombinedBonus'),100000);
+assert.ok(run('reviewOffer.bonus > 0 && reviewOffer.additionalBonus > 0'),'Wyndham offer must retain separate base and conditional tiers');
+assert.equal(run('reviewOffer.maximumCombinedBonus'),run('reviewOffer.bonus + reviewOffer.additionalBonus'),'Combined bonus must equal the two tiers, not a stale commercial offer');
+assert.ok(run('reviewOffer.additionalRequirement'),'Conditional tier must disclose its requirement');
+assert.ok(run('reviewOffer.hist > 0'),'Historical offer must remain recorded');
+// Test ranking logic with fixed synthetic amounts; live offer amounts may change independently.
+assert.equal(run('welcomeBonusValues({...reviewOffer,bonus:45000,additionalBonus:55000,maximumCombinedBonus:100000}).high'),run('welcomeBonusValues({...reviewOffer,bonus:45000,additionalBonus:45000,maximumCombinedBonus:90000}).high'),'Conditional bonus changes must not inflate base ranking value');
 // The default compares cash and points, with separate rankings available by choice.
 assert.match(run('home()'),/chooseSimpleGoal\('bonus'\)/);
 assert.doesNotMatch(run('home()'),/chooseSimpleGoal\('cashBonus'\)/);
