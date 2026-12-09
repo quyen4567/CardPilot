@@ -49,3 +49,12 @@ assert.deepEqual(Array.from(run('refinementCandidates()'),x=>x.offer.id),[9991,9
 run('data.profile.keeperCredits={}');
 assert.deepEqual(Array.from(run('refinementCandidates()'),x=>x.offer.id),[9992,9991]);
 console.log('Consumer details, keeper credits, safe paid destinations and ranking isolation checks passed.');
+
+// Universal consumer disclosures are independent of card type and monetization.
+assert.match(html,/Better perks\. Less blah\./);
+assert.match(html,/class="consumer-policies"/);
+for(const policy of ['Terms of Use','Privacy Policy','Affiliate Disclosure','Editorial Policy','Responsible Credit Use']) assert.ok(html.includes(policy));
+assert.match(run('issuerLinkHTML(card)'),/Offers may change or be personalized/);
+assert.match(run('issuerLinkHTML(card)'),/pay your full statement balance on time/);
+assert.match(run('issuerLinkHTML({...card,partnerOffer:null})'),/Verify terms with the issuer before applying/);
+assert.doesNotMatch(run('issuerLinkHTML({...card,verified:false})'),/Last verified:/);
