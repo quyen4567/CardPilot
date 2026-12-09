@@ -5,8 +5,8 @@
     "missingSource": 0,
     "archivedCards": 1
   },
-  "catalogVersion": "2026-12-07.1",
-  "checkedAt": "2026-12-08T03:31:16.091Z",
+  "catalogVersion": "2026-12-08.1",
+  "checkedAt": "2026-12-09T00:41:51.304Z",
   "counts": {
     "verified": 12,
     "needs_review": 99,
@@ -65,7 +65,7 @@
         "snippet": "Earn $750 cash back after you spend $6,000 on purchases in the first 3 months after account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7002,
@@ -95,7 +95,7 @@
         "snippet": "Earn $750 cash back after you spend $6,000 on purchases in the first 3 months after account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7003,
@@ -114,7 +114,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -127,7 +127,7 @@
         "snippet": "Earn 100,000 bonus points after you spend $8,000 on purchases in the first 3 months after account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7004,
@@ -146,7 +146,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -159,7 +159,7 @@
         "snippet": "Earn $1,000 bonus cash back after you spend $10,000 on purchases in your first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7005,
@@ -178,7 +178,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -191,7 +191,7 @@
         "snippet": "200,000 points after you spend $30,000 on purchases in your first 6 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7006,
@@ -210,7 +210,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -223,7 +223,7 @@
         "snippet": "Earn 70,000 Bonus Points after you spend $7,000 on purchases in the first 3 months of account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7007,
@@ -242,7 +242,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -262,7 +262,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7008,
@@ -281,7 +281,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -294,7 +294,7 @@
         "snippet": "Earn 80,000 points after you spend $5,000 on purchases in the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7009,
@@ -313,7 +313,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -326,7 +326,7 @@
         "snippet": "Earn 60,000 points after you spend $3,000 on purchases in the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7010,
@@ -345,7 +345,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -358,7 +358,7 @@
         "snippet": "90,000 Miles: To qualify, you must make $5,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7011,
@@ -377,7 +377,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -390,7 +390,7 @@
         "snippet": "90,000 Miles: To qualify, you must make $5,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7101,
@@ -405,14 +405,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7102,
@@ -427,14 +427,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7104,
@@ -449,14 +449,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7105,
@@ -471,14 +471,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7106,
@@ -493,14 +493,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7110,
@@ -515,7 +515,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -528,7 +528,7 @@
         "snippet": "75,000 Bonus Points after you use your new Card to make $6,000 in purchases within the first 6 months of Card Membership",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7111,
@@ -556,7 +556,7 @@
         "snippet": "Earn a Free Night Reward + 150,000 Hilton Honors Bonus Points after you spend $8,000 in eligible purchases on your Card in the first 6 months of Card Membership.† Offer ends 1/13/27.",
         "reason": "Product section matched on a shared issuer page; manual review required."
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7201,
@@ -575,14 +575,14 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7202,
@@ -601,14 +601,14 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7203,
@@ -638,7 +638,7 @@
         "snippet": "50,000 bonus miles p]:grv-tw-m-none\"> Earn a one-time bonus of 50,000 miles once you spend $4,500 on purchases within the first 3 months from account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7204,
@@ -657,14 +657,14 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7205,
@@ -683,14 +683,14 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7206,
@@ -709,14 +709,14 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7207,
@@ -731,14 +731,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7301,
@@ -757,14 +757,14 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7302,
@@ -779,14 +779,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7401,
@@ -805,14 +805,14 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7402,
@@ -831,14 +831,14 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7403,
@@ -857,14 +857,14 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7404,
@@ -896,7 +896,7 @@
         "snippet": "Earn 90,000 bonus points Earn 90,000 bonus points after you make $6,000 or more in purchases within the first 90 days of opening your account",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7501,
@@ -915,14 +915,14 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7502,
@@ -937,14 +937,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7506,
@@ -959,14 +959,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 17 days old."
+        "Verification is 18 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7507,
@@ -981,7 +981,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 17 days old."
+        "Verification is 18 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -994,7 +994,7 @@
         "snippet": "earn $1,000 cash back, awarded as 100,000 points, after spending $15,000 within the first 150 days of opening your new account",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7504,
@@ -1009,14 +1009,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 17 days old."
+        "Verification is 18 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7601,
@@ -1035,14 +1035,14 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 7701,
@@ -1057,7 +1057,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1101,7 +1101,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8001,
@@ -1116,7 +1116,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1126,17 +1126,17 @@
             "bonus": 75000,
             "spend": 5000,
             "spendPeriod": "3 months",
-            "snippet": "Earn 75,000 points after you spend $5,000 on purchases in the first 3 months from account opening"
+            "snippet": "Earn 75,000 points after you spend $5,000 in purchases in the first 3 months from account opening"
           },
           {
             "bonus": 100000,
             "spend": 6000,
             "spendPeriod": "3 months",
-            "snippet": "Earn 100,000 bonus points after you spend $6,000 on purchases in the first 3 months from account opening See details Refer friends if you already have a Chase Sapphire ® Credit Card"
+            "snippet": "Earn 100,000 bonus points after you spend $6,000 on purchases in the first 3 months from account opening See details Opens new credit card offers and promotions in the same window Refer friends if you already have a Chase Sapphire ® Credit Card"
           }
         ]
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8002,
@@ -1151,7 +1151,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1161,17 +1161,17 @@
             "bonus": 100000,
             "spend": 6000,
             "spendPeriod": "3 months",
-            "snippet": "Earn 100,000 points after you spend $6,000 in purchases in the first 3 months from account opening * $2,000 value of 100,000 points for select flights and hotels through Chase Travel SM * + $3,000+ in annual value opens overlay through travel and lifestyle benef"
+            "snippet": "Earn 100,000 points after you spend $6,000 in purchases in the first 3 months from account opening * $2,000 value of 100,000 points for select flights and hotels through Chase Travel SM * + $3,000+ in annual value through travel and lifestyle benefits = $5,000+ "
           },
           {
             "bonus": 75000,
             "spend": 5000,
             "spendPeriod": "3 months",
-            "snippet": "Earn 75,000 bonus points after you spend $5,000 on purchases in the first 3 months from account opening See details Opens new credit card offers and promotions in the same window Refer friends if you already have a Chase Sapphire ® Credit Card"
+            "snippet": "Earn 75,000 bonus points after you spend $5,000 on purchases in the first 3 months from account opening See details Refer friends if you already have a Chase Sapphire ® Credit Card"
           }
         ]
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8003,
@@ -1197,7 +1197,7 @@
         "snippet": "Earn a $200 bonus Earn a $200 bonus after you spend $500 on purchases in the first 3 months from account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8004,
@@ -1212,7 +1212,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1232,7 +1232,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8005,
@@ -1247,7 +1247,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1260,7 +1260,7 @@
         "snippet": "Earn 80,000 bonus points * 2X points on Southwest Airlines purchases and on the first $5,000 in combined purchases at gas stations and grocery stores per year * 1X points on all other purchases * NEW CARDMEMBER OFFER Earn 80,000 bonus points after you spend $1,000 on purchases in the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8006,
@@ -1275,7 +1275,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1288,7 +1288,7 @@
         "snippet": "Earn 85,000 bonus points * 3X points on Southwest Airlines purchases * 2X points on the first $8,000 in combined purchases at grocery stores and restaurants per year * NEW CARDMEMBER OFFER Earn 85,000 bonus points after you spend $2,000 on purchases in the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8007,
@@ -1303,7 +1303,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1316,7 +1316,7 @@
         "snippet": "Earn 90,000 bonus points * 4X points on Southwest Airlines purchases * 2X points at gas stations and restaurants * NEW CARDMEMBER OFFER Earn 90,000 bonus points after you spend $3,000 on purchases in the first 3 months from account opening * AT A GLANCE First checked bag free",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8008,
@@ -1331,7 +1331,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1344,7 +1344,7 @@
         "snippet": "70,000 Miles: To qualify, you must make $3,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8009,
@@ -1359,7 +1359,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1372,7 +1372,7 @@
         "snippet": "80,000 Miles: To qualify, you must make $4,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8010,
@@ -1387,7 +1387,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1400,7 +1400,7 @@
         "snippet": "90,000 Miles: To qualify, you must make $5,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8011,
@@ -1426,7 +1426,7 @@
         "snippet": "40,000 Miles: To qualify, you must make $1,000 in purchases during the first 3 months from account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8012,
@@ -1448,7 +1448,7 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8013,
@@ -1463,7 +1463,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1483,7 +1483,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8014,
@@ -1498,7 +1498,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1514,11 +1514,11 @@
             "bonus": 15000,
             "spend": 15000,
             "spendPeriod": null,
-            "snippet": "Earn 15,000 bonus points Earn 15,000 bonus points after you spend $15,000 on purchases each calendar year"
+            "snippet": "15,000 bonus points after spending $15,000 in purchases with your IHG One Rewards Premier Credit Card each calendar year"
           }
         ]
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8015,
@@ -1544,7 +1544,7 @@
         "snippet": "Earn 45,000 Bonus Points Earn 45,000 Bonus Points after spending $1,000 on eligible purchases within 3 months of account opening with the Marriott Bonvoy Bold ® Credit Card",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8016,
@@ -1566,7 +1566,7 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8017,
@@ -1581,7 +1581,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1594,7 +1594,7 @@
         "snippet": "Earn 85,000 Bonus Points after you spend $4,000 in purchases in your first 3 months from your account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8018,
@@ -1609,7 +1609,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1622,7 +1622,7 @@
         "snippet": "60,000 Points: To qualify, you must make $3,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8019,
@@ -1637,14 +1637,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8020,
@@ -1659,14 +1659,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8021,
@@ -1681,14 +1681,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8109,
@@ -1716,7 +1716,7 @@
         "snippet": "Earn a Free Night Reward + 70,000 Hilton Honors Bonus Points after you spend $2,000 in eligible purchases on your Card in the first 6 months of Card Membership.† Offer ends 1/13/27.",
         "reason": "Product section matched on a shared issuer page; manual review required."
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8110,
@@ -1744,7 +1744,7 @@
         "snippet": "Earn a Free Night Reward + 130,000 Hilton Honors Bonus Points after you spend $3,000 in eligible purchases on your Card in the first 6 months of Card Membership.† Offer ends 1/13/27.",
         "reason": "Product section matched on a shared issuer page; manual review required."
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8111,
@@ -1759,7 +1759,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1772,7 +1772,7 @@
         "snippet": "Earn 200,000 Hilton Honors Bonus Points after you spend $6,000 in eligible purchases on your Card in the first 6 months of Card Membership.† Offer ends 1/13/27.",
         "reason": "Product section matched on a shared issuer page; manual review required."
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8112,
@@ -1787,7 +1787,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1800,7 +1800,7 @@
         "snippet": "150000 Bonus Points plus a $250 statement credit after you use your new Card to make $5000 in purchases within the first 6 months of Card Membership",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8113,
@@ -1815,7 +1815,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1828,7 +1828,7 @@
         "snippet": "100000 Bonus Points after you use your new Card to make $6000 in purchases within the first 6 months of Card Membership.† $650 Annual Fee*",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8115,
@@ -1843,14 +1843,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8202,
@@ -1883,7 +1883,7 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8206,
@@ -1898,14 +1898,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8207,
@@ -1937,7 +1937,7 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8208,
@@ -1952,14 +1952,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8209,
@@ -1974,14 +1974,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8302,
@@ -2004,10 +2004,10 @@
         "spendPeriod": "3 months",
         "af": 95,
         "firstYearAnnualFee": null,
-        "snippet": "75,000 bonus miles once you spend $4,000 on purchases within the first 3 months from account opening – that’s more than $1,000 in travel value",
+        "snippet": "75,000 bonus miles Earn 75,000 bonus miles once you spend $4,000 on purchases within the first 3 months from account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8303,
@@ -2033,7 +2033,7 @@
         "snippet": "20,000 bonus miles once you spend $500 on purchases within the first 3 months from account opening 1 Low Intro APR 0% intro APR for 15 months on purchases and balance transfers; 18.74% - 28.74% variable APR after that; Balance transfer fee applies",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8304,
@@ -2048,14 +2048,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8305,
@@ -2070,14 +2070,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8401,
@@ -2092,14 +2092,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8402,
@@ -2114,14 +2114,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8403,
@@ -2136,14 +2136,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8404,
@@ -2158,14 +2158,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8405,
@@ -2180,14 +2180,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8406,
@@ -2202,14 +2202,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8407,
@@ -2241,7 +2241,7 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8408,
@@ -2256,14 +2256,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8501,
@@ -2286,10 +2286,10 @@
         "spendPeriod": "3 months",
         "af": 0,
         "firstYearAnnualFee": null,
-        "snippet": "Earn 20,000 bonus points when you spend $1,000 in purchases in the first 3 months 1 – that’s a $200 cash redemption value $0 Annual Fee Important Credit Terms Apply now Offers may differ from time to time and depend on the marketing channel",
+        "snippet": "Earn 20,000 bonus points when you spend $1,000 in purchases in the first 3 months 1 Plus, earn 3X points for many ways to keep life in motion",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8502,
@@ -2317,7 +2317,7 @@
         "snippet": "Earn 60,000 bonus points when you spend $4,000 in purchases in the first 3 months 1 – that’s $600 toward your next trip $95 Annual Fee Important credit terms Apply now Offers may differ from time to time and depend on the marketing channel",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8503,
@@ -2332,14 +2332,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8505,
@@ -2354,14 +2354,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8506,
@@ -2376,14 +2376,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8507,
@@ -2398,14 +2398,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8601,
@@ -2420,14 +2420,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8602,
@@ -2442,14 +2442,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8603,
@@ -2464,14 +2464,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8604,
@@ -2497,7 +2497,7 @@
         "snippet": "Get a $200 bonus For a limited time, earn a $200 rewards bonus after you spend $1,000 in eligible purchases within the first 90 days of account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8606,
@@ -2512,14 +2512,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8607,
@@ -2534,14 +2534,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 17 days old."
+        "Verification is 18 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8608,
@@ -2556,14 +2556,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 17 days old."
+        "Verification is 18 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8609,
@@ -2578,14 +2578,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 17 days old."
+        "Verification is 18 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8703,
@@ -2600,7 +2600,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -2644,7 +2644,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8704,
@@ -2659,7 +2659,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -2703,7 +2703,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8705,
@@ -2718,7 +2718,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -2762,7 +2762,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8816,
@@ -2777,14 +2777,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8817,
@@ -2810,7 +2810,7 @@
         "snippet": "50,000 points and Gold Status After you spend $4,000 on purchases (excluding rent or mortgage) in your first 90 days",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8802,
@@ -2825,7 +2825,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "high",
@@ -2838,7 +2838,7 @@
         "snippet": "Earn a $200 Bonus Earn a $200 bonus statement credit when you spend $500 in the first 3 months",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8803,
@@ -2853,14 +2853,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8804,
@@ -2875,14 +2875,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8815,
@@ -2897,14 +2897,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8807,
@@ -2919,14 +2919,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8809,
@@ -2952,7 +2952,7 @@
         "snippet": "earn 50,000 bonus points ( a $500 value ) when you spend $4,000 in your first 90 days ",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8901,
@@ -2967,14 +2967,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8902,
@@ -2989,14 +2989,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8903,
@@ -3011,14 +3011,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     },
     {
       "id": 8022,
@@ -3033,7 +3033,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -3053,7 +3053,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-08T03:31:16.091Z"
+      "checkedAt": "2026-12-09T00:41:51.304Z"
     }
   ]
 }
