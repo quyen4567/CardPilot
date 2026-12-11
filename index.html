@@ -312,7 +312,7 @@ if(!data.profile.combinedBonusDefaultApplied){
   }
   data.profile.combinedBonusDefaultApplied=true;
 }
-if(!['efficiency','hist100','rewards','categoryRewards'].includes(data.profile.refineRank)){
+if(!['efficiency','hist100','rewards','categoryRewards','keeper'].includes(data.profile.refineRank)){
   data.profile.refineRank=({
     cashEverywhere:'rewards',pointsEverywhere:'rewards',
     cashCategory:'categoryRewards',pointsCategory:'categoryRewards'
@@ -2482,7 +2482,7 @@ function render(){
   $('#savedCardsView').innerHTML=savedCardsPage();
   updateSavedNav();
 }
-function showView(id,preserveScroll=false){if(id!=='applyView'&&motionTimer){clearTimeout(motionTimer);motionTimer=0;simpleStep=0;}const y=window.scrollY;$$('main section').forEach(s=>s.classList.add('hidden')); $('#'+id).classList.remove('hidden'); $$('.tab').forEach(t=>t.classList.toggle('active',(t.dataset.view===id||(t.dataset.view==='homeView'&&['applyView','offersView'].includes(id))))); const titles={homeView:'Cardimize',cardsView:'My Cards',applyView:'Find a Card',offersView:'Browse Cards',benefitsView:'Benefits & Strategies',relationshipsView:'Relationships',moreView:'Settings',bankRulesView:'Bank application rules',savedCardsView:'Saved cards'}; $('#title').textContent=titles[id]||'Cardimize'; if(preserveScroll){requestAnimationFrame(()=>window.scrollTo(0,y));}else{window.scrollTo(0,0)}}
+function showView(id,preserveScroll=false){if(id!=='applyView'&&motionTimer){clearTimeout(motionTimer);motionTimer=0;simpleStep=0;}const y=window.scrollY;$$('main > section').forEach(s=>s.classList.add('hidden')); $('#'+id).classList.remove('hidden'); $$('.tab').forEach(t=>t.classList.toggle('active',(t.dataset.view===id||(t.dataset.view==='homeView'&&['applyView','offersView'].includes(id))))); const titles={homeView:'Cardimize',cardsView:'My Cards',applyView:'Find a Card',offersView:'Browse Cards',benefitsView:'Benefits & Strategies',relationshipsView:'Relationships',moreView:'Settings',bankRulesView:'Bank application rules',savedCardsView:'Saved cards'}; $('#title').textContent=titles[id]||'Cardimize'; if(preserveScroll){requestAnimationFrame(()=>window.scrollTo(0,y));}else{window.scrollTo(0,0)}}
 $$('.tab').forEach(t=>t.onclick=()=>t.dataset.view==='applyView'?openFindFlow():showView(t.dataset.view));
 async function loadCatalog(){
   try{
