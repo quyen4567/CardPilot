@@ -232,7 +232,7 @@ const expectedAirlineBonuses=new Map([
   [8011,['united',480,580]], [8018,['aeroplan',600,750]],
   [8019,['avios',750,900]], [8020,['avios',750,900]], [8021,['avios',750,900]],
   [8206,['aadvantage',1040,1160]], [8207,['aadvantage',1040,1160]],
-  [8208,['aadvantage',780,870]], [8406,['atmos',875,1050]], [8407,['atmos',875,1050]],
+  [8208,['aadvantage',780,870]], [8406,['atmos',875,1050]], [8407,['atmos',1000,1200]],
   [8408,['flying blue',450,575]],
 ]);
 const airlineBonuses=context.reviewedCatalog.filter(card=>card.tags.includes('airline')&&card.bonus>0);

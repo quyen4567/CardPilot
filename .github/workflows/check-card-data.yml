@@ -115,14 +115,17 @@ jobs:
                 ? offer.results.filter(r => ['needs_review','broken'].includes(r.status)).slice(0,20)
                 : [];
               const lines = reviewItems.map(r => {
-                const detail = Array.isArray(r.issues) && r.issues.length ? ` — ${r.issues.join('; ')}` : '';
-                return `- **${r.issuer || ''} — ${r.name || ''}**: ${r.status}${detail}`;
+                const issues = Array.isArray(r.issues) ? r.issues : [];
+                const detail = [r.fieldVerification?.summary, ...issues].filter(Boolean).join('; ');
+                return `- **${r.issuer || ''} — ${r.name || ''}**: ${r.status}${detail ? ` — ${detail}` : ''}`;
               });
               const body = [
                 `@${owner} CardPilot found items that need attention.`,
                 '',
                 `- Needs review: ${needsReview}`,
-                `- Human-review offer changes: ${human}`,
+                `- Updater rows needing human review: ${human}`,
+                `- Possible offer changes: ${Number(offer?.fieldSummary?.countsByQueue?.possible_change || 0)}`,
+                `- Matching bonus terms, missing fee evidence: ${Number(offer?.fieldSummary?.countsByQueue?.fee_evidence_missing || 0)}`,
                 `- Broken sources: ${broken}`,
                 `- Blocked by issuer: ${blocked}`,
                 '',
