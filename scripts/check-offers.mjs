@@ -1,6 +1,7 @@
 import {offerDataQuality} from './offer-quality.mjs';
 import fs from 'fs';
 import {pathToFileURL} from 'node:url';
+import {addFieldDiagnostics,summarizeFieldDiagnostics} from './offer-field-report.mjs';
 import {isHiltonComparison,sharedOfferSources,sourceKey} from './offer-source.mjs';
 
 const now = new Date();
@@ -216,11 +217,16 @@ for(const r of results) counts[r.status]=(counts[r.status]||0)+1;
 const changeCandidates=results.filter(r=>r.detectedOffer?.changed).map(r=>({id:r.id,issuer:r.issuer,name:r.name,status:r.status,url:r.url,detectedOffer:r.detectedOffer}));
 counts.unmonitored=unmonitored.length;
 const coverage={activeCards:activeCards.length,sourceConfigured:monitored.length,missingSource:unmonitored.length,archivedCards:cards.length-activeCards.length};
-const report={coverage,catalogVersion:payload.catalogVersion||null,checkedAt:now.toISOString(),counts,monitoredCards:monitored.length,totalCards:cards.length,changeCandidates,results};
+const cardsById=new Map(activeCards.map(card=>[card.id,card]));
+const reportedResults=results.map(result=>addFieldDiagnostics(result,cardsById.get(result.id),normalize));
+const fieldSummary=summarizeFieldDiagnostics(reportedResults);
+const report={coverage,catalogVersion:payload.catalogVersion||null,checkedAt:now.toISOString(),counts,monitoredCards:monitored.length,totalCards:cards.length,changeCandidates,results:reportedResults,fieldSummary};
 fs.writeFileSync(reportPath,JSON.stringify(report,null,2));
-const lines=['# CardPilot offer monitoring','',`Catalog: ${report.catalogVersion||'unknown'}`,`Monitored issuer pages: ${monitored.length}/${cards.length}`,`Verified: ${counts.verified}`,`Needs review: ${counts.needs_review}`,`Blocked by issuer: ${counts.blocked_by_issuer}`,`Broken: ${counts.broken}`,`Unmonitored: ${counts.unmonitored}`,`Detected offer changes: ${changeCandidates.length}`,''];
-for(const r of results.filter(x=>['needs_review','blocked_by_issuer','broken'].includes(x.status))) lines.push(`- ${r.status==='needs_review'?'🔎':r.status==='blocked_by_issuer'?'⚠️':'❌'} **${r.issuer} — ${r.name}**: ${r.status}${r.issues?.length?` — ${r.issues.join('; ')}`:''}`);
-if(changeCandidates.length){ lines.push('','## Detected offer changes'); for(const c of changeCandidates) lines.push(`- ${c.detectedOffer.confidence==='high'?'✅':'🔎'} **${c.issuer} — ${c.name}**: ${c.detectedOffer.bonus} / spend ${c.detectedOffer.spend}${c.detectedOffer.af!=null?` / AF ${c.detectedOffer.af}`:''} (${c.detectedOffer.confidence})`); }
+const lines=['# CardPilot offer monitoring','',`Catalog: ${report.catalogVersion||'unknown'}`,`Monitored issuer pages: ${monitored.length}/${cards.length}`,`Verified: ${counts.verified}`,`Needs review: ${counts.needs_review}`,`Blocked by issuer: ${counts.blocked_by_issuer}`,`Broken: ${counts.broken}`,`Unmonitored: ${counts.unmonitored}`,`Possible offer changes: ${changeCandidates.length}`,''];
+lines.push(`Review rows with matching bonus terms and missing fee evidence: ${fieldSummary.countsByQueue.fee_evidence_missing??0}`,
+  `Rows with matching ongoing annual-fee evidence: ${fieldSummary.ongoingFeeEvidenceByStatus.match??0}`,'');
+for(const r of reportedResults.filter(x=>['needs_review','blocked_by_issuer','broken'].includes(x.status))) lines.push(`- ${r.status==='needs_review'?'🔎':r.status==='blocked_by_issuer'?'⚠️':'❌'} **${r.issuer} — ${r.name}**: ${r.status}${r.fieldVerification.summary?` — ${r.fieldVerification.summary}`:''}${r.issues?.length?` — ${r.issues.join('; ')}`:''}`);
+if(changeCandidates.length){ lines.push('','## Possible offer changes'); for(const c of changeCandidates) lines.push(`- ${c.detectedOffer.confidence==='high'?'✅':'🔎'} **${c.issuer} — ${c.name}**: ${c.detectedOffer.bonus} / spend ${c.detectedOffer.spend}${c.detectedOffer.af!=null?` / AF ${c.detectedOffer.af}`:''} (${c.detectedOffer.confidence})`); }
 if(process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join('\n')+'\n');
 console.log(lines.join('\n'));
 if(counts.broken) process.exitCode=1;
