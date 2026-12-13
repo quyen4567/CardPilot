@@ -646,28 +646,61 @@ function cashPromoText(o){
   if(p.cap)detail+=`<div class="small" style="margin-top:3px;color:#667085">${p.cap}</div>`;
   return `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#f0f9f3;color:#176b3a">${headline}${detail}</div>`;
 }
-function categoryCashBackRate(o){
+function localCalendarDate(now){
+  const month=String(now.getMonth()+1).padStart(2,'0');
+  const day=String(now.getDate()).padStart(2,'0');
+  return `${now.getFullYear()}-${month}-${day}`;
+}
+function rotatingCashBackQuarter(o,today){
+  if(Array.isArray(o.rotatingCashBackQuarters)){
+    return o.rotatingCashBackQuarters.find(q=>q.categories&&q.start&&q.end&&q.start<=today&&today<=q.end)||null;
+  }
+  // A cached catalog can still carry the old single-quarter fields.
+  if(o.currentQuarterCategories&&o.currentQuarterEnd&&
+      today<=o.currentQuarterEnd){
+    const [year,month]=o.currentQuarterEnd.split('-');
+    const startMonth=String(Math.floor((Number(month)-1)/3)*3+1).padStart(2,'0');
+    if(today>=`${year}-${startMonth}-01`)return {categories:o.currentQuarterCategories};
+  }
+  return null;
+}
+function categoryCashBackRate(o,now=new Date()){
   const promo=cashPromoInfo(o);
   if(promo)return {effective:promo.rate,kind:'promo',note:`${promo.rate}% promotional cash back in ${promo.category} for ${promo.period}`};
   const rate=Number(o?.categoryCashBackRate||0);
   if(rate>0){
     const match=Number(o?.firstYearCashBackMatchMultiplier||1);
     const effective=match>1?rate*match:rate;
-    return {effective,statedRate:rate,matchMultiplier:match,kind:match>1?'first-year-match':'category',category:o.categoryCashBackCategory||'eligible category',period:o.categoryCashBackPeriod||'under current terms',cap:o.categoryCashBackCapNote||'',categoryType:o.categoryCashBackType||'fixed',note:o.categoryCashBackNote||`${rate}% cash back in ${o.categoryCashBackCategory||'an eligible category'} under current terms`};
+    const categoryType=o.categoryCashBackType||'fixed';
+    const rotating=categoryType==='rotating';
+    const quarter=rotating?rotatingCashBackQuarter(o,localCalendarDate(now)):null;
+    const category=rotating?(quarter?.categories||'activated quarterly bonus categories'):(o.categoryCashBackCategory||'eligible category');
+    const period=quarter?.activationNote||(rotating&&!quarter
+      ? 'Check the issuer for current categories and activation.'
+      : o.categoryCashBackPeriod||'under current terms');
+    let cap=o.categoryCashBackCapNote||'';
+    if(rotating&&o.currentQuarterCategories){
+      cap=cap.split(o.currentQuarterCategories)[0].trim();
+    }
+    const defaultNote=`${rate}% cash back in ${category} under current terms`;
+    return {effective,statedRate:rate,matchMultiplier:match,kind:match>1?'first-year-match':'category',
+      category,period,cap,categoryType,note:rotating?defaultNote:o.categoryCashBackNote||defaultNote,
+      exclusions:quarter?.exclusions||''};
   }
   return null;
 }
-function categoryCashBackText(o){
-  const x=categoryCashBackRate(o);if(!x||x.kind==='promo')return '';
+function categoryCashBackText(o,now=new Date()){
+  const x=categoryCashBackRate(o,now);if(!x||x.kind==='promo')return '';
   const rate=x.effective.toFixed(3).replace(/0+$/,'').replace(/\.$/,'');
   const stated=(x.statedRate||x.effective).toFixed(3).replace(/0+$/,'').replace(/\.$/,'');
   const icon=x.categoryType==='rotating'?'🔄':'🔥';
   const label=x.categoryType==='rotating'?'Rotating category cash back':'Category cash back';
   const headline=x.kind==='first-year-match'?`${stated}% earned + first-year match = <b>${rate}% effective</b>`:`<b>${label}: ${rate}%</b>`;
-  let t=`<div style="margin-top:9px;padding:9px 11px;border-radius:11px;background:#fff8e8;color:#7a4b00">${icon} ${headline} — ${x.category}`;
-  if(x.kind==='first-year-match')t+=`<div class="small" style="margin-top:3px;color:#667085">The extra match is paid after the first year; activation and quarterly spending caps still apply.</div>`;
-  if(x.period)t+=`<div class="small" style="margin-top:3px;color:#667085">${x.period}</div>`;
+  let t=`<div style="margin-top:9px;padding:9px 11px;border-radius:11px;background:#fff8e8;color:#7a4b00">${icon} ${headline} — ${htmlSafe(x.category)}`;
+  if(x.kind==='first-year-match')t+=`<div class="small" style="margin-top:3px;color:#667085">For eligible new cardholders, Discover pays the match after the first year. Activation and the quarterly spending cap still apply.</div>`;
+  if(x.period)t+=`<div class="small" style="margin-top:3px;color:#667085">${htmlSafe(x.period)}</div>`;
   if(x.cap)t+=`<div class="small" style="margin-top:3px;color:#667085">${x.cap}</div>`;
+  if(x.exclusions)t+=`<div class="small" style="margin-top:3px;color:#667085">${htmlSafe(x.exclusions)}</div>`;
   return t+'</div>';
 }
 function peakCashBackRate(o){
@@ -691,7 +724,7 @@ function catchAllCashRate(o){
     base=Number(o.catchAllCashBackRate);
     const match=Number(o?.firstYearCashBackMatchMultiplier||1);
     const effective=match>1?base*match:base;
-    note=match>1?`${base}% earned on general purchases, with an unlimited first-year dollar-for-dollar Cashback Match paid after the first year (${effective}% effective first-year return after the match).`:o.catchAllCashBackCapNote||`${base}% on eligible general purchases under current terms.`;
+    note=match>1?`${base}% earned on general purchases, with an unlimited dollar-for-dollar Cashback Match for eligible new cardholders, paid after the first year (${effective}% effective first-year return after the match).`:o.catchAllCashBackCapNote||`${base}% on eligible general purchases under current terms.`;
     return {base,effective,note,relationshipBoost:0,cap:o.catchAllCashBackCapNote||'',matchMultiplier:match};
   }
   if(n.includes('robinhood gold card')){base=3;note='3% on eligible purchases under current terms; Robinhood Gold membership/access requirements apply.'}
@@ -720,15 +753,16 @@ function catchAllCashRate(o){
 }
 function catchAllCashText(o){
   const x=catchAllCashRate(o);if(!x)return '';
-  const e=x.effective.toFixed(3).replace(/0+$/,'').replace(/\.$/,'');
+  const displayRate=x.matchMultiplier>1?x.base:x.effective;
+  const e=displayRate.toFixed(3).replace(/0+$/,'').replace(/\.$/,'');
   const b=x.base.toFixed(3).replace(/0+$/,'').replace(/\.$/,'');
   const rel=x.relationshipBoost
     ? ` <span style="color:#667085">(base ${b}% + saved relationship tier)</span>`
     : ` <span style="color:#667085">(base ${b}%)</span>`;
-  let t=`<div class="small" style="margin-top:6px;color:#0b6b3a"><b>Cash back everywhere:</b> ${e}%${rel}</div>`;
+  let t=`<div class="small" style="margin-top:6px;color:#0b6b3a"><b>Cash back everywhere:</b> ${e}%${x.matchMultiplier>1?'':rel}</div>`;
   if(x.note)t+=`<div class="small" style="margin-top:2px;color:#667085">${x.note}</div>`;
   const spend=annualSpendAmount();
-  if(spend)t+=`<div class="small" style="margin-top:2px;color:#365d96">At ${annualSpendLabel()}, that rate is about <b>${fmt(Math.round(spend*x.effective/100))}/year</b> before annual fees, category bonuses, caps, or credits.</div>`;
+  if(spend)t+=`<div class="small" style="margin-top:2px;color:#365d96">At ${annualSpendLabel()}, that rate is about <b>${fmt(Math.round(spend*displayRate/100))}/year</b> before annual fees, category bonuses, caps, or credits.</div>`;
   return t
 }
 function cashBackRateScore(o){
@@ -2514,7 +2548,32 @@ async function bootstrap(){
   localStorage.setItem('cardpilotData',JSON.stringify(data));
   render();
   showView('homeView')
+  watchRotatingCashBackQuarter();
   if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});if(window.caches){caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).catch(()=>{});}}
+}
+function watchRotatingCashBackQuarter(){
+  function activeQuarters(now){
+    const today=localCalendarDate(now);
+    return JSON.stringify(data.offers.filter(o=>o.categoryCashBackType==='rotating')
+      .map(o=>rotatingCashBackQuarter(o,today)));
+  }
+  let displayed=activeQuarters(new Date());
+  let timer;
+  function refresh(){
+    clearTimeout(timer);
+    const now=new Date();
+    const active=activeQuarters(now);
+    if(active!==displayed){
+      displayed=active;
+      render();
+    }
+    const midnight=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+    timer=setTimeout(refresh,midnight-now);
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible')refresh();
+  });
+  refresh();
 }
 // Progressive-disclosure navigation, using the existing recommendation engine.
 let simpleStep=0, simpleLimit=3, motionTimer=0;
@@ -2601,7 +2660,7 @@ function simpleWizard(){
 function earningPreview(o){
   if(data.profile.simpleGoal!=='cash')return '';
   const c=categoryCashBackRate(o), flat=catchAllCashRate(o);
-  const text=c?(c.kind==='first-year-match'?`${c.statedRate}% in ${c.category}, plus first-year match`:c.note):flat?`${flat.effective}% cash back on eligible general purchases`:'';
+  const text=c?(c.kind==='first-year-match'?`${c.statedRate}% in ${c.category}, plus first-year match for eligible new cardholders`:c.note):flat?`${flat.matchMultiplier>1?flat.base:flat.effective}% cash back on eligible general purchases`:'';
   return text?`<div class="earning-preview">${htmlSafe(text)}<small>Activation, spending caps or other limits may apply. See offer details.</small></div>`:'';
 }
 function showsNetBonusEstimates(){

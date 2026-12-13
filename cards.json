@@ -2404,13 +2404,27 @@
       "categoryCashBackRate": 5,
       "categoryCashBackCategory": "activated quarterly bonus categories",
       "categoryCashBackPeriod": "each activated calendar quarter",
-      "categoryCashBackCapNote": "5% applies to up to $1,500 in combined activated bonus-category purchases each quarter; then 1%. Q4 2026: grocery stores (excluding Walmart and Target), dining, and American Red Cross donations.",
+      "categoryCashBackCapNote": "5% applies to up to $1,500 in combined eligible category purchases each activated quarter. Standard rewards apply above the cap.",
       "categoryCashBackType": "rotating",
       "catchAllCashBackRate": 1,
       "rewardsVerifiedDate": "2026-10-04",
       "rewardsSource": "official-issuer",
-      "currentQuarterCategories": "Q4 2026: grocery stores (excluding Walmart and Target), dining, and American Red Cross donations",
-      "currentQuarterEnd": "2026-12-31",
+      "rotatingCashBackQuarters": [
+        {
+          "start": "2026-10-01",
+          "end": "2026-12-31",
+          "categories": "grocery stores (excluding Walmart and Target), dining, and American Red Cross donations"
+        },
+        {
+          "start": "2027-01-01",
+          "end": "2027-03-31",
+          "categories": "Grocery stores (excluding Walmart and Target) and top streaming services",
+          "activationNote": "Jan 1–Mar 31, 2027. Activate Dec 15–Mar 14 for eligible purchases throughout the quarter.",
+          "exclusions": "Warehouse clubs and grocery-store gas stations are excluded. Only Chase-listed streaming services qualify.",
+          "sourceUrl": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
+          "verifiedDate": "2026-12-13"
+        }
+      ],
       "monitoringStatus": "manual-review-required",
       "previousOfferSnapshot": {
         "bonus": 250,
@@ -5840,13 +5854,27 @@
       "categoryCashBackRate": 5,
       "categoryCashBackCategory": "activated quarterly bonus categories",
       "categoryCashBackPeriod": "each activated calendar quarter",
-      "categoryCashBackCapNote": "5% applies to up to $1,500 in activated category purchases each quarter; then the standard 1% rate. Q4 2026: restaurants, entertainment and utilities. The first-year Cashback Match doubles cash back earned, making the 5% category rate effectively 10% after the match.",
+      "categoryCashBackCapNote": "5% applies to up to $1,500 in combined eligible category purchases each activated quarter. Standard rewards apply above the cap.",
       "categoryCashBackType": "rotating",
       "catchAllCashBackRate": 1,
       "rewardsVerifiedDate": "2026-10-05",
       "rewardsSource": "official-issuer",
-      "currentQuarterCategories": "Q4 2026: restaurants, entertainment and utilities",
-      "currentQuarterEnd": "2026-12-31",
+      "rotatingCashBackQuarters": [
+        {
+          "start": "2026-10-01",
+          "end": "2026-12-31",
+          "categories": "restaurants, entertainment and utilities"
+        },
+        {
+          "start": "2027-01-01",
+          "end": "2027-03-31",
+          "categories": "Grocery stores, home improvement stores, and department stores",
+          "activationNote": "Activation opens Dec 1. Earn the bonus from Jan 1 or activation, whichever is later, through Mar 31, 2027.",
+          "exclusions": "U.S. merchants only. Walmart and Target are excluded. Contractor purchases may be ineligible. Department-store exclusions include wholesale clubs, discount stores, specialty stores and independent in-store merchants.",
+          "sourceUrl": "https://www.discover.com/credit-cards/cash-back/cashback-calendar.html",
+          "verifiedDate": "2026-12-13"
+        }
+      ],
       "issuerUrl": "https://www.discover.com/credit-cards/cash-back/it-card/",
       "issuerUrlVerified": "2026-11-16",
       "offerState": "first-year-cashback-match",
