@@ -885,9 +885,20 @@ function offerTags(o){
 }
 function pathLabel(){return data.profile.cardPath==='business'?'Business cards only':data.profile.cardPath==='personal'?'Personal cards only':'Personal + business'}
 function feePrefLabel(){const p=data.profile.feePref||'any';return ({0:'$0 annual fee',none:'$0 annual fee',95:'Up to $95',250:'Up to $250',550:'Up to $550',895:'Up to $895',any:'No fee limit'})[p]||'No fee limit'}
+// Local/regional products are retained for wallet history, not new applications.
+function isLocalIssuerOffer(o){
+  const scope=String(o.issuerScope||o.distributionScope||'').toLowerCase();
+  const status=String(o.status||'').toLowerCase();
+  const localScopes=['local','regional','branch-only'];
+  if(localScopes.includes(scope)||localScopes.includes(status))return true;
+  const issuer=String(o.issuer||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  return ['pnc','pnc bank','california bank trust','california bank and trust','zions','zions bank','zions bancorporation','skyla','skyla credit union'].includes(issuer);
+}
+function discoveryOffers(){return data.offers.filter(o=>!isLocalIssuerOffer(o))}
 function pathwayOffers(){
   const p=data.profile.cardPath||'either';
-  let arr=p==='business'?data.offers.filter(o=>o.type==='Business'):p==='personal'?data.offers.filter(o=>o.type==='Personal'):data.offers;
+  const available=discoveryOffers();
+  let arr=p==='business'?available.filter(o=>o.type==='Business'):p==='personal'?available.filter(o=>o.type==='Personal'):available;
   const mode=data.profile.ownedCardMode||'include';
   if(mode==='exact'||mode==='bonus')arr=arr.filter(o=>!exactCardOwned(o));
   if(mode==='bonus')arr=arr.filter(o=>!bonusEligibilityInfo(o).likely);
@@ -1897,6 +1908,7 @@ function reviewedPartnerOffer(o){
   return p;
 }
 function issuerLinkHTML(o){
+  if(isLocalIssuerOffer(o))return '';
   const dest=officialCardUrl(o),official=safeOfferUrl(dest?.url);
   if(!official)return '';
   const partner=reviewedPartnerOffer(o);
@@ -2068,15 +2080,17 @@ function personalReportingWarningHTML(o){
 function marketPath(){return data.profile.marketPath||'either'}
 function marketOffers(){
   const p=marketPath();
-  // Browse is the neutral catalog: do not hide owned cards or bonus-ineligible cards here.
-  return p==='business'?data.offers.filter(o=>o.type==='Business'):p==='personal'?data.offers.filter(o=>o.type==='Personal'):data.offers;
+  // Browse retains owned and bonus-ineligible cards, within the supported issuer scope.
+  const available=discoveryOffers();
+  return p==='business'?available.filter(o=>o.type==='Business'):p==='personal'?available.filter(o=>o.type==='Personal'):available;
 }
 function setMarketPath(p){data.profile.marketPath=p;save();render();showView('offersView')}
 function offers(){
   const list=marketOffers();
-  const total=data.offers.length;
-  const businessCount=data.offers.filter(o=>o.type==='Business').length;
-  const personalCount=data.offers.filter(o=>o.type==='Personal').length;
+  const available=discoveryOffers();
+  const total=available.length;
+  const businessCount=available.filter(o=>o.type==='Business').length;
+  const personalCount=available.filter(o=>o.type==='Personal').length;
   const issuers=[...new Set(list.map(o=>o.issuer||'Other'))].sort();
   const p=marketPath();
   return `<div class="between"><div><div class="section" style="margin-top:0">${p==='business'?'Business card market':p==='personal'?'Personal card market':'Card market'}</div><div class="small"><b>${list.length}</b> shown • <b>${total}</b> total cards in catalog • ${businessCount} business • ${personalCount} personal • snapshot ${data.catalogVersion||''}</div></div></div>
@@ -2084,7 +2098,7 @@ function offers(){
   <div class="card formgrid" style="margin-bottom:12px"><div class="field"><label class="field-label" for="marketReward">Rewards</label><select id="marketReward" onchange="filterMarket()"><option value="all">All rewards</option><option value="cash">Cash back</option><option value="points">Points &amp; travel rewards</option></select></div><div class="field"><label class="field-label" for="marketFee">Annual fee</label><select id="marketFee" onchange="filterMarket()"><option value="all">Any annual fee</option><option value="0">$0 annual fee</option><option value="95">Up to $95</option><option value="250">Up to $250</option><option value="550">Up to $550</option></select></div><div class="field"><label class="field-label" for="marketBonus">Sign-up bonus</label><select id="marketBonus" onchange="filterMarket()"><option value="all">All offers</option><option value="bonus">With a sign-up bonus</option><option value="historical">Historical-high bonus</option><option value="newlaunch">New or refreshed cards</option></select></div></div>
   <div class="note" style="margin-bottom:12px"><b>Neutral catalog view:</b> Cards are not grayed out because they do not fit your current preferences. Missing offer data is labeled separately as <b>Offer needs verification</b>.</div>
   <div id="marketGroups">${issuers.map(issuer=>`<div class="market-group" data-issuer="${issuer.toLowerCase()}"><div class="section">${issuer}</div><div class="list">${list.filter(o=>(o.issuer||'Other')===issuer).map(o=>`<div class="market-card" data-search="${`${o.name} ${o.issuer} ${(o.tags||[]).join(' ')} ${o.status||''} ${o.promoNote||''} ${o.promoCashBackRate||''}`.toLowerCase()}">${marketCard(o)}</div>`).join('')}</div></div>`).join('')}</div>
-  <div class="note" style="margin-top:16px"><b>Database structure:</b> Card identity is kept separate from changing offer information in the recommendation logic. Statuses such as closed-new, membership, regional, or availability-varies are retained so existing users can track cards without Cardimize pretending they are universally open to new applicants. Offers change frequently and should be verified before application.</div>`;
+  <div class="note" style="margin-top:16px"><b>Database structure:</b> Card identity is kept separate from changing offer information in the recommendation logic. Local and regional issuer offers are excluded from discovery. Their records remain available for tracking cards you already have. Other membership and availability requirements still apply. Offers change frequently and should be verified before application.</div>`;
 }
 function filterMarket(){
   const q=($('#marketSearch')?.value||'').trim().toLowerCase();
@@ -2793,8 +2807,8 @@ function additionalMatchGroupsHTML(pool){
 }
 function marketCard(o){return calmOfferCard({offer:o,fit:{reasons:[],cautions:[]}});}
 function savedCardsPage(){
- const selected=data.savedCardIds.map(id=>data.offers.find(o=>String(o.id)===id)).filter(Boolean);
- return `<div class="results-heading"><div class="preview-tag">LOOKING IS NOT A COMMITMENT.</div><h2>Playing the field?<br>Keep a shortlist.</h2><p>Compare the perks and the price tags. The banks will survive the suspense.</p></div>${selected.length?`<div class="compare-scroll"><table class="shortlist-table"><caption>Compare your saved cards</caption><thead><tr><th>Card</th><th>Annual fee</th><th>Welcome offer & spending</th></tr></thead><tbody>${selected.map(o=>`<tr><th>${htmlSafe(o.name)}</th><td>${annualFeeLabel(o)}</td><td>${htmlSafe(friendlyOfferLabel(o))}<br><small>${htmlSafe(o.spend===0?'No minimum purchase amount':currentSpendLabel(o))}</small></td></tr>`).join('')}</tbody></table></div><div class="list">${selected.map(o=>calmOfferCard({offer:o,fit:{reasons:[],cautions:[]}})).join('')}</div>`:`<div class="empty-state"><span class="empty-symbol" aria-hidden="true">♡</span><h3>An extremely exclusive shortlist.</h3><p>Currently, zero cards. Tap Save for later on a contender. No awkward breakup required.</p><button onclick="openFindFlow()">Find a card →</button></div>`}${data.savedCardIds.length>selected.length?'<p class="quiet-note">Some saved cards are unavailable in this catalog. Your saved choices are retained.</p>':''}`;
+ const selected=data.savedCardIds.map(id=>data.offers.find(o=>String(o.id)===id)).filter(o=>o&&!isLocalIssuerOffer(o));
+ return `<div class="results-heading"><div class="preview-tag">LOOKING IS NOT A COMMITMENT.</div><h2>Playing the field?<br>Keep a shortlist.</h2><p>Compare the perks and the price tags. The banks will survive the suspense.</p></div>${selected.length?`<div class="compare-scroll"><table class="shortlist-table"><caption>Compare your saved cards</caption><thead><tr><th>Card</th><th>Annual fee</th><th>Welcome offer & spending</th></tr></thead><tbody>${selected.map(o=>`<tr><th>${htmlSafe(o.name)}</th><td>${annualFeeLabel(o)}</td><td>${htmlSafe(friendlyOfferLabel(o))}<br><small>${htmlSafe(o.spend===0?'No minimum purchase amount':currentSpendLabel(o))}</small></td></tr>`).join('')}</tbody></table></div><div class="list">${selected.map(o=>calmOfferCard({offer:o,fit:{reasons:[],cautions:[]}})).join('')}</div>`:`<div class="empty-state"><span class="empty-symbol" aria-hidden="true">♡</span><h3>An extremely exclusive shortlist.</h3><p>Currently, zero cards. Tap Save for later on a contender. No awkward breakup required.</p><button onclick="openFindFlow()">Find a card →</button></div>`}${data.savedCardIds.length>selected.length?'<p class="quiet-note">Some saved cards are unavailable or outside our supported issuer scope. Your saved choices are retained.</p>':''}`;
 }
 
 function cards(){

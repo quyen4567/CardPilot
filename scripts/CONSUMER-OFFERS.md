@@ -24,3 +24,7 @@ No affiliate/referral links are configured in this change. Once a real approved 
 The renderer uses a partner destination only when the record is fresh (seven days), the card offer passes existing quality checks, and the compared terms match. A different offer, stale review, failed validation or variable public bonus falls back to the issuer. Better partner offers require updating and verifying the main offer record first; do not silently substitute weaker terms to monetize. Compensation is disclosed alongside a paid application link, which also retains an issuer-direct option. Partner metadata never enters ranking functions. There is no click tracking or added account/cloud requirement.
 
 Run `npm test` and both catalog validators before submitting changes.
+
+## Local and regional issuer scope
+
+Local, regional and branch-only offers are excluded from Find a Card, Browse Cards, saved-card recommendations and application links. Keep issuer/card records available in existing-card lookup and wallet history; never delete user data to change discovery scope. Use `issuerScope` or `distributionScope` (`local`, `regional`, or `branch-only`) when adding a geographically limited offer, or the existing `regional` status. The issuer exclusion also covers PNC, California Bank & Trust/Amazing, Zions and Skyla even if an imported record loses its scope flag. Nationwide membership cards retain their separate eligibility checks; this policy does not promise approval or avoid all hard inquiries. Run `node scripts/test-issuer-scope.mjs` after changing scope rules.
