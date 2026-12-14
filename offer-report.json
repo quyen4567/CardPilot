@@ -5,8 +5,8 @@
     "missingSource": 0,
     "archivedCards": 1
   },
-  "catalogVersion": "2026-12-12.1",
-  "checkedAt": "2026-12-13T05:37:07.546Z",
+  "catalogVersion": "2026-12-13.1",
+  "checkedAt": "2026-12-14T05:03:59.461Z",
   "counts": {
     "verified": 12,
     "needs_review": 101,
@@ -65,7 +65,38 @@
         "snippet": "Earn $750 cash back after you spend $6,000 on purchases in the first 3 months after account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 750,
+            "observed": 750
+          },
+          "spend": {
+            "status": "match",
+            "expected": 6000,
+            "observed": 6000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "match",
+            "expected": 0,
+            "observed": 0
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "verified",
+        "summary": ""
+      }
     },
     {
       "id": 7002,
@@ -95,7 +126,38 @@
         "snippet": "Earn $750 cash back after you spend $6,000 on purchases in the first 3 months after account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 750,
+            "observed": 750
+          },
+          "spend": {
+            "status": "match",
+            "expected": 6000,
+            "observed": 6000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "match",
+            "expected": 0,
+            "observed": 0
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "verified",
+        "summary": ""
+      }
     },
     {
       "id": 7003,
@@ -114,7 +176,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -127,7 +189,38 @@
         "snippet": "Earn 100,000 bonus points after you spend $8,000 on purchases in the first 3 months after account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 100000,
+            "observed": 100000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 8000,
+            "observed": 8000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7004,
@@ -146,7 +239,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -159,7 +252,38 @@
         "snippet": "Earn $1,000 bonus cash back after you spend $10,000 on purchases in your first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 1000,
+            "observed": 1000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 10000,
+            "observed": 10000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 195,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7005,
@@ -178,7 +302,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -191,7 +315,38 @@
         "snippet": "200,000 points after you spend $30,000 on purchases in your first 6 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 200000,
+            "observed": 200000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 30000,
+            "observed": 30000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "6 months",
+            "observed": "6 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 795,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7006,
@@ -210,7 +365,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -223,7 +378,38 @@
         "snippet": "Earn 70,000 Bonus Points after you spend $7,000 on purchases in the first 3 months of account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 70000,
+            "observed": 70000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 7000,
+            "observed": 7000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 199,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7007,
@@ -242,7 +428,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -262,7 +448,38 @@
           }
         ]
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 150000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 4000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 200,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7008,
@@ -281,7 +498,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -294,7 +511,38 @@
         "snippet": "Earn 80,000 points after you spend $5,000 on purchases in the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 80000,
+            "observed": 80000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 5000,
+            "observed": 5000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 299,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7009,
@@ -313,7 +561,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -326,7 +574,38 @@
         "snippet": "Earn 60,000 points after you spend $3,000 on purchases in the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 60000,
+            "observed": 60000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 3000,
+            "observed": 3000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 149,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7010,
@@ -345,7 +624,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -358,7 +637,38 @@
         "snippet": "90,000 Miles: To qualify, you must make $5,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 90000,
+            "observed": 90000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 5000,
+            "observed": 5000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 150,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "additional_terms_review",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee. Additional offer terms need review"
+      }
     },
     {
       "id": 7011,
@@ -377,7 +687,7 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -390,7 +700,38 @@
         "snippet": "90,000 Miles: To qualify, you must make $5,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 90000,
+            "observed": 90000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 5000,
+            "observed": 5000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 695,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "additional_terms_review",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee. Additional offer terms need review"
+      }
     },
     {
       "id": 7101,
@@ -405,14 +746,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 150000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 20000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 895,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7102,
@@ -427,14 +799,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 100000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 15000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 375,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7104,
@@ -449,14 +852,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 150,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 5000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7105,
@@ -471,14 +905,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 15000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 5000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7106,
@@ -493,14 +958,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 15000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 3000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7110,
@@ -515,7 +1011,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -528,7 +1024,38 @@
         "snippet": "75,000 Bonus Points after you use your new Card to make $6,000 in purchases within the first 6 months of Card Membership",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 75000,
+            "observed": 75000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 6000,
+            "observed": 6000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "6 months",
+            "observed": "6 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 125,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7111,
@@ -556,7 +1083,38 @@
         "snippet": "Earn a Free Night Reward + 150,000 Hilton Honors Bonus Points after you spend $8,000 in eligible purchases on your Card in the first 6 months of Card Membership.† Offer ends 1/13/27.",
         "reason": "Product section matched on a shared issuer page; manual review required."
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 150000,
+            "observed": 150000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 8000,
+            "observed": 8000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "6 months",
+            "observed": "6 months"
+          },
+          "af": {
+            "status": "match",
+            "expected": 195,
+            "observed": 195
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "additional_terms_review",
+        "summary": "Extracted bonus, spend and period match the catalog. Additional offer terms need review"
+      }
     },
     {
       "id": 7201,
@@ -575,14 +1133,45 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 150000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 40000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "4 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 395,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7202,
@@ -601,14 +1190,45 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 100000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 10000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7203,
@@ -638,7 +1258,38 @@
         "snippet": "50,000 bonus miles p]:grv-tw-m-none\"> Earn a one-time bonus of 50,000 miles once you spend $4,500 on purchases within the first 3 months from account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 50000,
+            "observed": 50000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 4500,
+            "observed": 4500
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "match",
+            "expected": 0,
+            "observed": 0
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "verified",
+        "summary": ""
+      }
     },
     {
       "id": 7204,
@@ -657,14 +1308,45 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 2000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 30000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 150,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7205,
@@ -683,14 +1365,45 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 1000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 10000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee, first-year annual fee"
+      }
     },
     {
       "id": 7206,
@@ -709,14 +1422,45 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 750,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 6000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7207,
@@ -731,14 +1475,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7301,
@@ -757,14 +1532,45 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 75000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 5000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "5 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 99,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee, first-year annual fee"
+      }
     },
     {
       "id": 7302,
@@ -779,14 +1585,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7401,
@@ -805,14 +1642,45 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 500,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 5000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7402,
@@ -831,14 +1699,45 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 500,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 5000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7403,
@@ -857,14 +1756,45 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 50000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 5000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7404,
@@ -896,7 +1826,38 @@
         "snippet": "Earn 90,000 bonus points Earn 90,000 bonus points after you make $6,000 or more in purchases within the first 90 days of opening your account",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 90000,
+            "observed": 90000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 6000,
+            "observed": 6000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "90 days",
+            "observed": "90 days"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 195,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7501,
@@ -915,14 +1876,45 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 750,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 6000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "180 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7502,
@@ -937,14 +1929,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7506,
@@ -959,14 +1982,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 500,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 5000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "150 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7507,
@@ -981,7 +2035,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -994,7 +2048,38 @@
         "snippet": "earn $1,000 cash back, awarded as 100,000 points, after spending $15,000 within the first 150 days of opening your new account",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 1000,
+            "observed": 1000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 15000,
+            "observed": 15000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "150 days",
+            "observed": "150 days"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 295,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7504,
@@ -1009,14 +2094,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 75000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 6000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "180 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee, first-year annual fee"
+      }
     },
     {
       "id": 7601,
@@ -1035,14 +2151,45 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 500,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 5000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 7701,
@@ -1057,7 +2204,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1101,7 +2248,38 @@
           }
         ]
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 45000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 3000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 149,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8001,
@@ -1116,7 +2294,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1136,7 +2314,38 @@
           }
         ]
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 75000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 5000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8002,
@@ -1151,7 +2360,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1161,17 +2370,48 @@
             "bonus": 100000,
             "spend": 6000,
             "spendPeriod": "3 months",
-            "snippet": "Earn 100,000 points after you spend $6,000 in purchases in the first 3 months from account opening * $2,000 value of 100,000 points for select flights and hotels through Chase Travel SM * + $3,000+ in annual value opens overlay through travel and lifestyle benef"
+            "snippet": "Earn 100,000 points after you spend $6,000 in purchases in the first 3 months from account opening * $2,000 value of 100,000 points for select flights and hotels through Chase Travel SM * + $3,000+ in annual value through travel and lifestyle benefits = $5,000+ "
           },
           {
             "bonus": 75000,
             "spend": 5000,
             "spendPeriod": "3 months",
-            "snippet": "Earn 75,000 bonus points after you spend $5,000 on purchases in the first 3 months from account opening See details Opens new credit card offers and promotions in the same window Refer friends if you already have a Chase Sapphire ® Credit Card"
+            "snippet": "Earn 75,000 bonus points after you spend $5,000 on purchases in the first 3 months from account opening See details Refer friends if you already have a Chase Sapphire ® Credit Card"
           }
         ]
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 100000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 6000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 795,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8003,
@@ -1197,7 +2437,38 @@
         "snippet": "Earn a $200 bonus Earn a $200 bonus after you spend $500 on purchases in the first 3 months from account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 200,
+            "observed": 200
+          },
+          "spend": {
+            "status": "match",
+            "expected": 500,
+            "observed": 500
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "match",
+            "expected": 0,
+            "observed": 0
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "verified",
+        "summary": ""
+      }
     },
     {
       "id": 8004,
@@ -1212,7 +2483,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1232,7 +2503,38 @@
           }
         ]
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 200,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 500,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8005,
@@ -1247,7 +2549,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1257,10 +2559,41 @@
         "spendPeriod": "3 months",
         "af": null,
         "firstYearAnnualFee": null,
-        "snippet": "Earn 80,000 bonus points * 2X points on Southwest Airlines purchases and on the first $5,000 in combined purchases at gas stations and grocery stores per year * 1X points on all other purchases * NEW CARDMEMBER OFFER Earn 80,000 bonus points after you spend $1,000 on purchases in the first 3 months from account opening",
+        "snippet": "Earn 80,000 bonus points * 2X points on Southwest Airlines purchases and on the first $5,000 in combined purchases at gas stations and grocery stores per year * 1X points on all other purchases * NEW CARDMEMBER OFFER Earn 80,000 bonus points after you spend $1,000 on purchases in the first 3 months from account opening * AT A GLANCE First checked bag free",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 80000,
+            "observed": 80000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 1000,
+            "observed": 1000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 99,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8006,
@@ -1275,7 +2608,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1288,7 +2621,38 @@
         "snippet": "Earn 85,000 bonus points * 3X points on Southwest Airlines purchases * 2X points on the first $8,000 in combined purchases at grocery stores and restaurants per year * NEW CARDMEMBER OFFER Earn 85,000 bonus points after you spend $2,000 on purchases in the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 85000,
+            "observed": 85000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 2000,
+            "observed": 2000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 149,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8007,
@@ -1303,7 +2667,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1313,10 +2677,41 @@
         "spendPeriod": "3 months",
         "af": null,
         "firstYearAnnualFee": null,
-        "snippet": "Earn 90,000 bonus points * 4X points on Southwest Airlines purchases * 2X points at gas stations and restaurants * NEW CARDMEMBER OFFER Earn 90,000 bonus points after you spend $3,000 on purchases in the first 3 months from account opening",
+        "snippet": "Earn 90,000 bonus points * 4X points on Southwest Airlines purchases * 2X points at gas stations and restaurants * NEW CARDMEMBER OFFER Earn 90,000 bonus points after you spend $3,000 on purchases in the first 3 months from account opening * AT A GLANCE First checked bag free",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 90000,
+            "observed": 90000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 3000,
+            "observed": 3000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 229,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8008,
@@ -1331,7 +2726,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1344,7 +2739,38 @@
         "snippet": "70,000 Miles: To qualify, you must make $3,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 70000,
+            "observed": 70000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 3000,
+            "observed": 3000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 150,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          }
+        },
+        "queue": "additional_terms_review",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee, first-year annual fee. Additional offer terms need review"
+      }
     },
     {
       "id": 8009,
@@ -1359,7 +2785,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1372,7 +2798,38 @@
         "snippet": "80,000 Miles: To qualify, you must make $4,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 80000,
+            "observed": 80000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 4000,
+            "observed": 4000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 350,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "additional_terms_review",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee. Additional offer terms need review"
+      }
     },
     {
       "id": 8010,
@@ -1387,7 +2844,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1400,7 +2857,38 @@
         "snippet": "90,000 Miles: To qualify, you must make $5,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 90000,
+            "observed": 90000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 5000,
+            "observed": 5000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 695,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "additional_terms_review",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee. Additional offer terms need review"
+      }
     },
     {
       "id": 8011,
@@ -1426,7 +2914,38 @@
         "snippet": "40,000 Miles: To qualify, you must make $1,000 in purchases during the first 3 months from account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 40000,
+            "observed": 40000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 1000,
+            "observed": 1000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "match",
+            "expected": 0,
+            "observed": 0
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "verified",
+        "summary": ""
+      }
     },
     {
       "id": 8012,
@@ -1448,7 +2967,38 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 4,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 5000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8013,
@@ -1463,7 +3013,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1483,7 +3033,38 @@
           }
         ]
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 80000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 2000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8014,
@@ -1498,7 +3079,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1518,7 +3099,38 @@
           }
         ]
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 140000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 3000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 150,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8015,
@@ -1544,7 +3156,38 @@
         "snippet": "Earn 45,000 Bonus Points Earn 45,000 Bonus Points after spending $1,000 on eligible purchases within 3 months of account opening with the Marriott Bonvoy Bold ® Credit Card",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 45000,
+            "observed": 45000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 1000,
+            "observed": 1000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "match",
+            "expected": 0,
+            "observed": 0
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "verified",
+        "summary": ""
+      }
     },
     {
       "id": 8016,
@@ -1566,7 +3209,38 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 3,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 3000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8017,
@@ -1581,7 +3255,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1594,7 +3268,38 @@
         "snippet": "Earn 85,000 Bonus Points after you spend $4,000 in purchases in your first 3 months from your account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 85000,
+            "observed": 85000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 4000,
+            "observed": 4000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 250,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8018,
@@ -1609,7 +3314,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1622,7 +3327,38 @@
         "snippet": "60,000 Points: To qualify, you must make $3,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 60000,
+            "observed": 60000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 3000,
+            "observed": 3000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 195,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "additional_terms_review",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee. Additional offer terms need review"
+      }
     },
     {
       "id": 8019,
@@ -1637,14 +3373,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 75000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 5000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8020,
@@ -1659,14 +3426,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 75000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 5000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8021,
@@ -1681,14 +3479,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 75000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 5000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8109,
@@ -1716,7 +3545,38 @@
         "snippet": "Earn a Free Night Reward + 70,000 Hilton Honors Bonus Points after you spend $2,000 in eligible purchases on your Card in the first 6 months of Card Membership.† Offer ends 1/13/27.",
         "reason": "Product section matched on a shared issuer page; manual review required."
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 70000,
+            "observed": 70000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 2000,
+            "observed": 2000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "6 months",
+            "observed": "6 months"
+          },
+          "af": {
+            "status": "match",
+            "expected": 0,
+            "observed": 0
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "additional_terms_review",
+        "summary": "Extracted bonus, spend and period match the catalog. Additional offer terms need review"
+      }
     },
     {
       "id": 8110,
@@ -1744,7 +3604,38 @@
         "snippet": "Earn a Free Night Reward + 130,000 Hilton Honors Bonus Points after you spend $3,000 in eligible purchases on your Card in the first 6 months of Card Membership.† Offer ends 1/13/27.",
         "reason": "Product section matched on a shared issuer page; manual review required."
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 130000,
+            "observed": 130000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 3000,
+            "observed": 3000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "6 months",
+            "observed": "6 months"
+          },
+          "af": {
+            "status": "match",
+            "expected": 150,
+            "observed": 150
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "additional_terms_review",
+        "summary": "Extracted bonus, spend and period match the catalog. Additional offer terms need review"
+      }
     },
     {
       "id": 8111,
@@ -1759,7 +3650,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1772,7 +3663,38 @@
         "snippet": "Earn 200,000 Hilton Honors Bonus Points after you spend $6,000 in eligible purchases on your Card in the first 6 months of Card Membership.† Offer ends 1/13/27.",
         "reason": "Product section matched on a shared issuer page; manual review required."
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 200000,
+            "observed": 200000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 6000,
+            "observed": 6000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "6 months",
+            "observed": "6 months"
+          },
+          "af": {
+            "status": "match",
+            "expected": 550,
+            "observed": 550
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Extracted bonus, spend and period match the catalog"
+      }
     },
     {
       "id": 8112,
@@ -1787,7 +3709,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1800,7 +3722,38 @@
         "snippet": "150000 Bonus Points plus a $250 statement credit after you use your new Card to make $5000 in purchases within the first 6 months of Card Membership",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 150000,
+            "observed": 150000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 5000,
+            "observed": 5000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "6 months",
+            "observed": "6 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 250,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8113,
@@ -1815,7 +3768,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1828,7 +3781,38 @@
         "snippet": "100000 Bonus Points after you use your new Card to make $6000 in purchases within the first 6 months of Card Membership.† $650 Annual Fee*",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 100000,
+            "observed": 100000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 6000,
+            "observed": 6000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "6 months",
+            "observed": "6 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 650,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8115,
@@ -1843,14 +3827,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 80000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 12000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "6 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 895,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8202,
@@ -1883,7 +3898,38 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 75000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 6000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 595,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8206,
@@ -1898,14 +3944,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 80000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 8000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 695,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8207,
@@ -1937,7 +4014,38 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 80000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 3500,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "4 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 99,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee, first-year annual fee"
+      }
     },
     {
       "id": 8208,
@@ -1952,14 +4060,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 60000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 4000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 350,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8209,
@@ -1974,14 +4113,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8302,
@@ -2007,7 +4177,38 @@
         "snippet": "75,000 bonus miles Earn 75,000 bonus miles once you spend $4,000 on purchases within the first 3 months from account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 75000,
+            "observed": 75000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 4000,
+            "observed": 4000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "match",
+            "expected": 95,
+            "observed": 95
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "verified",
+        "summary": ""
+      }
     },
     {
       "id": 8303,
@@ -2033,7 +4234,38 @@
         "snippet": "20,000 bonus miles Earn 20,000 bonus miles once you spend $500 on purchases within the first 3 months from account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 20000,
+            "observed": 20000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 500,
+            "observed": 500
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "match",
+            "expected": 0,
+            "observed": 0
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "verified",
+        "summary": ""
+      }
     },
     {
       "id": 8304,
@@ -2048,14 +4280,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 200,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 500,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8305,
@@ -2070,14 +4333,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 200,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 500,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8306,
@@ -2104,7 +4398,38 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 100,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 300,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee, first-year annual fee"
+      }
     },
     {
       "id": 8307,
@@ -2131,7 +4456,38 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 100,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 300,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee, first-year annual fee"
+      }
     },
     {
       "id": 8401,
@@ -2146,14 +4502,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 60000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 4000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8402,
@@ -2168,14 +4555,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 75000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 5000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 550,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8403,
@@ -2190,14 +4608,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 200,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 1000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8404,
@@ -2212,14 +4661,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 250,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 1000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8405,
@@ -2234,14 +4714,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 25000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 1000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8406,
@@ -2256,14 +4767,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 70000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 2500,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8407,
@@ -2295,7 +4837,38 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 80000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 4000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 395,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "missing",
+            "expected": 395,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee, first-year annual fee"
+      }
     },
     {
       "id": 8408,
@@ -2310,14 +4883,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 50000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 2000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 89,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8501,
@@ -2343,7 +4947,38 @@
         "snippet": "Earn 20,000 bonus points when you spend $1,000 in purchases in the first 3 months 1 Plus, earn 3X points for many ways to keep life in motion",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 20000,
+            "observed": 20000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 1000,
+            "observed": 1000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "match",
+            "expected": 0,
+            "observed": 0
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "verified",
+        "summary": ""
+      }
     },
     {
       "id": 8502,
@@ -2371,7 +5006,38 @@
         "snippet": "Earn 60,000 bonus points when you spend $4,000 in purchases in the first 3 months 1 – that’s $600 toward your next trip $95 Annual Fee Important credit terms Apply now Offers may differ from time to time and depend on the marketing channel",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 60000,
+            "observed": 60000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 4000,
+            "observed": 4000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "3 months",
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8503,
@@ -2386,14 +5052,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 100,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 500,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8505,
@@ -2408,14 +5105,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 40000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 1000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8506,
@@ -2430,14 +5158,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 60000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 3000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8507,
@@ -2452,14 +5211,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 250,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 2000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8601,
@@ -2474,14 +5264,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8602,
@@ -2496,14 +5317,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 20000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 1000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8603,
@@ -2518,14 +5370,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 20000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 1000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8604,
@@ -2551,7 +5434,38 @@
         "snippet": "Get a $200 bonus For a limited time, earn a $200 rewards bonus after you spend $1,000 in eligible purchases within the first 90 days of account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 200,
+            "observed": 200
+          },
+          "spend": {
+            "status": "match",
+            "expected": 1000,
+            "observed": 1000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "90 days",
+            "observed": "90 days"
+          },
+          "af": {
+            "status": "match",
+            "expected": 0,
+            "observed": 0
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "verified",
+        "summary": ""
+      }
     },
     {
       "id": 8606,
@@ -2566,14 +5480,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8607,
@@ -2588,14 +5533,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8608,
@@ -2610,14 +5586,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8609,
@@ -2632,14 +5639,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 22 days old."
+        "Verification is 23 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8703,
@@ -2654,7 +5692,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -2698,7 +5736,38 @@
           }
         ]
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 45000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 2000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8704,
@@ -2766,7 +5835,38 @@
           }
         ]
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 45000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 1000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee, first-year annual fee"
+      }
     },
     {
       "id": 8705,
@@ -2781,7 +5881,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -2825,7 +5925,38 @@
           }
         ]
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 90000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 6000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 395,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8816,
@@ -2840,14 +5971,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 200,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 95,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8817,
@@ -2873,7 +6035,38 @@
         "snippet": "50,000 points and Gold Status After you spend $4,000 on purchases (excluding rent or mortgage) in your first 90 days",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 50000,
+            "observed": 50000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 4000,
+            "observed": 4000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "90 days",
+            "observed": "90 days"
+          },
+          "af": {
+            "status": "match",
+            "expected": 495,
+            "observed": 495
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "verified",
+        "summary": ""
+      }
     },
     {
       "id": 8802,
@@ -2888,7 +6081,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "high",
@@ -2901,7 +6094,38 @@
         "snippet": "Earn a $200 Bonus Earn a $200 bonus statement credit when you spend $500 in the first 3 months",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "differs",
+            "expected": 0,
+            "observed": 200
+          },
+          "spend": {
+            "status": "differs",
+            "expected": 0,
+            "observed": 500
+          },
+          "spendPeriod": {
+            "status": "catalog_missing",
+            "expected": null,
+            "observed": "3 months"
+          },
+          "af": {
+            "status": "match",
+            "expected": 0,
+            "observed": 0
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "possible_change",
+        "summary": "Possible change: bonus amount, minimum spend"
+      }
     },
     {
       "id": 8803,
@@ -2916,14 +6140,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8804,
@@ -2938,14 +6193,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8815,
@@ -2960,14 +6246,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": null,
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8807,
@@ -2982,14 +6299,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 250,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 1000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8809,
@@ -3015,7 +6363,38 @@
         "snippet": "earn 50,000 bonus points ( a $500 value ) when you spend $4,000 in your first 90 days ",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "match",
+            "expected": 50000,
+            "observed": 50000
+          },
+          "spend": {
+            "status": "match",
+            "expected": 4000,
+            "observed": 4000
+          },
+          "spendPeriod": {
+            "status": "match",
+            "expected": "90 days",
+            "observed": "90 days"
+          },
+          "af": {
+            "status": "match",
+            "expected": 95,
+            "observed": 95
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "verified",
+        "summary": ""
+      }
     },
     {
       "id": 8901,
@@ -3030,14 +6409,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 30000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 1500,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8902,
@@ -3052,14 +6462,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 60000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 2500,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 99,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8903,
@@ -3074,14 +6515,45 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 20000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 1000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "90 days",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 0,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     },
     {
       "id": 8022,
@@ -3096,7 +6568,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 27 days old."
+        "Verification is 28 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -3116,7 +6588,51 @@
           }
         ]
       },
-      "checkedAt": "2026-12-13T05:37:07.546Z"
+      "checkedAt": "2026-12-14T05:03:59.461Z",
+      "fieldVerification": {
+        "fields": {
+          "bonus": {
+            "status": "missing",
+            "expected": 150000,
+            "observed": null
+          },
+          "spend": {
+            "status": "missing",
+            "expected": 4000,
+            "observed": null
+          },
+          "spendPeriod": {
+            "status": "missing",
+            "expected": "3 months",
+            "observed": null
+          },
+          "af": {
+            "status": "missing",
+            "expected": 350,
+            "observed": null
+          },
+          "firstYearAnnualFee": {
+            "status": "not_applicable",
+            "expected": null,
+            "observed": null
+          }
+        },
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
+      }
     }
-  ]
+  ],
+  "fieldSummary": {
+    "countsByQueue": {
+      "verified": 12,
+      "fee_evidence_missing": 16,
+      "other_review": 75,
+      "additional_terms_review": 9,
+      "possible_change": 1
+    },
+    "ongoingFeeEvidenceByStatus": {
+      "match": 17,
+      "missing": 96
+    }
+  }
 }
