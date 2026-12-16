@@ -5,12 +5,12 @@
     "missingSource": 0,
     "archivedCards": 1
   },
-  "catalogVersion": "2026-12-14.1",
-  "checkedAt": "2026-12-15T11:24:59.778Z",
+  "catalogVersion": "2026-12-15.1",
+  "checkedAt": "2026-12-16T06:58:13.542Z",
   "counts": {
     "verified": 12,
-    "needs_review": 85,
-    "blocked_by_issuer": 16,
+    "needs_review": 101,
+    "blocked_by_issuer": 0,
     "broken": 0,
     "unmonitored": 0
   },
@@ -65,7 +65,7 @@
         "snippet": "Earn $750 cash back after you spend $6,000 on purchases in the first 3 months after account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -126,7 +126,7 @@
         "snippet": "Earn $750 cash back after you spend $6,000 on purchases in the first 3 months after account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -176,7 +176,8 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -189,7 +190,7 @@
         "snippet": "Earn 100,000 bonus points after you spend $8,000 on purchases in the first 3 months after account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -239,7 +240,8 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -252,7 +254,7 @@
         "snippet": "Earn $1,000 bonus cash back after you spend $10,000 on purchases in your first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -302,7 +304,8 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -315,7 +318,7 @@
         "snippet": "200,000 points after you spend $30,000 on purchases in your first 6 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -365,7 +368,8 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -378,7 +382,7 @@
         "snippet": "Earn 70,000 Bonus Points after you spend $7,000 on purchases in the first 3 months of account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -428,7 +432,8 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -448,7 +453,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -498,7 +503,8 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -511,7 +517,7 @@
         "snippet": "Earn 80,000 points after you spend $5,000 on purchases in the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -561,7 +567,8 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -574,7 +581,7 @@
         "snippet": "Earn 60,000 points after you spend $3,000 on purchases in the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -624,7 +631,8 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -637,7 +645,7 @@
         "snippet": "90,000 Miles: To qualify, you must make $5,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -687,7 +695,8 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -700,7 +709,7 @@
         "snippet": "90,000 Miles: To qualify, you must make $5,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -746,14 +755,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -799,14 +809,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -852,14 +863,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -905,14 +917,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -958,14 +971,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1011,7 +1025,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1024,7 +1039,7 @@
         "snippet": "75,000 Bonus Points after you use your new Card to make $6,000 in purchases within the first 6 months of Card Membership",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1083,7 +1098,7 @@
         "snippet": "Earn a Free Night Reward + 150,000 Hilton Honors Bonus Points after you spend $8,000 in eligible purchases on your Card in the first 6 months of Card Membership.† Offer ends 1/13/27.",
         "reason": "Product section matched on a shared issuer page; manual review required."
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1133,14 +1148,15 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1190,14 +1206,15 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1258,7 +1275,7 @@
         "snippet": "50,000 bonus miles p]:grv-tw-m-none\"> Earn a one-time bonus of 50,000 miles once you spend $4,500 on purchases within the first 3 months from account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1308,14 +1325,15 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1365,14 +1383,15 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1422,14 +1441,15 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1475,14 +1495,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1532,14 +1553,15 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1585,14 +1607,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1629,13 +1652,28 @@
       "id": 7401,
       "issuer": "Bank of America",
       "name": "Business Advantage Unlimited Cash Rewards",
-      "status": "blocked_by_issuer",
-      "httpStatus": 403,
+      "status": "needs_review",
+      "httpStatus": 200,
       "url": "https://business.bankofamerica.com/en/credit-cards/business-advantage-unlimited-cash-rewards",
-      "issues": [
-        "Verification is 29 days old."
+      "finalUrl": "https://business.bankofamerica.com/en/credit-cards/business-advantage-unlimited-cash-rewards",
+      "extractionMethod": "static-public-page",
+      "source": "direct-product-page",
+      "expectedTerms": [
+        "500",
+        "5000",
+        "90 days"
       ],
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "missingTerms": [],
+      "issues": [
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
+      ],
+      "detectedOffer": {
+        "confidence": "review",
+        "reason": "Detected 0 unique offer candidates",
+        "candidates": []
+      },
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1664,21 +1702,36 @@
             "observed": null
           }
         },
-        "queue": "source_unavailable",
-        "summary": ""
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
       }
     },
     {
       "id": 7402,
       "issuer": "Bank of America",
       "name": "Business Advantage Customized Cash Rewards",
-      "status": "blocked_by_issuer",
-      "httpStatus": 403,
+      "status": "needs_review",
+      "httpStatus": 200,
       "url": "https://business.bankofamerica.com/en/credit-cards/business-advantage-customized-cash-rewards",
-      "issues": [
-        "Verification is 29 days old."
+      "finalUrl": "https://business.bankofamerica.com/en/credit-cards/business-advantage-customized-cash-rewards",
+      "extractionMethod": "static-public-page",
+      "source": "direct-product-page",
+      "expectedTerms": [
+        "500",
+        "5000",
+        "90 days"
       ],
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "missingTerms": [],
+      "issues": [
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
+      ],
+      "detectedOffer": {
+        "confidence": "review",
+        "reason": "Detected 0 unique offer candidates",
+        "candidates": []
+      },
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1707,21 +1760,36 @@
             "observed": null
           }
         },
-        "queue": "source_unavailable",
-        "summary": ""
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
       }
     },
     {
       "id": 7403,
       "issuer": "Bank of America",
       "name": "Business Advantage Travel Rewards",
-      "status": "blocked_by_issuer",
-      "httpStatus": 403,
+      "status": "needs_review",
+      "httpStatus": 200,
       "url": "https://business.bankofamerica.com/en/credit-cards/business-advantage-travel-rewards",
-      "issues": [
-        "Verification is 29 days old."
+      "finalUrl": "https://business.bankofamerica.com/en/credit-cards/business-advantage-travel-rewards",
+      "extractionMethod": "static-public-page",
+      "source": "direct-product-page",
+      "expectedTerms": [
+        "50000",
+        "5000",
+        "90 days"
       ],
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "missingTerms": [],
+      "issues": [
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
+      ],
+      "detectedOffer": {
+        "confidence": "review",
+        "reason": "Detected 0 unique offer candidates",
+        "candidates": []
+      },
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1750,35 +1818,57 @@
             "observed": null
           }
         },
-        "queue": "source_unavailable",
-        "summary": ""
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
       }
     },
     {
       "id": 7404,
       "issuer": "Bank of America",
       "name": "Atmos Rewards Visa Signature Business",
-      "status": "blocked_by_issuer",
-      "httpStatus": 403,
+      "status": "needs_review",
+      "httpStatus": 200,
       "url": "https://business.bankofamerica.com/en/credit-cards/atmos-rewards?campaign=4052330~XT~en_US",
-      "issues": [],
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "finalUrl": "https://business.bankofamerica.com/en/credit-cards/atmos-rewards?campaign=4052330~XT~en_US",
+      "extractionMethod": "static-public-page",
+      "source": "direct-product-page",
+      "expectedTerms": [
+        "90000",
+        "6000",
+        "90 days"
+      ],
+      "missingTerms": [],
+      "issues": [
+        "Offer terms could not be independently extracted with high confidence."
+      ],
+      "detectedOffer": {
+        "confidence": "review",
+        "changed": false,
+        "bonus": 90000,
+        "spend": 6000,
+        "spendPeriod": "90 days",
+        "af": null,
+        "firstYearAnnualFee": null,
+        "snippet": "Earn 90,000 bonus points Earn 90,000 bonus points after you make $6,000 or more in purchases within the first 90 days of opening your account",
+        "reason": "Offer pattern requires review"
+      },
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
-            "status": "missing",
+            "status": "match",
             "expected": 90000,
-            "observed": null
+            "observed": 90000
           },
           "spend": {
-            "status": "missing",
+            "status": "match",
             "expected": 6000,
-            "observed": null
+            "observed": 6000
           },
           "spendPeriod": {
-            "status": "missing",
+            "status": "match",
             "expected": "90 days",
-            "observed": null
+            "observed": "90 days"
           },
           "af": {
             "status": "missing",
@@ -1791,8 +1881,8 @@
             "observed": null
           }
         },
-        "queue": "source_unavailable",
-        "summary": ""
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
       }
     },
     {
@@ -1812,14 +1902,15 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1865,14 +1956,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1918,14 +2010,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 24 days old."
+        "Verification is 25 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -1971,7 +2063,7 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 24 days old."
+        "Verification is 25 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -1984,7 +2076,7 @@
         "snippet": "earn $1,000 cash back, awarded as 100,000 points, after spending $15,000 within the first 150 days of opening your new account",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -2030,14 +2122,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 24 days old."
+        "Verification is 25 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -2087,14 +2179,15 @@
       ],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -2140,7 +2233,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -2184,7 +2278,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -2230,7 +2324,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -2250,7 +2345,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -2296,7 +2391,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -2316,7 +2412,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -2373,7 +2469,7 @@
         "snippet": "Earn a $200 bonus Earn a $200 bonus after you spend $500 on purchases in the first 3 months from account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -2419,7 +2515,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -2439,7 +2536,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -2485,7 +2582,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -2495,10 +2593,10 @@
         "spendPeriod": "3 months",
         "af": null,
         "firstYearAnnualFee": null,
-        "snippet": "Earn 80,000 bonus points * 2X points on Southwest Airlines purchases and on the first $5,000 in combined purchases at gas stations and grocery stores per year * 1X points on all other purchases * NEW CARDMEMBER OFFER Earn 80,000 bonus points after you spend $1,000 on purchases in the first 3 months from account opening * AT A GLANCE First checked bag free",
+        "snippet": "Earn 80,000 bonus points * 2X points on Southwest Airlines purchases and on the first $5,000 in combined purchases at gas stations and grocery stores per year * 1X points on all other purchases * NEW CARDMEMBER OFFER Earn 80,000 bonus points after you spend $1,000 on purchases in the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -2544,7 +2642,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -2557,7 +2656,7 @@
         "snippet": "Earn 85,000 bonus points * 3X points on Southwest Airlines purchases * 2X points on the first $8,000 in combined purchases at grocery stores and restaurants per year * NEW CARDMEMBER OFFER Earn 85,000 bonus points after you spend $2,000 on purchases in the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -2603,7 +2702,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -2613,10 +2713,10 @@
         "spendPeriod": "3 months",
         "af": null,
         "firstYearAnnualFee": null,
-        "snippet": "Earn 90,000 bonus points * 4X points on Southwest Airlines purchases * 2X points at gas stations and restaurants * NEW CARDMEMBER OFFER Earn 90,000 bonus points after you spend $3,000 on purchases in the first 3 months from account opening",
+        "snippet": "Earn 90,000 bonus points * 4X points on Southwest Airlines purchases * 2X points at gas stations and restaurants * NEW CARDMEMBER OFFER Earn 90,000 bonus points after you spend $3,000 on purchases in the first 3 months from account opening * AT A GLANCE First checked bag free",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -2662,7 +2762,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -2675,7 +2776,7 @@
         "snippet": "70,000 Miles: To qualify, you must make $3,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -2721,7 +2822,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -2734,7 +2836,7 @@
         "snippet": "80,000 Miles: To qualify, you must make $4,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -2780,7 +2882,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -2793,7 +2896,7 @@
         "snippet": "90,000 Miles: To qualify, you must make $5,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -2850,7 +2953,7 @@
         "snippet": "40,000 Miles: To qualify, you must make $1,000 in purchases during the first 3 months from account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -2903,7 +3006,7 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -2949,7 +3052,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -2969,7 +3073,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3015,7 +3119,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -3035,7 +3140,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3092,7 +3197,7 @@
         "snippet": "Earn 45,000 Bonus Points Earn 45,000 Bonus Points after spending $1,000 on eligible purchases within 3 months of account opening with the Marriott Bonvoy Bold ® Credit Card",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3145,7 +3250,7 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3191,7 +3296,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -3204,7 +3310,7 @@
         "snippet": "Earn 85,000 Bonus Points after you spend $4,000 in purchases in your first 3 months from your account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3250,7 +3356,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -3263,7 +3370,7 @@
         "snippet": "60,000 Points: To qualify, you must make $3,000 in purchases during the first 3 months from account opening",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3309,14 +3416,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3362,14 +3470,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3415,14 +3524,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3481,7 +3591,7 @@
         "snippet": "Earn a Free Night Reward + 70,000 Hilton Honors Bonus Points after you spend $2,000 in eligible purchases on your Card in the first 6 months of Card Membership.† Offer ends 1/13/27.",
         "reason": "Product section matched on a shared issuer page; manual review required."
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3540,7 +3650,7 @@
         "snippet": "Earn a Free Night Reward + 130,000 Hilton Honors Bonus Points after you spend $3,000 in eligible purchases on your Card in the first 6 months of Card Membership.† Offer ends 1/13/27.",
         "reason": "Product section matched on a shared issuer page; manual review required."
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3586,7 +3696,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -3599,7 +3710,7 @@
         "snippet": "Earn 200,000 Hilton Honors Bonus Points after you spend $6,000 in eligible purchases on your Card in the first 6 months of Card Membership.† Offer ends 1/13/27.",
         "reason": "Product section matched on a shared issuer page; manual review required."
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3645,7 +3756,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -3658,7 +3770,7 @@
         "snippet": "150000 Bonus Points plus a $250 statement credit after you use your new Card to make $5000 in purchases within the first 6 months of Card Membership",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3704,7 +3816,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -3717,7 +3830,7 @@
         "snippet": "100000 Bonus Points after you use your new Card to make $6000 in purchases within the first 6 months of Card Membership.† $650 Annual Fee*",
         "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3763,14 +3876,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3834,7 +3948,7 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3880,14 +3994,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3950,7 +4065,7 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -3996,14 +4111,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4049,14 +4165,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4113,7 +4230,7 @@
         "snippet": "75,000 bonus miles Earn 75,000 bonus miles once you spend $4,000 on purchases within the first 3 months from account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4170,7 +4287,7 @@
         "snippet": "20,000 bonus miles Earn 20,000 bonus miles once you spend $500 on purchases within the first 3 months from account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4216,14 +4333,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4269,14 +4387,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4334,7 +4453,7 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4392,7 +4511,7 @@
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4429,13 +4548,24 @@
       "id": 8401,
       "issuer": "Bank of America",
       "name": "Premium Rewards",
-      "status": "blocked_by_issuer",
-      "httpStatus": 403,
+      "status": "needs_review",
+      "httpStatus": 200,
       "url": "https://www.bankofamerica.com/credit-cards/products/premium-rewards-credit-card/",
+      "finalUrl": "https://www.bankofamerica.com/credit-cards/products/premium-rewards-credit-card/",
+      "extractionMethod": "static-public-page",
+      "source": "direct-product-page",
+      "expectedTerms": [],
+      "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "detectedOffer": {
+        "confidence": "review",
+        "reason": "Detected 0 unique offer candidates",
+        "candidates": []
+      },
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4464,21 +4594,32 @@
             "observed": null
           }
         },
-        "queue": "source_unavailable",
-        "summary": ""
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
       }
     },
     {
       "id": 8402,
       "issuer": "Bank of America",
       "name": "Premium Rewards Elite",
-      "status": "blocked_by_issuer",
-      "httpStatus": 403,
+      "status": "needs_review",
+      "httpStatus": 200,
       "url": "https://www.bankofamerica.com/credit-cards/products/premium-rewards-elite-credit-card/",
+      "finalUrl": "https://www.bankofamerica.com/credit-cards/products/premium-rewards-elite-credit-card/",
+      "extractionMethod": "static-public-page",
+      "source": "direct-product-page",
+      "expectedTerms": [],
+      "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "detectedOffer": {
+        "confidence": "review",
+        "reason": "Detected 0 unique offer candidates",
+        "candidates": []
+      },
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4507,21 +4648,32 @@
             "observed": null
           }
         },
-        "queue": "source_unavailable",
-        "summary": ""
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
       }
     },
     {
       "id": 8403,
       "issuer": "Bank of America",
       "name": "Customized Cash Rewards",
-      "status": "blocked_by_issuer",
-      "httpStatus": 403,
+      "status": "needs_review",
+      "httpStatus": 200,
       "url": "https://www.bankofamerica.com/credit-cards/products/cash-back-credit-card/",
+      "finalUrl": "https://www.bankofamerica.com/credit-cards/products/cash-back-credit-card/",
+      "extractionMethod": "static-public-page",
+      "source": "direct-product-page",
+      "expectedTerms": [],
+      "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "detectedOffer": {
+        "confidence": "review",
+        "reason": "Detected 0 unique offer candidates",
+        "candidates": []
+      },
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4550,21 +4702,32 @@
             "observed": null
           }
         },
-        "queue": "source_unavailable",
-        "summary": ""
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
       }
     },
     {
       "id": 8404,
       "issuer": "Bank of America",
       "name": "Unlimited Cash Rewards",
-      "status": "blocked_by_issuer",
-      "httpStatus": 403,
+      "status": "needs_review",
+      "httpStatus": 200,
       "url": "https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/",
+      "finalUrl": "https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/",
+      "extractionMethod": "static-public-page",
+      "source": "direct-product-page",
+      "expectedTerms": [],
+      "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "detectedOffer": {
+        "confidence": "review",
+        "reason": "Detected 0 unique offer candidates",
+        "candidates": []
+      },
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4593,21 +4756,32 @@
             "observed": null
           }
         },
-        "queue": "source_unavailable",
-        "summary": ""
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
       }
     },
     {
       "id": 8405,
       "issuer": "Bank of America",
       "name": "Travel Rewards",
-      "status": "blocked_by_issuer",
-      "httpStatus": 403,
+      "status": "needs_review",
+      "httpStatus": 200,
       "url": "https://www.bankofamerica.com/credit-cards/products/travel-rewards-credit-card/",
+      "finalUrl": "https://www.bankofamerica.com/credit-cards/products/travel-rewards-credit-card/",
+      "extractionMethod": "static-public-page",
+      "source": "direct-product-page",
+      "expectedTerms": [],
+      "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "detectedOffer": {
+        "confidence": "review",
+        "reason": "Detected 0 unique offer candidates",
+        "candidates": []
+      },
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4636,21 +4810,32 @@
             "observed": null
           }
         },
-        "queue": "source_unavailable",
-        "summary": ""
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
       }
     },
     {
       "id": 8406,
       "issuer": "Bank of America",
       "name": "Atmos Rewards Ascent",
-      "status": "blocked_by_issuer",
-      "httpStatus": 403,
+      "status": "needs_review",
+      "httpStatus": 200,
       "url": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/",
+      "finalUrl": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/",
+      "extractionMethod": "static-public-page",
+      "source": "direct-product-page",
+      "expectedTerms": [],
+      "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "detectedOffer": {
+        "confidence": "review",
+        "reason": "Detected 0 unique offer candidates",
+        "candidates": []
+      },
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4679,19 +4864,41 @@
             "observed": null
           }
         },
-        "queue": "source_unavailable",
-        "summary": ""
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
       }
     },
     {
       "id": 8407,
       "issuer": "Bank of America",
       "name": "Atmos Rewards Summit",
-      "status": "blocked_by_issuer",
-      "httpStatus": 403,
+      "status": "needs_review",
+      "httpStatus": 200,
       "url": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/",
-      "issues": [],
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "finalUrl": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/",
+      "extractionMethod": "static-public-page",
+      "source": "direct-product-page",
+      "expectedTerms": [
+        "80000",
+        "4000",
+        "90 days"
+      ],
+      "missingTerms": [
+        "80000",
+        "4000",
+        "90 days"
+      ],
+      "issues": [
+        "Issuer page loaded, but expected offer wording was not fully extracted: 80000",
+        "Issuer page loaded, but expected offer wording was not fully extracted: 4000",
+        "Issuer page loaded, but expected offer wording was not fully extracted: 90 days"
+      ],
+      "detectedOffer": {
+        "confidence": "review",
+        "reason": "Detected 0 unique offer candidates",
+        "candidates": []
+      },
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4720,21 +4927,32 @@
             "observed": null
           }
         },
-        "queue": "source_unavailable",
-        "summary": ""
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee, first-year annual fee"
       }
     },
     {
       "id": 8408,
       "issuer": "Bank of America",
       "name": "Air France KLM Visa Signature",
-      "status": "blocked_by_issuer",
-      "httpStatus": 403,
+      "status": "needs_review",
+      "httpStatus": 200,
       "url": "https://www.bankofamerica.com/credit-cards/",
+      "finalUrl": "https://www.bankofamerica.com/credit-cards/",
+      "extractionMethod": "static-public-page",
+      "source": "direct-product-page",
+      "expectedTerms": [],
+      "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "detectedOffer": {
+        "confidence": "review",
+        "reason": "Detected 0 unique offer candidates",
+        "candidates": []
+      },
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4763,8 +4981,8 @@
             "observed": null
           }
         },
-        "queue": "source_unavailable",
-        "summary": ""
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
       }
     },
     {
@@ -4791,7 +5009,7 @@
         "snippet": "Earn 20,000 bonus points when you spend $1,000 in purchases in the first 3 months 1 Plus, earn 3X points for many ways to keep life in motion",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4828,7 +5046,7 @@
       "id": 8502,
       "issuer": "Wells Fargo",
       "name": "Autograph Journey",
-      "status": "verified",
+      "status": "needs_review",
       "httpStatus": 200,
       "url": "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/?sub_channel=WEB&vendor_code=WF",
       "finalUrl": "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/?sub_channel=WEB&vendor_code=WF",
@@ -4836,19 +5054,21 @@
       "source": "direct-product-page",
       "expectedTerms": [],
       "missingTerms": [],
-      "issues": [],
+      "issues": [
+        "Offer terms could not be independently extracted with high confidence."
+      ],
       "detectedOffer": {
-        "confidence": "high",
+        "confidence": "review",
         "changed": false,
         "bonus": 60000,
         "spend": 4000,
         "spendPeriod": "3 months",
-        "af": 95,
+        "af": null,
         "firstYearAnnualFee": null,
-        "snippet": "Earn 60,000 bonus points when you spend $4,000 in purchases in the first 3 months 1 - that’s $600 toward your next trip $95 Annual Fee Important Credit Terms Apply now Offers may differ from time to time and depend on the marketing channel",
-        "reason": "Unique direct offer pattern detected"
+        "snippet": "Earn 60,000 bonus points when you spend $4,000 in purchases in the first 3 months 1 – that’s $600 toward your next trip $95 Annual Fee Important credit terms Apply now Offers may differ from time to time and depend on the marketing channel",
+        "reason": "Offer pattern requires review"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4867,9 +5087,9 @@
             "observed": "3 months"
           },
           "af": {
-            "status": "match",
+            "status": "missing",
             "expected": 95,
-            "observed": 95
+            "observed": null
           },
           "firstYearAnnualFee": {
             "status": "not_applicable",
@@ -4877,8 +5097,8 @@
             "observed": null
           }
         },
-        "queue": "verified",
-        "summary": ""
+        "queue": "fee_evidence_missing",
+        "summary": "Extracted bonus, spend and period match the catalog. Missing fee evidence: ongoing annual fee"
       }
     },
     {
@@ -4894,14 +5114,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -4947,14 +5168,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5000,14 +5222,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5053,14 +5276,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5106,14 +5330,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5159,14 +5384,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5212,14 +5438,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5276,7 +5503,7 @@
         "snippet": "Get a $200 bonus For a limited time, earn a $200 rewards bonus after you spend $1,000 in eligible purchases within the first 90 days of account opening",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5322,14 +5549,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5375,14 +5603,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 24 days old."
+        "Verification is 25 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5428,14 +5656,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 24 days old."
+        "Verification is 25 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5481,14 +5709,14 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 24 days old."
+        "Verification is 25 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5534,7 +5762,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -5578,7 +5807,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5677,7 +5906,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5723,7 +5952,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -5767,7 +5997,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5813,14 +6043,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5877,7 +6108,7 @@
         "snippet": "50,000 points and Gold Status After you spend $4,000 on purchases (excluding rent or mortgage) in your first 90 days",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5923,7 +6154,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "high",
@@ -5936,7 +6168,7 @@
         "snippet": "Earn a $200 Bonus Earn a $200 bonus statement credit when you spend $500 in the first 3 months",
         "reason": "Unique direct offer pattern detected"
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -5982,14 +6214,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -6035,14 +6268,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -6088,14 +6322,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -6141,14 +6376,15 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
         "reason": "Detected 0 unique offer candidates",
         "candidates": []
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -6185,32 +6421,48 @@
       "id": 8809,
       "issuer": "Navy Federal",
       "name": "Flagship Premier Visa Signature",
-      "status": "blocked_by_issuer",
-      "httpStatus": 403,
+      "status": "verified",
+      "httpStatus": 200,
       "url": "https://www.navyfederal.org/loans-cards/credit-cards/flagship-premier-visa-signature.html",
+      "finalUrl": "https://www.navyfederal.org/loans-cards/credit-cards/flagship-premier-visa-signature.html",
+      "extractionMethod": "static-public-page",
+      "source": "direct-product-page",
+      "expectedTerms": [],
+      "missingTerms": [],
       "issues": [],
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "detectedOffer": {
+        "confidence": "high",
+        "changed": false,
+        "bonus": 50000,
+        "spend": 4000,
+        "spendPeriod": "90 days",
+        "af": 95,
+        "firstYearAnnualFee": null,
+        "snippet": "earn 50,000 bonus points ( a $500 value ) when you spend $4,000 in your first 90 days ",
+        "reason": "Unique direct offer pattern detected"
+      },
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
-            "status": "missing",
+            "status": "match",
             "expected": 50000,
-            "observed": null
+            "observed": 50000
           },
           "spend": {
-            "status": "missing",
+            "status": "match",
             "expected": 4000,
-            "observed": null
+            "observed": 4000
           },
           "spendPeriod": {
-            "status": "missing",
+            "status": "match",
             "expected": "90 days",
-            "observed": null
+            "observed": "90 days"
           },
           "af": {
-            "status": "missing",
+            "status": "match",
             "expected": 95,
-            "observed": null
+            "observed": 95
           },
           "firstYearAnnualFee": {
             "status": "not_applicable",
@@ -6218,7 +6470,7 @@
             "observed": null
           }
         },
-        "queue": "source_unavailable",
+        "queue": "verified",
         "summary": ""
       }
     },
@@ -6226,13 +6478,24 @@
       "id": 8901,
       "issuer": "Bank of America",
       "name": "Royal ONE Visa Signature",
-      "status": "blocked_by_issuer",
-      "httpStatus": 403,
+      "status": "needs_review",
+      "httpStatus": 200,
       "url": "https://www.bankofamerica.com/credit-cards/products/royal-one-credit-card/",
+      "finalUrl": "https://www.bankofamerica.com/credit-cards/products/royal-one-credit-card/",
+      "extractionMethod": "static-public-page",
+      "source": "direct-product-page",
+      "expectedTerms": [],
+      "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "detectedOffer": {
+        "confidence": "review",
+        "reason": "Detected 0 unique offer candidates",
+        "candidates": []
+      },
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -6261,21 +6524,32 @@
             "observed": null
           }
         },
-        "queue": "source_unavailable",
-        "summary": ""
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
       }
     },
     {
       "id": 8902,
       "issuer": "Bank of America",
       "name": "Royal ONE Plus Visa Signature",
-      "status": "blocked_by_issuer",
-      "httpStatus": 403,
+      "status": "needs_review",
+      "httpStatus": 200,
       "url": "https://www.bankofamerica.com/credit-cards/products/royal-one-plus-credit-card/",
+      "finalUrl": "https://www.bankofamerica.com/credit-cards/products/royal-one-plus-credit-card/",
+      "extractionMethod": "static-public-page",
+      "source": "direct-product-page",
+      "expectedTerms": [],
+      "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "detectedOffer": {
+        "confidence": "review",
+        "reason": "Detected 0 unique offer candidates",
+        "candidates": []
+      },
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -6304,21 +6578,32 @@
             "observed": null
           }
         },
-        "queue": "source_unavailable",
-        "summary": ""
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
       }
     },
     {
       "id": 8903,
       "issuer": "Bank of America",
       "name": "Norwegian Cruise Line World Mastercard",
-      "status": "blocked_by_issuer",
-      "httpStatus": 403,
+      "status": "needs_review",
+      "httpStatus": 200,
       "url": "https://www.bankofamerica.com/credit-cards/products/norwegian-cruise-lines-credit-card/",
+      "finalUrl": "https://www.bankofamerica.com/credit-cards/products/norwegian-cruise-lines-credit-card/",
+      "extractionMethod": "static-public-page",
+      "source": "direct-product-page",
+      "expectedTerms": [],
+      "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "detectedOffer": {
+        "confidence": "review",
+        "reason": "Detected 0 unique offer candidates",
+        "candidates": []
+      },
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -6347,8 +6632,8 @@
             "observed": null
           }
         },
-        "queue": "source_unavailable",
-        "summary": ""
+        "queue": "other_review",
+        "summary": "Missing fee evidence: ongoing annual fee"
       }
     },
     {
@@ -6364,7 +6649,8 @@
       "expectedTerms": [],
       "missingTerms": [],
       "issues": [
-        "Verification is 29 days old."
+        "The recorded offer needs a fresh check.",
+        "Verification is 30 days old."
       ],
       "detectedOffer": {
         "confidence": "review",
@@ -6384,7 +6670,7 @@
           }
         ]
       },
-      "checkedAt": "2026-12-15T11:24:59.778Z",
+      "checkedAt": "2026-12-16T06:58:13.542Z",
       "fieldVerification": {
         "fields": {
           "bonus": {
@@ -6421,10 +6707,9 @@
   "fieldSummary": {
     "countsByQueue": {
       "verified": 12,
-      "fee_evidence_missing": 14,
-      "other_review": 61,
+      "fee_evidence_missing": 16,
+      "other_review": 75,
       "additional_terms_review": 9,
-      "source_unavailable": 16,
       "possible_change": 1
     },
     "ongoingFeeEvidenceByStatus": {
