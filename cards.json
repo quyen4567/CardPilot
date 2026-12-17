@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026-12-16.2",
-  "generatedAt": "2026-12-16T22:12:06.630Z",
+  "catalogVersion": "2026-12-17.1",
+  "generatedAt": "2026-12-17T08:01:28.651Z",
   "popularCard": {
     "cardId": 8202,
     "reviewedDate": "2026-12-06",
@@ -142,7 +142,7 @@
       "af": 95,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "tags": [
         "travel",
         "transferable"
@@ -169,7 +169,7 @@
         "summary": "Chase states the new cardmember bonus may not be available if you have ever had Ink Business Preferred."
       },
       "monitoringStatus": "source-configured",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 100000,
@@ -185,9 +185,9 @@
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred?iCELL=61FY",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred?iCELL=61FY",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-current",
       "confidence": "official-issuer",
@@ -198,7 +198,7 @@
         "3 months"
       ],
       "offerRequirementType": "standard-spend",
-      "offerNote": "Public source reviewed 2026-11-16: 100,000 Ultimate Rewards points after $8,000 in purchases in the first 3 months from account opening; $95 annual fee. Offer applies to the linked channel and can change."
+      "offerNote": "Public source reviewed 2026-12-16: 100,000 Ultimate Rewards points after $8,000 in purchases in the first 3 months from account opening; $95 annual fee. Offer applies to the linked channel and can change."
     },
     {
       "id": 7004,
@@ -212,7 +212,7 @@
       "af": 195,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "tags": [
         "cash"
       ],
@@ -231,7 +231,7 @@
         "summary": "Chase states the new cardmember bonus may not be available if you have ever had Ink Business Premier."
       },
       "monitoringStatus": "source-configured",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 1000,
@@ -247,9 +247,9 @@
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.chase.com/business-credit-cards/ink/premier?iCELL=61FY",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/business-credit-cards/ink/premier?iCELL=61FY",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-current",
       "confidence": "official-issuer",
@@ -260,7 +260,7 @@
         "3 months"
       ],
       "offerRequirementType": "standard-spend",
-      "offerNote": "Public source reviewed 2026-11-16: $1,000 cash back after $10,000 in purchases in the first 3 months from account opening; $195 annual fee. Offer applies to the linked channel and can change."
+      "offerNote": "Public source reviewed 2026-12-16: $1,000 cash back after $10,000 in purchases in the first 3 months from account opening; $195 annual fee. Offer applies to the linked channel and can change."
     },
     {
       "id": 7005,
@@ -274,7 +274,7 @@
       "af": 795,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "tags": [
         "travel",
         "transferable",
@@ -291,7 +291,7 @@
         "summary": "Chase states the new cardmember bonus may not be available if you have ever had Sapphire Reserve for Business."
       },
       "monitoringStatus": "source-configured",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 200000,
@@ -307,9 +307,9 @@
       },
       "spendPeriod": "6 months",
       "issuerUrl": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve?iCELL=61FY",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve?iCELL=61FY",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-current",
       "confidence": "official-issuer",
@@ -320,7 +320,7 @@
         "6 months"
       ],
       "offerRequirementType": "standard-spend",
-      "offerNote": "Public source reviewed 2026-11-16: 200,000 Ultimate Rewards points after $30,000 in purchases in the first 6 months from account opening; $795 annual fee. Offer applies to the linked channel and can change."
+      "offerNote": "Public source reviewed 2026-12-16: 200,000 Ultimate Rewards points after $30,000 in purchases in the first 6 months from account opening; $795 annual fee. Offer applies to the linked channel and can change."
     },
     {
       "id": 7006,
@@ -334,7 +334,7 @@
       "af": 199,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "tags": [
         "hotel",
         "hyatt"
@@ -342,7 +342,7 @@
       "histResearchDate": "2026-09-27",
       "histStatus": "tracked-catalog-history",
       "monitoringStatus": "source-configured",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 70000,
@@ -358,9 +358,9 @@
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card?iCELL=61FY",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card?iCELL=61FY",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-current",
       "confidence": "official-issuer",
@@ -371,7 +371,7 @@
         "3 months"
       ],
       "offerRequirementType": "standard-spend",
-      "offerNote": "Public source reviewed 2026-11-16: 70,000 Hyatt points after $7,000 in purchases in the first 3 months from account opening; $199 annual fee. Offer applies to the linked channel and can change."
+      "offerNote": "Public source reviewed 2026-12-16: 70,000 Hyatt points after $7,000 in purchases in the first 3 months from account opening; $199 annual fee. Offer applies to the linked channel and can change."
     },
     {
       "id": 7007,
@@ -385,7 +385,7 @@
       "af": 200,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "tags": [
         "hotel",
         "ihg"
@@ -395,10 +395,10 @@
       "offerState": "verified-current",
       "offerType": "public-current",
       "confidence": "official-issuer",
-      "offerNote": "Public source reviewed 2026-11-16: 150,000 IHG points after $4,000 in purchases in the first 3 months from account opening; $200 annual fee. Offer applies to the linked channel and can change. An extra 10,000 for adding an employee card is separate from the spending bonus.",
+      "offerNote": "Public source reviewed 2026-12-16: 150,000 IHG points after $4,000 in purchases in the first 3 months from account opening; $200 annual fee. Offer applies to the linked channel and can change. An extra 10,000 for adding an employee card is separate from the spending bonus.",
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.chase.com/business-credit-cards/IHG/business",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [
         "150000",
         "4000",
@@ -408,7 +408,7 @@
       "launchSourceUrl": "https://www.ihgplc.com/en/news-and-media/news-releases/2026/chase-introduces-new-ihg-one-rewards-premier-select-credit-card-and-portfolio",
       "launchVerifiedDate": "2026-10-07",
       "monitoringStatus": "source-configured",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 190000,
@@ -423,7 +423,7 @@
         "issuerUrl": "https://creditcards.chase.com/business-credit-cards/IHG/business"
       },
       "offerSourceUrl": "https://creditcards.chase.com/business-credit-cards/IHG/business",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "bonusIsUpTo": false,
       "spendQualifiedBonus": 150000,
       "offerRequirementType": "split",
@@ -443,7 +443,7 @@
       "af": 299,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "tags": [
         "airline",
         "southwest"
@@ -451,7 +451,7 @@
       "histResearchDate": "2026-09-27",
       "histStatus": "tracked-catalog-history",
       "monitoringStatus": "source-configured",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 80000,
@@ -467,9 +467,9 @@
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business?iCELL=61FY",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business?iCELL=61FY",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-current",
       "confidence": "official-issuer",
@@ -480,7 +480,7 @@
         "3 months"
       ],
       "offerRequirementType": "standard-spend",
-      "offerNote": "Public source reviewed 2026-11-16: 80,000 Rapid Rewards points after $5,000 in purchases in the first 3 months from account opening; $299 annual fee. Offer applies to the linked channel and can change."
+      "offerNote": "Public source reviewed 2026-12-16: 80,000 Rapid Rewards points after $5,000 in purchases in the first 3 months from account opening; $299 annual fee. Offer applies to the linked channel and can change."
     },
     {
       "id": 7009,
@@ -494,7 +494,7 @@
       "af": 149,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "tags": [
         "airline",
         "southwest"
@@ -504,16 +504,16 @@
       "offerState": "verified-current",
       "offerType": "public-current",
       "confidence": "official-issuer",
-      "offerNote": "Public source reviewed 2026-11-16: 60,000 Rapid Rewards points after $3,000 in purchases in the first 3 months from account opening; $149 annual fee. Offer applies to the linked channel and can change.",
+      "offerNote": "Public source reviewed 2026-12-16: 60,000 Rapid Rewards points after $3,000 in purchases in the first 3 months from account opening; $149 annual fee. Offer applies to the linked channel and can change.",
       "issuerUrl": "https://creditcards.chase.com/business-credit-cards/southwest/premier-business?iCELL=61FY",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [
         "60000",
         "3000",
         "3 months"
       ],
       "monitoringStatus": "source-configured",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 80000,
@@ -529,7 +529,7 @@
       },
       "spendPeriod": "3 months",
       "offerSourceUrl": "https://creditcards.chase.com/business-credit-cards/southwest/premier-business?iCELL=61FY",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "bonusIsUpTo": false,
       "offerRequirementType": "standard-spend"
     },
@@ -545,8 +545,8 @@
       "af": 150,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Public source reviewed 2026-11-16: 90,000 United miles after $5,000 in purchases in the first 3 months from account opening; $150 annual fee. Offer applies to the linked channel and can change. An extra 10,000 for adding an employee card is separate from the spending bonus. Spending also earns 2,000 PQP, excluded from redeemable-mile valuation.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Public source reviewed 2026-12-16: 90,000 United miles after $5,000 in purchases in the first 3 months from account opening; $150 annual fee. Offer applies to the linked channel and can change. An extra 10,000 for adding an employee card is separate from the spending bonus. Spending also earns 2,000 PQP, excluded from redeemable-mile valuation.",
       "tags": [
         "airline",
         "united"
@@ -563,14 +563,14 @@
       "spendPeriod": "3 months",
       "bonusIsUpTo": false,
       "issuerUrl": "https://creditcards.chase.com/business-credit-cards/united/united-business-card",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [
         "90000",
         "5000",
         "3 months"
       ],
       "monitoringStatus": "source-configured",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 100000,
@@ -585,7 +585,7 @@
         "issuerUrl": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
       },
       "offerSourceUrl": "https://creditcards.chase.com/business-credit-cards/united/united-business-card",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendQualifiedBonus": 90000,
       "offerRequirementType": "split",
       "additionalRequirement": "An additional 10,000 points or miles requires adding an employee card within the first 3 months. This extra is excluded from the numeric bonus and bonus return calculation.",
@@ -604,8 +604,8 @@
       "af": 695,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Public source reviewed 2026-11-16: 90,000 United miles after $5,000 in purchases in the first 3 months from account opening; $695 annual fee. Offer applies to the linked channel and can change. An extra 10,000 for adding an employee card is separate from the spending bonus. Spending also earns 2,000 PQP, excluded from redeemable-mile valuation.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Public source reviewed 2026-12-16: 90,000 United miles after $5,000 in purchases in the first 3 months from account opening; $695 annual fee. Offer applies to the linked channel and can change. An extra 10,000 for adding an employee card is separate from the spending bonus. Spending also earns 2,000 PQP, excluded from redeemable-mile valuation.",
       "tags": [
         "airline",
         "united",
@@ -623,14 +623,14 @@
       "spendPeriod": "3 months",
       "bonusIsUpTo": false,
       "issuerUrl": "https://creditcards.chase.com/business-credit-cards/united/united-club-business",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [
         "90000",
         "5000",
         "3 months"
       ],
       "monitoringStatus": "source-configured",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 100000,
@@ -645,7 +645,7 @@
         "issuerUrl": "https://creditcards.chase.com/business-credit-cards/united/united-club-business"
       },
       "offerSourceUrl": "https://creditcards.chase.com/business-credit-cards/united/united-club-business",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendQualifiedBonus": 90000,
       "offerRequirementType": "split",
       "additionalRequirement": "An additional 10,000 points or miles requires adding an employee card within the first 3 months. This extra is excluded from the numeric bonus and bonus return calculation.",
@@ -657,15 +657,15 @@
       "issuer": "American Express",
       "name": "Business Platinum Card",
       "type": "Business",
-      "bonus": 150000,
+      "bonus": 100000,
       "unit": "Membership Rewards points",
       "hist": 300000,
       "spend": 20000,
       "af": 895,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 150,000 Membership Rewards points; $20,000 qualifying purchases within 3 months; $895 ongoing annual fee. Fixed offer from the terms document linked by the opened product page. This specific channel has a lower bonus than personalized advertised maximums. It is not a universal or highest-available offer; confirm the application's matching terms.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "In the linked American Express disclosure, eligible applicants can earn 100,000 Membership Rewards points after $20,000 in eligible purchases in 3 months. $895 annual fee. Personalized application offers may differ.",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "tags": [
@@ -692,22 +692,23 @@
       ],
       "pointsEarnVerifiedDate": "2026-10-04",
       "monitoringStatus": "manual-review-required",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
-        "bonus": 300000,
-        "spend": 20000,
-        "spendPeriod": null,
-        "af": 895,
+        "bonus": 150000,
         "unit": "Membership Rewards points",
-        "verified": false,
-        "verifiedDate": "2026-09-22",
-        "offerNote": "CURRENT OFFER UNCONFIRMED (2026-11-16). Indexed advertising shows a personalized ceiling of 300,000 points; the opened linked terms show a different 150,000-point offer. The product page did not expose a matching welcome amount. Do not treat the ceiling as a guaranteed offer. Numeric bonus/spend below are retained from the previous catalog, not a newly verified offer.",
+        "spend": 20000,
+        "spendPeriod": "3 months",
+        "af": 895,
+        "verified": true,
+        "verifiedDate": "2026-11-16",
+        "offerNote": "Official public channel reviewed 2026-11-16: 150,000 Membership Rewards points; $20,000 qualifying purchases within 3 months; $895 ongoing annual fee. Fixed offer from the terms document linked by the opened product page. This specific channel has a lower bonus than personalized advertised maximums. It is not a universal or highest-available offer; confirm the application's matching terms.",
+        "offerExpires": null,
         "issuerUrl": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
       },
       "offerState": "verified-current",
       "issuerUrl": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
-      "offerSourceReviewDate": "2026-11-16",
+      "offerSourceReviewDate": "2026-12-16",
       "offerReviewObservation": {
         "observedBonusOrMaximum": 300000,
         "observedSpend": 20000,
@@ -717,26 +718,26 @@
         "confirmedCurrentOffer": false
       },
       "monitorExpected": [],
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/business-platinum-charge-card/45094-9-0?isGCSCardMember=true&key=tncBody&rwdFlag=rwd",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "3 months",
-      "issuerUrlVerified": "2026-11-16"
+      "issuerUrlVerified": "2026-12-16"
     },
     {
       "id": 7102,
       "issuer": "American Express",
       "name": "Business Gold Card",
       "type": "Business",
-      "bonus": 100000,
+      "bonus": 75000,
       "unit": "Membership Rewards points",
       "hist": 200000,
       "spend": 15000,
       "af": 375,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 100,000 Membership Rewards points; $15,000 qualifying purchases within 3 months; $375 ongoing annual fee. Fixed offer from the terms document linked by the opened product page. This specific channel has a lower bonus than personalized advertised maximums. It is not a universal or highest-available offer; confirm the application's matching terms.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "In the linked American Express disclosure, eligible applicants can earn 75,000 Membership Rewards points after $15,000 in eligible purchases in 3 months. $375 annual fee. Personalized application offers may differ.",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "tags": [
@@ -763,22 +764,23 @@
       "pointsEarnVerifiedDate": "2026-10-04",
       "pointsEarnNote": "Eligible 4X categories include U.S. advertising, electronics/software/cloud, restaurants, gas, transit and wireless service.",
       "monitoringStatus": "manual-review-required",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
-        "bonus": 200000,
-        "spend": 15000,
-        "spendPeriod": null,
-        "af": 375,
+        "bonus": 100000,
         "unit": "Membership Rewards points",
-        "verified": false,
-        "verifiedDate": "2026-09-22",
-        "offerNote": "CURRENT OFFER UNCONFIRMED (2026-11-16). Indexed advertising shows a personalized ceiling of 200,000 points; the opened linked terms show a different 100,000-point offer. The product page did not expose a matching welcome amount. Do not treat the ceiling as a guaranteed offer. Numeric bonus/spend below are retained from the previous catalog, not a newly verified offer.",
+        "spend": 15000,
+        "spendPeriod": "3 months",
+        "af": 375,
+        "verified": true,
+        "verifiedDate": "2026-11-16",
+        "offerNote": "Official public channel reviewed 2026-11-16: 100,000 Membership Rewards points; $15,000 qualifying purchases within 3 months; $375 ongoing annual fee. Fixed offer from the terms document linked by the opened product page. This specific channel has a lower bonus than personalized advertised maximums. It is not a universal or highest-available offer; confirm the application's matching terms.",
+        "offerExpires": null,
         "issuerUrl": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
       },
       "offerState": "verified-current",
       "issuerUrl": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
-      "offerSourceReviewDate": "2026-11-16",
+      "offerSourceReviewDate": "2026-12-16",
       "offerReviewObservation": {
         "observedBonusOrMaximum": 200000,
         "observedSpend": 15000,
@@ -788,11 +790,11 @@
         "confirmedCurrentOffer": false
       },
       "monitorExpected": [],
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/businessgold-card/45094-9-0?isGCSCardMember=true&key=tncBody&rwdFlag=rwd",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "3 months",
-      "issuerUrlVerified": "2026-11-16"
+      "issuerUrlVerified": "2026-12-16"
     },
     {
       "id": 7104,
@@ -806,8 +808,8 @@
       "af": 0,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 150 cash; $5,000 qualifying purchases within 3 months; $0 ongoing annual fee. Fixed terms-page offer linked by the official product page, not a personalized maximum. Confirm the same offer in the final application; other channels may be higher.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 150 cash; $5,000 qualifying purchases within 3 months; $0 ongoing annual fee. Fixed terms-page offer linked by the official product page, not a personalized maximum. Confirm the same offer in the final application; other channels may be higher.",
       "tags": [
         "cash"
       ],
@@ -818,7 +820,7 @@
       "histSourceLabel": "American Express",
       "histSourceUrl": "https://www.americanexpress.com/en-us/campaigns/small-business/credit-cards/blue-business-cash/explore-now/",
       "monitoringStatus": "manual-review-required",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 500,
@@ -834,7 +836,7 @@
       "offerState": "verified-current",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.americanexpress.com/en-us/business/credit-cards/blue-business-cash/",
-      "offerSourceReviewDate": "2026-11-16",
+      "offerSourceReviewDate": "2026-12-16",
       "offerReviewObservation": {
         "observedBonusOrMaximum": 500,
         "observedSpend": 5000,
@@ -845,11 +847,11 @@
       },
       "monitorExpected": [],
       "offerType": "public-channel-specific",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/bluebusinesscash-credit-card/45094-9-0?isGCSCardMember=true&key=tncBody&rwdFlag=rwd",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "3 months",
-      "issuerUrlVerified": "2026-11-16"
+      "issuerUrlVerified": "2026-12-16"
     },
     {
       "id": 7105,
@@ -863,8 +865,8 @@
       "af": 0,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 15,000 Membership Rewards points; $5,000 qualifying purchases within 3 months; $0 ongoing annual fee. Fixed terms-page offer linked by the official product page, not a personalized maximum. Confirm the same offer in the final application; other channels may be higher.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 15,000 Membership Rewards points; $5,000 qualifying purchases within 3 months; $0 ongoing annual fee. Fixed terms-page offer linked by the official product page, not a personalized maximum. Confirm the same offer in the final application; other channels may be higher.",
       "tags": [
         "travel",
         "transferable"
@@ -879,10 +881,10 @@
       "histSourceUrl": "https://pocketfinanceclub.com/cards/amex-blue-business-plus/",
       "offerState": "verified-current",
       "issuerUrl": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "lastAttemptedSourceReview": "2026-10-13",
       "monitoringStatus": "manual-review-required",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 0,
@@ -896,7 +898,7 @@
         "issuerUrl": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex/"
       },
       "confidence": "official-public-source",
-      "offerSourceReviewDate": "2026-11-16",
+      "offerSourceReviewDate": "2026-12-16",
       "offerReviewObservation": {
         "observedBonusOrMaximum": 50000,
         "observedSpend": 5000,
@@ -907,9 +909,9 @@
       },
       "monitorExpected": [],
       "offerType": "public-channel-specific",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/bluebusinessplus-credit-card/45094-9-0?isGCSCardMember=true&key=tncBody&rwdFlag=rwd",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "3 months"
     },
     {
@@ -924,8 +926,8 @@
       "af": 95,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 15,000 Membership Rewards points; $3,000 qualifying purchases within 3 months; $95 ongoing annual fee. Fixed terms-page offer linked by the official product page, not a personalized maximum. Confirm the same offer in the final application; other channels may be higher.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 15,000 Membership Rewards points; $3,000 qualifying purchases within 3 months; $95 ongoing annual fee. Fixed terms-page offer linked by the official product page, not a personalized maximum. Confirm the same offer in the final application; other channels may be higher.",
       "tags": [
         "travel",
         "transferable"
@@ -946,16 +948,16 @@
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-green-card-amex/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/business-green-rewards-charge-card/45094-9-0?isGCSCardMember=true&key=tncBody&rwdFlag=rwd",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "confidence": "official-public-source",
-      "offerSourceReviewDate": "2026-11-16",
+      "offerSourceReviewDate": "2026-12-16",
       "offerReviewObservation": {
         "observedBonusOrMaximum": 15000,
         "observedSpend": 3000,
@@ -964,7 +966,7 @@
         "checkedDate": "2026-11-16",
         "confirmedCurrentOffer": false
       },
-      "offerReviewDate": "2026-11-16"
+      "offerReviewDate": "2026-12-16"
     },
     {
       "id": 7110,
@@ -978,8 +980,8 @@
       "af": 125,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 75,000 Marriott points; $6,000 qualifying purchases within 6 months; $125 ongoing annual fee. Current official Marriott channel replaces the expired 100,000-point plus certificate promotion.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 75,000 Marriott points; $6,000 qualifying purchases within 6 months; $125 ongoing annual fee. Current official Marriott channel replaces the expired 100,000-point plus certificate promotion.",
       "tags": [
         "hotel",
         "marriott"
@@ -992,7 +994,7 @@
       "histSourceUrl": "https://upgradedpoints.com/credit-cards/reviews/marriott-bonvoy-business-card/welcome-offer-history/",
       "histAlternativeNote": "Historical offers also reached 5 Free Night Awards (up to 50K points each), which is not directly comparable to a points-only bonus.",
       "monitoringStatus": "manual-review-required",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 100000,
@@ -1008,7 +1010,7 @@
       "offerState": "verified-current",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.marriott.com/credit-cards/marriott-bonvoy-business-american-express-card.mi",
-      "offerSourceReviewDate": "2026-11-16",
+      "offerSourceReviewDate": "2026-12-16",
       "offerReviewObservation": {
         "observedBonusOrMaximum": 75000,
         "observedSpend": 6000,
@@ -1018,12 +1020,12 @@
         "confirmedCurrentOffer": false
       },
       "monitorExpected": [],
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.marriott.com/credit-cards/marriott-bonvoy-business-american-express-card.mi",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "6 months",
       "offerType": "public-channel-specific",
-      "issuerUrlVerified": "2026-11-16"
+      "issuerUrlVerified": "2026-12-16"
     },
     {
       "id": 7111,
@@ -1037,8 +1039,8 @@
       "af": 195,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-12-03",
-      "offerNote": "Public offer checked 2026-12-03. Hilton and American Express confirmed 150,000 points plus one Free Night Reward after $8,000 in six months. Confirm eligibility and terms when applying.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Public offer checked 2026-12-16. Hilton and American Express confirmed 150,000 points plus one Free Night Reward after $8,000 in six months. Confirm eligibility and terms when applying.",
       "tags": [
         "hotel",
         "hilton"
@@ -1050,7 +1052,7 @@
       "histSourceLabel": "The Points Guy",
       "histSourceUrl": "https://thepointsguy.com/credit-cards/hilton-american-express-best-welcome-offers/",
       "monitoringStatus": "manual-review-required",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 150000,
@@ -1066,7 +1068,7 @@
       "offerState": "verified-current",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "offerSourceReviewDate": "2026-11-16",
+      "offerSourceReviewDate": "2026-12-16",
       "offerReviewObservation": {
         "observedBonusOrMaximum": 150000,
         "observedSpend": 8000,
@@ -1076,18 +1078,18 @@
         "confirmedCurrentOffer": false
       },
       "monitorExpected": [],
-      "offerReviewDate": "2026-12-03",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "offerSourceCheckedDate": "2026-12-03",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "6 months",
       "offerType": "public-channel-specific",
-      "issuerUrlVerified": "2026-12-03",
+      "issuerUrlVerified": "2026-12-16",
       "offerExpires": "2027-01-13",
       "offerRequirementType": "split",
       "welcomeFreeNights": {
         "type": "hiltonStandard",
         "count": 1,
-        "checkedDate": "2026-12-03"
+        "checkedDate": "2026-12-16"
       }
     },
     {
@@ -1102,8 +1104,8 @@
       "af": 395,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public source reviewed 2026-11-16: 150,000 Capital One miles after $40,000 in the first 4 months; $395 ongoing annual fee. Terms apply to the linked channel. At $120,000 total spend within the same 4 months, an extra 150,000 miles and a $1,000 restricted Business Travel credit apply. Numeric bonus and spending-return calculations use only the $40,000 first tier.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public source reviewed 2026-12-16: 150,000 Capital One miles after $40,000 in the first 4 months; $395 ongoing annual fee. Terms apply to the linked channel. At $120,000 total spend within the same 4 months, an extra 150,000 miles and a $1,000 restricted Business Travel credit apply. Numeric bonus and spending-return calculations use only the $40,000 first tier.",
       "offerType": "public-current",
       "confidence": "official-issuer",
       "tags": [
@@ -1142,13 +1144,13 @@
         "offerNote": "Current tracked base offer: 150K after $30K. Historical high reached 400K total with a much larger $150K total-spend requirement; compare spend tiers before treating offers as equivalent. Source: Doctor of Credit.",
         "issuerUrl": null
       },
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "spendPeriod": "4 months",
       "issuerUrl": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerRequirementType": "tiered",
       "monitorExpected": [
@@ -1183,8 +1185,8 @@
       "af": 95,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public source reviewed 2026-11-16: 100,000 Capital One miles after $10,000 in the first 3 months; $95 ongoing annual fee. Terms apply to the linked channel.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public source reviewed 2026-12-16: 100,000 Capital One miles after $10,000 in the first 3 months; $95 ongoing annual fee. Terms apply to the linked channel.",
       "offerType": "public-current",
       "confidence": "official-issuer",
       "tags": [
@@ -1214,13 +1216,13 @@
         "offerNote": "Current tracked offer: 100K after $10K in 3 months. Prior launch/rebrand offer reached 150K with $30K spend. Source: Doctor of Credit.",
         "issuerUrl": null
       },
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "spendPeriod": "3 months",
       "issuerUrl": "https://www.capitalone.com/small-business/credit-cards/venture-business/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.capitalone.com/small-business/credit-cards/venture-business/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerRequirementType": "standard-spend",
       "monitorExpected": [
@@ -1295,7 +1297,7 @@
       "af": 150,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "tags": [
         "cash"
       ],
@@ -1316,13 +1318,13 @@
         "offerNote": null,
         "issuerUrl": null
       },
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "spendPeriod": "3 months",
       "issuerUrl": "https://www.capitalone.com/small-business/credit-cards/spark-cash-plus/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.capitalone.com/small-business/credit-cards/spark-cash-plus/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-current",
       "confidence": "official-issuer",
       "offerState": "verified-current",
@@ -1332,7 +1334,7 @@
         "30000",
         "3 months"
       ],
-      "offerNote": "Official public source reviewed 2026-11-16: $2,000 cash back after $30,000 in the first 3 months; $150 ongoing annual fee. Terms apply to the linked channel. Additional $2,000 for each $500,000 spent in the first year is excluded from the base bonus. The $150 annual fee is refundable after $150,000 annual spend; the fee is not assumed waived."
+      "offerNote": "Official public source reviewed 2026-12-16: $2,000 cash back after $30,000 in the first 3 months; $150 ongoing annual fee. Terms apply to the linked channel. Additional $2,000 for each $500,000 spent in the first year is excluded from the base bonus. The $150 annual fee is refundable after $150,000 annual spend; the fee is not assumed waived."
     },
     {
       "id": 7205,
@@ -1346,7 +1348,7 @@
       "af": 95,
       "reports": true,
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "reportingNote": "Capital One reports primary cardholder activity for this business card to personal credit bureaus, so it can add a personal account for 5/24 purposes.",
       "tags": [
         "cash"
@@ -1368,13 +1370,13 @@
         "offerNote": null,
         "issuerUrl": null
       },
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "spendPeriod": "3 months",
       "issuerUrl": "https://www.capitalone.com/small-business/credit-cards/spark-cash/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.capitalone.com/small-business/credit-cards/spark-cash/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-current",
       "confidence": "official-issuer",
       "offerState": "verified-current",
@@ -1386,7 +1388,7 @@
       ],
       "firstYearAnnualFee": 0,
       "annualFeeNote": "$0 introductory annual fee for year one, then $95.",
-      "offerNote": "Official public source reviewed 2026-11-16: $1,000 cash back after $10,000 in the first 3 months; $95 ongoing annual fee. Terms apply to the linked channel. First-year annual fee is $0, then $95."
+      "offerNote": "Official public source reviewed 2026-12-16: $1,000 cash back after $10,000 in the first 3 months; $95 ongoing annual fee. Terms apply to the linked channel. First-year annual fee is $0, then $95."
     },
     {
       "id": 7206,
@@ -1400,7 +1402,7 @@
       "af": 0,
       "reports": true,
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "reportingNote": "Capital One reports primary cardholder activity for this business card to personal credit bureaus, so it can add a personal account for 5/24 purposes.",
       "tags": [
         "cash"
@@ -1422,13 +1424,13 @@
         "offerNote": null,
         "issuerUrl": null
       },
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "spendPeriod": "3 months",
       "issuerUrl": "https://www.capitalone.com/small-business/credit-cards/spark-cash-select/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.capitalone.com/small-business/credit-cards/spark-cash-select/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-current",
       "confidence": "official-issuer",
       "offerState": "verified-current",
@@ -1438,7 +1440,7 @@
         "6000",
         "3 months"
       ],
-      "offerNote": "Official public source reviewed 2026-11-16: $750 cash back after $6,000 in the first 3 months; $0 ongoing annual fee. Terms apply to the linked channel."
+      "offerNote": "Official public source reviewed 2026-12-16: $750 cash back after $6,000 in the first 3 months; $0 ongoing annual fee. Terms apply to the linked channel."
     },
     {
       "id": 7207,
@@ -1452,9 +1454,9 @@
       "af": 0,
       "reports": true,
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "offerState": "no-standard-public-sub",
-      "offerNote": "Official product page reviewed 2026-11-16: no standard public welcome reward advertised; no annual fee. This is not a claim about targeted or referral offers.",
+      "offerNote": "Official product page reviewed 2026-12-16: no standard public welcome reward advertised; no annual fee. This is not a claim about targeted or referral offers.",
       "reportingNote": "Capital One reports primary cardholder activity for this business card to personal credit bureaus, so it can add a personal account for 5/24 purposes.",
       "tags": [
         "cash",
@@ -1473,13 +1475,13 @@
         "offerNote": "No standard public sign-up bonus identified. Earns unlimited 1% cash back and 5% on hotels and rental cars booked through Capital One Business Travel.",
         "issuerUrl": null
       },
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "spendPeriod": null,
       "issuerUrl": "https://www.capitalone.com/small-business/credit-cards/spark-classic/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.capitalone.com/small-business/credit-cards/spark-classic/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-current",
       "confidence": "official-issuer",
       "offerRequirementType": "no-standard-public-sub",
@@ -1497,8 +1499,8 @@
       "af": 99,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public source reviewed 2026-11-16: 75,000 AAdvantage miles after $5,000 in the first 5 months; $99 ongoing annual fee. Terms apply to the linked channel. First-year annual fee is $0, then $99.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public source reviewed 2026-12-16: 75,000 AAdvantage miles after $5,000 in the first 5 months; $99 ongoing annual fee. Terms apply to the linked channel. First-year annual fee is $0, then $99.",
       "tags": [
         "airline",
         "aadvantage"
@@ -1518,9 +1520,9 @@
       },
       "spendPeriod": "5 months",
       "issuerUrl": "https://creditcards.aa.com/credit-cards/citi-business-card-american-airlines-direct/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.aa.com/credit-cards/citi-business-card-american-airlines-direct/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-current",
       "introAnnualFeeNote": "$0 first year, then $99",
       "monitorExpected": [
@@ -1529,7 +1531,7 @@
         "5 months"
       ],
       "monitoringStatus": "source-configured",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "confidence": "official-issuer",
       "offerRequirementType": "standard-spend",
@@ -1548,9 +1550,9 @@
       "af": 0,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "offerState": "no-standard-public-sub",
-      "offerNote": "Official public channel reviewed 2026-11-16: 0 cash back; $0 ongoing annual fee. Official FAQ/pricing confirms no annual card fee with paid Costco membership. No standard welcome bonus advertised; membership has its own cost.",
+      "offerNote": "Official public channel reviewed 2026-12-16: 0 cash back; $0 ongoing annual fee. Official FAQ/pricing confirms no annual card fee with paid Costco membership. No standard welcome bonus advertised; membership has its own cost.",
       "perks": [
         "5% cash back on gas at Costco and 4% on other eligible gas/EV charging on the first $7,000 combined spend per year, then 1%",
         "3% cash back on restaurants and eligible travel, including Costco Travel",
@@ -1580,17 +1582,17 @@
         "offerNote": "CURRENT OFFER UNCONFIRMED (2026-11-16). The official page identifies active Costco membership as required, but numeric fee/pricing fields are missing from the readable response. No complete current welcome-offer/pricing confirmation was available. Prior numeric terms are retained, not reverified.",
         "issuerUrl": "https://www.citi.com/credit-cards/costco-anywhere-visa-business-card"
       },
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.citi.com/credit-cards/costco-anywhere-visa-business-card",
       "monitorExpected": [],
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.citi.com/credit-cards/costco-anywhere-visa-business-card",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": null,
       "offerType": "public-channel-specific",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerRequirementType": "no-standard-public-sub"
     },
     {
@@ -1609,8 +1611,8 @@
       "af": 0,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Public source reviewed 2026-11-16: $500 cash back after $5,000 in purchases in the first 90 days from account opening; $0 annual fee. Offer applies to the linked channel and can change.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Public source reviewed 2026-12-16: $500 cash back after $5,000 in purchases in the first 90 days from account opening; $0 annual fee. Offer applies to the linked channel and can change.",
       "offerType": "public-current",
       "confidence": "official-issuer",
       "tags": [
@@ -1619,7 +1621,7 @@
       ],
       "spendPeriod": "90 days",
       "issuerUrl": "https://business.bankofamerica.com/en/credit-cards/business-advantage-unlimited-cash-rewards",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [
         "500",
         "5000",
@@ -1630,7 +1632,7 @@
       "histResearchDate": "2026-09-27",
       "histStatus": "tracked-catalog-history",
       "monitoringStatus": "source-configured",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 500,
@@ -1645,7 +1647,7 @@
         "issuerUrl": "https://business.bankofamerica.com/en/credit-cards/business-advantage-unlimited-cash-rewards"
       },
       "offerSourceUrl": "https://business.bankofamerica.com/en/credit-cards/business-advantage-unlimited-cash-rewards",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "bonusIsUpTo": false,
       "offerRequirementType": "standard-spend"
     },
@@ -1663,8 +1665,8 @@
       "af": 0,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Public source reviewed 2026-11-16: $500 cash back after $5,000 in purchases in the first 90 days from account opening; $0 annual fee. Offer applies to the linked channel and can change.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Public source reviewed 2026-12-16: $500 cash back after $5,000 in purchases in the first 90 days from account opening; $0 annual fee. Offer applies to the linked channel and can change.",
       "offerType": "public-current",
       "confidence": "official-issuer",
       "tags": [
@@ -1673,7 +1675,7 @@
       ],
       "spendPeriod": "90 days",
       "issuerUrl": "https://business.bankofamerica.com/en/credit-cards/business-advantage-customized-cash-rewards",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [
         "500",
         "5000",
@@ -1684,7 +1686,7 @@
       "histResearchDate": "2026-09-27",
       "histStatus": "tracked-catalog-history",
       "monitoringStatus": "source-configured",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 500,
@@ -1699,7 +1701,7 @@
         "issuerUrl": "https://business.bankofamerica.com/en/credit-cards/business-advantage-customized-cash-rewards"
       },
       "offerSourceUrl": "https://business.bankofamerica.com/en/credit-cards/business-advantage-customized-cash-rewards",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "bonusIsUpTo": false,
       "offerRequirementType": "standard-spend"
     },
@@ -1715,14 +1717,14 @@
       "af": 0,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "tags": [
         "travel",
         "bofa"
       ],
       "spendPeriod": "90 days",
       "issuerUrl": "https://business.bankofamerica.com/en/credit-cards/business-advantage-travel-rewards",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [
         "50000",
         "5000",
@@ -1731,12 +1733,12 @@
       "offerState": "verified-current",
       "offerType": "public-current",
       "confidence": "official-issuer",
-      "offerNote": "Public source reviewed 2026-11-16: 50,000 BofA points after $5,000 in purchases in the first 90 days from account opening; $0 annual fee. Offer applies to the linked channel and can change.",
+      "offerNote": "Public source reviewed 2026-12-16: 50,000 BofA points after $5,000 in purchases in the first 90 days from account opening; $0 annual fee. Offer applies to the linked channel and can change.",
       "promoNote": "Ongoing rewards: 3 points per $1 on travel booked through the Bank of America Travel Center and 1.5 points per $1 on other purchases; eligible Preferred Rewards for Business members can earn more.",
       "histResearchDate": "2026-09-27",
       "histStatus": "research-pending",
       "monitoringStatus": "source-configured",
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 50000,
@@ -1751,7 +1753,7 @@
         "issuerUrl": "https://business.bankofamerica.com/en/credit-cards/business-advantage-travel-rewards"
       },
       "offerSourceUrl": "https://business.bankofamerica.com/en/credit-cards/business-advantage-travel-rewards",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "bonusIsUpTo": false,
       "offerRequirementType": "standard-spend"
     },
@@ -1767,7 +1769,7 @@
       "af": 195,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-12-06",
+      "verifiedDate": "2026-12-16",
       "offerNote": "Limited-time online offer of 90,000 Atmos points after $6,000 in purchases in the first 90 days from account opening. The refreshed card has a $195 annual fee and applies to new applications from November 18, 2026. Earlier applications retain the prior card terms.",
       "tags": [
         "airline",
@@ -1781,7 +1783,7 @@
       "histSourceUrl": "https://business.bankofamerica.com/en/credit-cards/atmos-rewards?campaign=4052330~XT~en_US",
       "histAlternativeNote": "Highest verified public points bonus tracked. The prior 80,000-point offer had different companion-fare and annual-fee terms.",
       "monitoringStatus": "source-configured",
-      "lastReviewAttemptDate": "2026-12-06",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "previousOfferSnapshot": {
         "bonus": 70000,
@@ -1796,9 +1798,9 @@
       },
       "spendPeriod": "90 days",
       "issuerUrl": "https://business.bankofamerica.com/en/credit-cards/atmos-rewards?campaign=4052330~XT~en_US",
-      "issuerUrlVerified": "2026-12-06",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://business.bankofamerica.com/en/credit-cards/atmos-rewards?campaign=4052330~XT~en_US",
-      "offerSourceCheckedDate": "2026-12-06",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-current",
       "confidence": "official-issuer",
@@ -1832,7 +1834,7 @@
       "af": 0,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "tags": [
         "cash"
       ],
@@ -1849,13 +1851,13 @@
         "offerNote": null,
         "issuerUrl": null
       },
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "spendPeriod": "180 days",
       "issuerUrl": "https://www.usbank.com/business-banking/business-credit-cards/business-triple-cash-back-credit-card.html",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.usbank.com/business-banking/business-credit-cards/business-triple-cash-back-credit-card.html",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-current",
       "confidence": "official-issuer",
       "offerState": "verified-current",
@@ -1866,7 +1868,7 @@
         "180 days"
       ],
       "additionalRequirement": "Account Owner card purchases only; employee cards do not count toward the welcome bonus.",
-      "offerNote": "Official public source reviewed 2026-11-16: $750 cash back after $6,000 in the first 180 days; $0 ongoing annual fee. Terms apply to the linked channel. Only eligible purchases on the Account Owner card count; employee-card spending is excluded."
+      "offerNote": "Official public source reviewed 2026-12-16: $750 cash back after $6,000 in the first 180 days; $0 ongoing annual fee. Terms apply to the linked channel. Only eligible purchases on the Account Owner card count; employee-card spending is excluded."
     },
     {
       "id": 7502,
@@ -1880,8 +1882,8 @@
       "af": 0,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 0 low APR; $0 ongoing annual fee. No standard cash/points welcome bonus advertised on the reviewed official product page; ongoing rewards or introductory APR are not welcome cash. Targeted offers may differ.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 0 low APR; $0 ongoing annual fee. No standard cash/points welcome bonus advertised on the reviewed official product page; ongoing rewards or introductory APR are not welcome cash. Targeted offers may differ.",
       "tags": [
         "apr"
       ],
@@ -1889,7 +1891,7 @@
       "histStatus": "research-pending",
       "offerState": "no-standard-public-sub",
       "issuerUrl": "https://www.usbank.com/business-banking/business-credit-cards/business-shield-credit-card.html",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitoringStatus": "manual-review-required",
       "previousOfferSnapshot": {
         "bonus": 0,
@@ -1903,15 +1905,15 @@
         "issuerUrl": "https://www.usbank.com/business-banking/business-credit-cards/business-shield-credit-card.html"
       },
       "offerSourceUrl": "https://www.usbank.com/business-banking/business-credit-cards/business-shield-credit-card.html",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "offerVerificationMethod": "Manual review of official issuer/partner page",
       "spendPeriod": null,
       "monitorExpected": [],
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "confidence": "official-public-source",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerRequirementType": "no-standard-public-sub"
     },
     {
@@ -1927,7 +1929,7 @@
       "reports": false,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-21",
+      "verifiedDate": "2026-12-16",
       "offerNote": "$500 cash back after $5,000 in eligible purchases in 150 days. Eligible employee-card spend counts. Earn 2% base cash back. With at least $10,000 in qualifying U.S. Bank business checking balances, eligible purchases earn 2.5% total on the first $10,000 each billing cycle. Exclusions apply.",
       "tags": [
         "cash",
@@ -1937,9 +1939,9 @@
       ],
       "histStatus": "research-pending",
       "issuerUrl": "https://www.usbank.com/business-banking/business-credit-cards/business-essentials-credit-card.html",
-      "issuerUrlVerified": "2026-11-21",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.usbank.com/business-banking/business-credit-cards/business-essentials-credit-card.html",
-      "offerSourceCheckedDate": "2026-11-21",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "offerState": "verified-current",
@@ -1963,7 +1965,7 @@
       "reports": false,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-21",
+      "verifiedDate": "2026-12-16",
       "offerNote": "$1,000 cash back after $15,000 in eligible purchases in 150 days. Eligible employee-card spend counts. Earn 2% base cash back, 5% on the top eligible spending category each month up to $200,000 per account year, and up to 3.5% with qualifying business checking balances on up to $200,000 in eligible annual purchases. Checking tiers start at $15,000 (2.5%), $75,000 (3%), and $150,000 (3.5%). See issuer terms for exclusions.",
       "tags": [
         "cash",
@@ -1974,9 +1976,9 @@
       ],
       "histStatus": "research-pending",
       "issuerUrl": "https://www.usbank.com/business-banking/business-credit-cards/business-essentials-plus-credit-card.html",
-      "issuerUrlVerified": "2026-11-21",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.usbank.com/business-banking/business-credit-cards/business-essentials-plus-credit-card.html",
-      "offerSourceCheckedDate": "2026-11-21",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "offerState": "verified-current",
@@ -2004,7 +2006,7 @@
       "reports": false,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-21",
+      "verifiedDate": "2026-12-16",
       "offerNote": "75,000 points after $6,000 in eligible Account Owner card purchases in 180 days. Employee-card purchases do not count. $0 introductory annual fee in year one, then $95. Includes four Priority Pass visits per membership year.",
       "tags": [
         "points",
@@ -2014,9 +2016,9 @@
       ],
       "histStatus": "research-pending",
       "issuerUrl": "https://www.usbank.com/business-banking/business-credit-cards/business-altitude-connect-credit-card.html",
-      "issuerUrlVerified": "2026-11-21",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.usbank.com/business-banking/business-credit-cards/business-altitude-connect-credit-card.html",
-      "offerSourceCheckedDate": "2026-11-21",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "offerState": "verified-current",
@@ -2055,9 +2057,9 @@
       "af": 0,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "offerState": "verified-current",
-      "offerNote": "Official public source reviewed 2026-11-16: $500 cash back after $5,000 in the first 3 months; $0 ongoing annual fee. Terms apply to the linked channel.",
+      "offerNote": "Official public source reviewed 2026-12-16: $500 cash back after $5,000 in the first 3 months; $0 ongoing annual fee. Terms apply to the linked channel.",
       "perks": [
         "Unlimited 2% cash rewards on qualifying purchases",
         "No annual fee",
@@ -2084,13 +2086,13 @@
         "offerNote": "Current issuer terms show a $500 cash rewards bonus after $5,000 in qualifying purchases within 3 months.",
         "issuerUrl": null
       },
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/?sub_channel=WEB&vendor_code=WF",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/?sub_channel=WEB&vendor_code=WF",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-current",
       "confidence": "official-issuer",
       "offerRequirementType": "standard-spend",
@@ -2112,8 +2114,8 @@
       "af": 149,
       "reports": false,
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 45,000 Wyndham Rewards points; $3,000 qualifying purchases within 90 days; $149 ongoing annual fee. Official partner page confirms 45,000 points after $3,000 in 90 days; $149 annual fee.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 45,000 Wyndham Rewards points; $3,000 qualifying purchases within 90 days; $149 ongoing annual fee. Official partner page confirms 45,000 points after $3,000 in 90 days; $149 annual fee.",
       "tags": [
         "hotel",
         "wyndham"
@@ -2136,18 +2138,18 @@
         "offerNote": "CURRENT OFFER UNCONFIRMED (2026-11-16). The official application site was inaccessible in this review. Retain previous numeric terms as unconfirmed; do not infer a changed offer or closure. Prior numeric terms are retained, not reverified.",
         "issuerUrl": "https://www.wyndhamrewardscreditcard.com/business/"
       },
-      "lastReviewAttemptDate": "2026-11-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "reviewOwner": "catalog-maintainer",
       "offerState": "verified-current",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.wyndhamrewardscreditcard.com/earner-business-card/",
       "monitorExpected": [],
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.wyndhamrewardscreditcard.com/earner-business-card/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "90 days",
       "offerType": "public-channel-specific",
-      "issuerUrlVerified": "2026-11-16"
+      "issuerUrlVerified": "2026-12-16"
     },
     {
       "id": 8001,
@@ -2162,8 +2164,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 75,000 Ultimate Rewards points; $5,000 qualifying purchases within 3 months; $95 ongoing annual fee. Opened official product page and welcome-offer terms. Channel-specific public offer.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 75,000 Ultimate Rewards points; $5,000 qualifying purchases within 3 months; $95 ongoing annual fee. Opened official product page and welcome-offer terms. Channel-specific public offer.",
       "tags": [
         "travel",
         "transferable",
@@ -2171,7 +2173,7 @@
       ],
       "issuerUrl": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
       "monitorExpected": [],
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
@@ -2239,9 +2241,9 @@
         "offerNote": "Official Chase public offer: 75,000 points after $5,000 in purchases in the first 3 months; $95 annual fee.",
         "issuerUrl": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "3 months"
     },
     {
@@ -2257,8 +2259,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 100,000 Ultimate Rewards points; $6,000 qualifying purchases within 3 months; $795 ongoing annual fee. Opened official product page and welcome-offer terms. Channel-specific public offer.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 100,000 Ultimate Rewards points; $6,000 qualifying purchases within 3 months; $795 ongoing annual fee. Opened official product page and welcome-offer terms. Channel-specific public offer.",
       "tags": [
         "travel",
         "transferable",
@@ -2267,7 +2269,7 @@
       ],
       "issuerUrl": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
       "monitorExpected": [],
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
@@ -2314,9 +2316,9 @@
         "offerNote": "Official Chase public offer: 100,000 points after $6,000 in purchases in the first 3 months; $795 annual fee.",
         "issuerUrl": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "3 months"
     },
     {
@@ -2382,8 +2384,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 200 cash / UR; $500 qualifying purchases within 3 months; $0 ongoing annual fee. Opened official product page and welcome-offer terms. Channel-specific public offer.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 200 cash / UR; $500 qualifying purchases within 3 months; $0 ongoing annual fee. Opened official product page and welcome-offer terms. Channel-specific public offer.",
       "tags": [
         "cash",
         "ultimate rewards",
@@ -2399,7 +2401,7 @@
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [],
       "categoryCashBackRate": 5,
       "categoryCashBackCategory": "activated quarterly bonus categories",
@@ -2423,9 +2425,9 @@
         "offerNote": "Official Chase limited-time offer: $250 bonus after $500 in purchases in the first 3 months from account opening; $0 annual fee.",
         "issuerUrl": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "3 months"
     },
     {
@@ -2441,15 +2443,15 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 80,000 Rapid Rewards points; $1,000 qualifying purchases within 3 months; $99 ongoing annual fee. Opened official product page and welcome-offer terms. Channel-specific public offer.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 80,000 Rapid Rewards points; $1,000 qualifying purchases within 3 months; $99 ongoing annual fee. Opened official product page and welcome-offer terms. Channel-specific public offer.",
       "tags": [
         "airline",
         "southwest"
       ],
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/southwest/plus",
       "monitorExpected": [],
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
@@ -2467,9 +2469,9 @@
         "offerNote": "Official Chase public offer: 50,000 Rapid Rewards points after $1,000 in purchases in the first 3 months; $99 annual fee. Offer availability can vary by application channel.",
         "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/southwest/plus"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/southwest/plus",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "3 months"
     },
     {
@@ -2485,15 +2487,15 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 85,000 Rapid Rewards points; $2,000 qualifying purchases within 3 months; $149 ongoing annual fee. Opened official product page and welcome-offer terms. Channel-specific public offer.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 85,000 Rapid Rewards points; $2,000 qualifying purchases within 3 months; $149 ongoing annual fee. Opened official product page and welcome-offer terms. Channel-specific public offer.",
       "tags": [
         "airline",
         "southwest"
       ],
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/southwest/premier",
       "monitorExpected": [],
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
@@ -2511,9 +2513,9 @@
         "offerNote": "Official Chase public offer: 55,000 Rapid Rewards points after $1,500 in purchases in the first 3 months; $149 annual fee. Offer availability can vary by application channel.",
         "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/southwest/premier",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "3 months"
     },
     {
@@ -2529,15 +2531,15 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 90,000 Rapid Rewards points; $3,000 qualifying purchases within 3 months; $229 ongoing annual fee. Opened official product page and welcome-offer terms. Channel-specific public offer.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 90,000 Rapid Rewards points; $3,000 qualifying purchases within 3 months; $229 ongoing annual fee. Opened official product page and welcome-offer terms. Channel-specific public offer.",
       "tags": [
         "airline",
         "southwest"
       ],
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/southwest/priority",
       "monitorExpected": [],
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
@@ -2555,9 +2557,9 @@
         "offerNote": "Official Chase public offer: 60,000 Rapid Rewards points after $2,000 in purchases in the first 3 months; $229 annual fee. Offer availability can vary by application channel.",
         "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/southwest/priority",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "3 months"
     },
     {
@@ -2573,8 +2575,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 70,000 United miles; $3,000 qualifying purchases within 3 months; $0 annual fee for the first year, then $150 annually. An additional 10,000 miles/points requires an authorized user within 3 months and is excluded from the base bonus. PQP, where offered, is not redeemable miles.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 70,000 United miles; $3,000 qualifying purchases within 3 months; $0 annual fee for the first year, then $150 annually. An additional 10,000 miles/points requires an authorized user within 3 months and is excluded from the base bonus. PQP, where offered, is not redeemable miles.",
       "tags": [
         "airline",
         "united"
@@ -2582,7 +2584,7 @@
       "spendPeriod": "3 months",
       "offerState": "verified-current",
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/united/united-explorer",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [],
       "histResearchDate": "2026-10-03",
       "histStatus": "verified-comparable-public-high",
@@ -2626,9 +2628,9 @@
         "offerNote": "Official Chase page labels the current 80,000-mile offer “OUR BEST OFFER RETURNS”: 70,000 miles after $3,000 in purchases in the first 3 months, plus 10,000 miles after adding an authorized user in the first 3 months. $0 intro annual fee first year, then $150. Higher special-channel offers are tracked separately.",
         "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/united/united-explorer"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/united/united-explorer",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "additionalBonus": 10000,
       "firstYearAnnualFee": 0,
       "offerRequirementType": "split",
@@ -2648,8 +2650,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 80,000 United miles; $4,000 qualifying purchases within 3 months; $350 ongoing annual fee. An additional 10,000 miles/points requires an authorized user within 3 months and is excluded from the base bonus. PQP, where offered, is not redeemable miles.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 80,000 United miles; $4,000 qualifying purchases within 3 months; $350 ongoing annual fee. An additional 10,000 miles/points requires an authorized user within 3 months and is excluded from the base bonus. PQP, where offered, is not redeemable miles.",
       "tags": [
         "airline",
         "united"
@@ -2657,7 +2659,7 @@
       "spendPeriod": "3 months",
       "offerState": "verified-current",
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/united/united-quest",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [],
       "histResearchDate": "2026-09-27",
       "histStatus": "tracked-catalog-history",
@@ -2675,9 +2677,9 @@
         "offerNote": "Official Chase limited-time offer: up to 90,000 bonus miles + 500 PQP. Earn 80,000 miles after $4,000 in purchases in the first 3 months, plus 10,000 miles after adding an authorized user in the first 3 months; 500 PQP after first purchase.",
         "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/united/united-quest",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "additionalBonus": 10000,
       "offerRequirementType": "split",
       "additionalRequirement": "Add an authorized user within the first 3 months; see linked channel terms.",
@@ -2696,8 +2698,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 90,000 United miles; $5,000 qualifying purchases within 3 months; $695 ongoing annual fee. An additional 10,000 miles/points requires an authorized user within 3 months and is excluded from the base bonus. PQP, where offered, is not redeemable miles.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 90,000 United miles; $5,000 qualifying purchases within 3 months; $695 ongoing annual fee. An additional 10,000 miles/points requires an authorized user within 3 months and is excluded from the base bonus. PQP, where offered, is not redeemable miles.",
       "tags": [
         "airline",
         "united",
@@ -2706,7 +2708,7 @@
       "spendPeriod": "3 months",
       "offerState": "verified-current",
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [],
       "histResearchDate": "2026-09-27",
       "histPublicSpend": 6000,
@@ -2728,9 +2730,9 @@
         "offerNote": "Official Chase limited-time offer: up to 100,000 bonus miles. Earn 90,000 miles after $5,000 in purchases in the first 3 months, plus 10,000 miles after adding an authorized user in the first 3 months.",
         "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "additionalBonus": 10000,
       "offerRequirementType": "split",
       "additionalRequirement": "Add an authorized user within the first 3 months; see linked channel terms.",
@@ -2802,8 +2804,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-12-03",
-      "offerNote": "Public offer checked 2026-12-03. Chase confirmed four Category 1–4 Free Night Awards after $5,000 in three months. Confirm eligibility and terms when applying.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Public offer checked 2026-12-16. Chase confirmed four Category 1–4 Free Night Awards after $5,000 in three months. Confirm eligibility and terms when applying.",
       "tags": [
         "hotel",
         "hyatt"
@@ -2828,14 +2830,14 @@
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
-      "issuerUrlVerified": "2026-12-03",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
-      "offerSourceCheckedDate": "2026-12-03",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-12-03",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
       "histComparable": false,
       "offerRequirementType": "certificate",
@@ -2843,7 +2845,7 @@
       "welcomeFreeNights": {
         "type": "hyattCat1to4",
         "count": 4,
-        "checkedDate": "2026-12-03"
+        "checkedDate": "2026-12-16"
       }
     },
     {
@@ -2859,8 +2861,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 80,000 IHG points; $2,000 qualifying purchases within 3 months; $0 ongoing annual fee. Base bonus excludes 10,000 for adding an authorized user in 3 months.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 80,000 IHG points; $2,000 qualifying purchases within 3 months; $0 ongoing annual fee. Base bonus excludes 10,000 for adding an authorized user in 3 months.",
       "tags": [
         "hotel",
         "ihg"
@@ -2872,7 +2874,7 @@
       "confidence": "official-public-source",
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards?iCELL=61FY",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [],
       "refreshDate": "2026-10-01",
       "launchSourceUrl": "https://www.ihgplc.com/en/news-and-media/news-releases/2026/chase-introduces-new-ihg-one-rewards-premier-select-credit-card-and-portfolio",
@@ -2889,9 +2891,9 @@
         "offerNote": "Official Chase launch offer: 125,000 IHG One Rewards points after $2,000 in purchases in the first 3 months; $0 annual fee. Plus 10,000 points after adding an authorized user in the first 3 months. Personal IHG family eligibility restrictions apply.",
         "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards?iCELL=61FY",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "additionalBonus": 10000,
       "offerRequirementType": "split",
       "additionalRequirement": "Add an authorized user within the first 3 months; see linked channel terms.",
@@ -2910,8 +2912,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 140,000 IHG points; $3,000 qualifying purchases within 3 months; $150 ongoing annual fee. An additional 10,000 miles/points requires an authorized user within 3 months and is excluded from the base bonus. PQP, where offered, is not redeemable miles.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 140,000 IHG points; $3,000 qualifying purchases within 3 months; $150 ongoing annual fee. An additional 10,000 miles/points requires an authorized user within 3 months and is excluded from the base bonus. PQP, where offered, is not redeemable miles.",
       "tags": [
         "hotel",
         "ihg"
@@ -2923,7 +2925,7 @@
       "confidence": "official-public-source",
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [],
       "refreshDate": "2026-10-01",
       "launchSourceUrl": "https://www.ihgplc.com/en/news-and-media/news-releases/2026/chase-introduces-new-ihg-one-rewards-premier-select-credit-card-and-portfolio",
@@ -2940,9 +2942,9 @@
         "offerNote": "Official Chase launch offer: 180,000 IHG One Rewards points after $3,000 in purchases in the first 3 months; $150 annual fee. Plus 10,000 points after adding an authorized user in the first 3 months. Personal IHG family eligibility restrictions apply.",
         "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "additionalBonus": 10000,
       "offerRequirementType": "split",
       "additionalRequirement": "Add an authorized user within the first 3 months; see linked channel terms.",
@@ -3021,8 +3023,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-12-03",
-      "offerNote": "Public offer checked 2026-12-03. Chase confirmed three 50,000-point Free Night Awards after $3,000 in three months. Separate airline credits have additional requirements. Confirm eligibility and terms when applying.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Public offer checked 2026-12-16. Chase confirmed three 50,000-point Free Night Awards after $3,000 in three months. Separate airline credits have additional requirements. Confirm eligibility and terms when applying.",
       "tags": [
         "hotel",
         "marriott"
@@ -3063,22 +3065,22 @@
         "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
       },
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
-      "issuerUrlVerified": "2026-12-03",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
-      "offerSourceCheckedDate": "2026-12-03",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "offerVerificationMethod": "Manual review of official issuer/partner page",
       "spendPeriod": "3 months",
       "histComparable": false,
       "monitorExpected": [],
-      "offerReviewDate": "2026-12-03",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
       "offerRequirementType": "certificate",
       "bonusIsCertificate": true,
       "welcomeFreeNights": {
         "type": "marriott50k",
         "count": 3,
-        "checkedDate": "2026-12-03"
+        "checkedDate": "2026-12-16"
       }
     },
     {
@@ -3094,8 +3096,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 85,000 Marriott points; $4,000 qualifying purchases within 3 months; $250 ongoing annual fee. Opened official product and offer terms.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 85,000 Marriott points; $4,000 qualifying purchases within 3 months; $250 ongoing annual fee. Opened official product and offer terms.",
       "tags": [
         "hotel",
         "marriott"
@@ -3131,14 +3133,14 @@
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source"
     },
     {
@@ -3154,8 +3156,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 60,000 Aeroplan points; $3,000 qualifying purchases within 3 months; $195 ongoing annual fee. Base spending bonus only. Up to 20,000 additional points depend on eligible 1.5X earnings in the first 2 months and separate never-held eligibility. Excluded from base valuation.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 60,000 Aeroplan points; $3,000 qualifying purchases within 3 months; $195 ongoing annual fee. Base spending bonus only. Up to 20,000 additional points depend on eligible 1.5X earnings in the first 2 months and separate never-held eligibility. Excluded from base valuation.",
       "tags": [
         "airline",
         "aeroplan"
@@ -3167,7 +3169,7 @@
       "confidence": "official-public-source",
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
       "previousOfferSnapshot": {
@@ -3181,9 +3183,9 @@
         "offerNote": "Official Chase best-ever offer: up to 115,000 Aeroplan points — 75,000 after $4,000 in purchases in the first 3 months, plus 40,000 after $20,000 total purchases in the first 12 months. $195 annual fee.",
         "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "maximumCombinedBonus": 80000,
       "offerRequirementType": "split"
     },
@@ -3200,8 +3202,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 75,000 Avios; $5,000 qualifying purchases within 3 months; $95 ongoing annual fee. Opened official offer terms and pricing summary.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 75,000 Avios; $5,000 qualifying purchases within 3 months; $95 ongoing annual fee. Opened official offer terms and pricing summary.",
       "tags": [
         "airline",
         "avios"
@@ -3221,14 +3223,14 @@
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source"
     },
     {
@@ -3244,8 +3246,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 75,000 Avios; $5,000 qualifying purchases within 3 months; $95 ongoing annual fee. Opened official offer terms and pricing summary.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 75,000 Avios; $5,000 qualifying purchases within 3 months; $95 ongoing annual fee. Opened official offer terms and pricing summary.",
       "tags": [
         "airline",
         "avios"
@@ -3265,14 +3267,14 @@
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/avios/iberia",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/avios/iberia",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source"
     },
     {
@@ -3288,8 +3290,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 75,000 Avios; $5,000 qualifying purchases within 3 months; $95 ongoing annual fee. Opened official offer terms and pricing summary.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 75,000 Avios; $5,000 qualifying purchases within 3 months; $95 ongoing annual fee. Opened official offer terms and pricing summary.",
       "tags": [
         "airline",
         "avios"
@@ -3309,14 +3311,14 @@
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source"
     },
     {
@@ -3332,8 +3334,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-12-03",
-      "offerNote": "Public offer checked 2026-12-03. Hilton and American Express confirmed 70,000 points plus one Free Night Reward after $2,000 in six months. Confirm eligibility and terms when applying.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Public offer checked 2026-12-16. Hilton and American Express confirmed 70,000 points plus one Free Night Reward after $2,000 in six months. Confirm eligibility and terms when applying.",
       "tags": [
         "hotel",
         "hilton"
@@ -3383,20 +3385,20 @@
       },
       "spendPeriod": "6 months",
       "issuerUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "issuerUrlVerified": "2026-12-03",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "offerSourceCheckedDate": "2026-12-03",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-12-03",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
       "offerExpires": "2027-01-13",
       "offerRequirementType": "split",
       "welcomeFreeNights": {
         "type": "hiltonStandard",
         "count": 1,
-        "checkedDate": "2026-12-03"
+        "checkedDate": "2026-12-16"
       }
     },
     {
@@ -3412,8 +3414,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-12-03",
-      "offerNote": "Public offer checked 2026-12-03. Hilton and American Express confirmed 130,000 points plus one Free Night Reward after $3,000 in six months. Confirm eligibility and terms when applying.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Public offer checked 2026-12-16. Hilton and American Express confirmed 130,000 points plus one Free Night Reward after $3,000 in six months. Confirm eligibility and terms when applying.",
       "tags": [
         "hotel",
         "hilton"
@@ -3468,20 +3470,20 @@
       },
       "spendPeriod": "6 months",
       "issuerUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "issuerUrlVerified": "2026-12-03",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "offerSourceCheckedDate": "2026-12-03",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-12-03",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
       "offerExpires": "2027-01-13",
       "offerRequirementType": "split",
       "welcomeFreeNights": {
         "type": "hiltonStandard",
         "count": 1,
-        "checkedDate": "2026-12-03"
+        "checkedDate": "2026-12-16"
       }
     },
     {
@@ -3497,8 +3499,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 200,000 Hilton points; $6,000 qualifying purchases within 6 months; $550 ongoing annual fee. Official Hilton offer and fee confirmed.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 200,000 Hilton points; $6,000 qualifying purchases within 6 months; $550 ongoing annual fee. Official Hilton offer and fee confirmed.",
       "tags": [
         "hotel",
         "hilton",
@@ -3539,13 +3541,13 @@
       },
       "spendPeriod": "6 months",
       "issuerUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
       "offerExpires": "2027-01-13",
       "offerRequirementType": "standard-spend"
@@ -3563,8 +3565,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 150,000 Marriott points; $5,000 qualifying purchases within 6 months; $250 ongoing annual fee. 150,000 points plus a separate $250 statement credit in the reviewed official channel; card-specific eligibility and credit terms apply.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 150,000 Marriott points; $5,000 qualifying purchases within 6 months; $250 ongoing annual fee. 150,000 points plus a separate $250 statement credit in the reviewed official channel; card-specific eligibility and credit terms apply.",
       "tags": [
         "hotel",
         "marriott"
@@ -3584,14 +3586,14 @@
       },
       "spendPeriod": "6 months",
       "issuerUrl": "https://www.marriott.com/credit-cards/marriott-bonvoy-bevy-american-express-card.mi",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.marriott.com/credit-cards/marriott-bonvoy-bevy-american-express-card.mi",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
       "bonusCashExtra": 250,
       "offerExpires": "2027-01-13"
@@ -3609,8 +3611,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 100,000 Marriott points; $6,000 qualifying purchases within 6 months; $650 ongoing annual fee. Official Marriott channel; complete welcome terms and annual fee confirmed.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 100,000 Marriott points; $6,000 qualifying purchases within 6 months; $650 ongoing annual fee. Official Marriott channel; complete welcome terms and annual fee confirmed.",
       "tags": [
         "hotel",
         "marriott",
@@ -3631,14 +3633,14 @@
       },
       "spendPeriod": "6 months",
       "issuerUrl": "https://www.marriott.com/credit-cards/marriott-bonvoy-brilliant-american-express-card.mi",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.marriott.com/credit-cards/marriott-bonvoy-brilliant-american-express-card.mi",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source"
     },
     {
@@ -3654,8 +3656,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 80,000 Membership Rewards points; $12,000 qualifying purchases within 6 months; $895 ongoing annual fee. Official co-branded page; eligible Morgan Stanley brokerage/bank relationship required.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 80,000 Membership Rewards points; $12,000 qualifying purchases within 6 months; $895 ongoing annual fee. Official co-branded page; eligible Morgan Stanley brokerage/bank relationship required.",
       "tags": [
         "travel",
         "transferable",
@@ -3689,14 +3691,14 @@
       },
       "spendPeriod": "6 months",
       "issuerUrl": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source"
     },
     {
@@ -3712,7 +3714,7 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-12-06",
+      "verifiedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerNote": "The annual fee is billed in full. Qualifying Citigold Private Clients can receive a $595 first-year relationship statement credit and $145 annually thereafter. Qualifying Citigold clients can receive $145 each year.",
       "relationshipStatementCredits": {
@@ -3739,7 +3741,7 @@
         "3 months",
         "595"
       ],
-      "issuerUrlVerified": "2026-12-06",
+      "issuerUrlVerified": "2026-12-16",
       "offerType": "public-current",
       "confidence": "official-issuer",
       "histResearchDate": "2026-09-27",
@@ -3783,7 +3785,7 @@
       "monitoringStatus": "source-configured",
       "spendPeriod": "3 months",
       "offerSourceUrl": "https://www.citi.com/credit-cards/citi-strata-elite-credit-card",
-      "offerSourceCheckedDate": "2026-12-06",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerVerificationMethod": "Manual review of official issuer page",
       "hotTips": [
         {
@@ -3846,8 +3848,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 80,000 AAdvantage miles; $8,000 qualifying purchases within 3 months; $695 ongoing annual fee. Verified official airline channel. Other Citi marketing channels may differ.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 80,000 AAdvantage miles; $8,000 qualifying purchases within 3 months; $695 ongoing annual fee. Verified official airline channel. Other Citi marketing channels may differ.",
       "tags": [
         "airline",
         "aadvantage",
@@ -3867,16 +3869,16 @@
         "offerNote": "DoC tracks 125K after $15K in five months.",
         "issuerUrl": null
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://creditcards.aa.com/credit-cards/citi-executive-card-american-airlines-direct/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "monitorExpected": [],
       "spendPeriod": "3 months",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://creditcards.aa.com/credit-cards/citi-executive-card-american-airlines-direct/",
-      "issuerUrlVerified": "2026-11-16"
+      "issuerUrlVerified": "2026-12-16"
     },
     {
       "id": 8207,
@@ -3891,8 +3893,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-12-04",
-      "offerNote": "Official public Citi/American Airlines channel reviewed 2026-12-04: 80,000 AAdvantage miles after $3,500 in qualifying purchases within 4 months; $0 introductory annual fee for the first year, then $99. Welcome-offer eligibility restrictions apply.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public Citi/American Airlines channel reviewed 2026-12-16: 80,000 AAdvantage miles after $3,500 in qualifying purchases within 4 months; $0 introductory annual fee for the first year, then $99. Welcome-offer eligibility restrictions apply.",
       "tags": [
         "airline",
         "aadvantage"
@@ -3917,9 +3919,9 @@
       "offerType": "public-current",
       "confidence": "official-issuer",
       "issuerUrl": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard",
-      "issuerUrlVerified": "2026-12-04",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard",
-      "offerSourceCheckedDate": "2026-12-04",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerVerificationMethod": "Official Citi public product page and American Airlines public card page",
       "introAnnualFeeNote": "$0 introductory annual fee for the first year, then $99",
       "monitorExpected": [
@@ -3928,9 +3930,9 @@
         "4 months"
       ],
       "monitoringNote": "Citi renders numerical offer fields dynamically. Static checks may require review; preserve the last manually verified terms when extraction fails.",
-      "offerReviewDate": "2026-12-04",
+      "offerReviewDate": "2026-12-16",
       "firstYearAnnualFee": 0,
-      "lastReviewAttemptDate": "2026-12-04",
+      "lastReviewAttemptDate": "2026-12-16",
       "lastSuccessfulCheck": "2026-12-04"
     },
     {
@@ -3946,8 +3948,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 60,000 AAdvantage miles; $4,000 qualifying purchases within 3 months; $350 ongoing annual fee. Official partner page with complete channel-specific welcome offer.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 60,000 AAdvantage miles; $4,000 qualifying purchases within 3 months; $350 ongoing annual fee. Official partner page with complete channel-specific welcome offer.",
       "tags": [
         "airline",
         "aadvantage"
@@ -3957,8 +3959,8 @@
       "offerState": "verified-current",
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.aa.com/credit-cards/citi-globe-card-american-airlines-direct/",
-      "issuerUrlVerified": "2026-11-16",
-      "offerSourceCheckedDate": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "monitoringStatus": "manual-review-required",
       "previousOfferSnapshot": {
         "bonus": 60000,
@@ -3971,7 +3973,7 @@
         "offerNote": "60,000 AAdvantage miles after $4,000 in purchases within 3 months. Official American Airlines channel offer.",
         "issuerUrl": "https://creditcards.aa.com/credit-cards/citi-globe-card-american-airlines-direct/"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://creditcards.aa.com/credit-cards/citi-globe-card-american-airlines-direct/",
       "monitorExpected": [],
       "offerType": "public-channel-specific",
@@ -3990,8 +3992,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 0 cash back; $0 ongoing annual fee. Official FAQ/pricing confirms no annual card fee with paid Costco membership. No standard welcome bonus advertised; membership has its own cost.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 0 cash back; $0 ongoing annual fee. Official FAQ/pricing confirms no annual card fee with paid Costco membership. No standard welcome bonus advertised; membership has its own cost.",
       "tags": [
         "cash",
         "costco"
@@ -4012,14 +4014,14 @@
         "issuerUrl": "https://www.citi.com/credit-cards/costco-anywhere-visa-card"
       },
       "issuerUrl": "https://www.citi.com/credit-cards/costco-anywhere-visa-card",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.citi.com/credit-cards/costco-anywhere-visa-card",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "offerVerificationMethod": "Manual review of official issuer/partner page",
       "spendPeriod": null,
       "monitorExpected": [],
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
       "offerRequirementType": "no-standard-public-sub"
     },
@@ -4145,8 +4147,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 200 cash; $500 qualifying purchases within 3 months; $0 ongoing annual fee. Opened official product and welcome-offer terms.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 200 cash; $500 qualifying purchases within 3 months; $0 ongoing annual fee. Opened official product and welcome-offer terms.",
       "tags": [
         "cash",
         "dining",
@@ -4154,7 +4156,7 @@
       ],
       "issuerUrl": "https://www.capitalone.com/credit-cards/savor/",
       "monitorExpected": [],
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
@@ -4176,9 +4178,9 @@
         "offerNote": "Official Capital One public offer: $200 cash bonus after $500 in purchases within the first 3 months; $0 annual fee.",
         "issuerUrl": "https://www.capitalone.com/credit-cards/savor/"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.capitalone.com/credit-cards/savor/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "3 months"
     },
     {
@@ -4194,15 +4196,15 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 200 cash; $500 qualifying purchases within 3 months; $0 ongoing annual fee. Opened official product and welcome-offer terms.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 200 cash; $500 qualifying purchases within 3 months; $0 ongoing annual fee. Opened official product and welcome-offer terms.",
       "tags": [
         "cash",
         "capital one"
       ],
       "issuerUrl": "https://www.capitalone.com/credit-cards/quicksilver/",
       "monitorExpected": [],
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
@@ -4224,9 +4226,9 @@
         "offerNote": "Official Capital One public offer: $200 cash bonus after $500 in purchases within the first 3 months; $0 annual fee.",
         "issuerUrl": "https://www.capitalone.com/credit-cards/quicksilver/"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.capitalone.com/credit-cards/quicksilver/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "3 months"
     },
     {
@@ -4243,8 +4245,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-12-09",
-      "offerNote": "Official public Capital One student-card offer reviewed 2026-12-09: $100 cash bonus after $300 in purchases within 3 months; $0 annual fee. Limited-time public web offer launched 2026-12-08. Capital One notes that offers may differ by application channel or prequalification result.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public Capital One student-card offer reviewed 2026-12-16: $100 cash bonus after $300 in purchases within 3 months; $0 annual fee. Limited-time public web offer launched 2026-12-08. Capital One notes that offers may differ by application channel or prequalification result.",
       "tags": [
         "cash",
         "student",
@@ -4252,7 +4254,7 @@
         "capital one"
       ],
       "issuerUrl": "https://www.capitalone.com/credit-cards/savor-student/",
-      "issuerUrlVerified": "2026-12-09",
+      "issuerUrlVerified": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-limited-time",
       "confidence": "official-issuer",
@@ -4271,7 +4273,7 @@
         "issuerUrl": "https://www.capitalone.com/credit-cards/savor-student/"
       },
       "offerSourceUrl": "https://www.capitalone.com/credit-cards/savor-student/",
-      "offerSourceCheckedDate": "2026-12-09",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerVerificationMethod": "Official Capital One product page, offer terms, and issuer launch announcement",
       "welcomeEligibility": {
         "status": "verified",
@@ -4290,8 +4292,8 @@
       "launchDate": "2026-12-08",
       "launchSourceUrl": "https://www.capitalone.com/about/newsroom/capital-one-and-discover-lto-for-new-student-cardholders/",
       "launchVerifiedDate": "2026-12-09",
-      "offerReviewDate": "2026-12-09",
-      "lastReviewAttemptDate": "2026-12-09",
+      "offerReviewDate": "2026-12-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "lastSuccessfulCheck": "2026-12-09"
     },
     {
@@ -4308,15 +4310,15 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-12-09",
-      "offerNote": "Official public Capital One student-card offer reviewed 2026-12-09: $100 cash bonus after $300 in purchases within 3 months; $0 annual fee. Limited-time public web offer launched 2026-12-08. Capital One notes that offers may differ by application channel or prequalification result.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public Capital One student-card offer reviewed 2026-12-16: $100 cash bonus after $300 in purchases within 3 months; $0 annual fee. Limited-time public web offer launched 2026-12-08. Capital One notes that offers may differ by application channel or prequalification result.",
       "tags": [
         "cash",
         "student",
         "capital one"
       ],
       "issuerUrl": "https://www.capitalone.com/credit-cards/quicksilver-student/",
-      "issuerUrlVerified": "2026-12-09",
+      "issuerUrlVerified": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-limited-time",
       "confidence": "official-issuer",
@@ -4335,7 +4337,7 @@
         "issuerUrl": "https://www.capitalone.com/credit-cards/quicksilver-student/"
       },
       "offerSourceUrl": "https://www.capitalone.com/credit-cards/quicksilver-student/",
-      "offerSourceCheckedDate": "2026-12-09",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerVerificationMethod": "Official Capital One product page, offer terms, and issuer launch announcement",
       "welcomeEligibility": {
         "status": "verified",
@@ -4354,8 +4356,8 @@
       "launchDate": "2026-12-08",
       "launchSourceUrl": "https://www.capitalone.com/about/newsroom/capital-one-and-discover-lto-for-new-student-cardholders/",
       "launchVerifiedDate": "2026-12-09",
-      "offerReviewDate": "2026-12-09",
-      "lastReviewAttemptDate": "2026-12-09",
+      "offerReviewDate": "2026-12-16",
+      "lastReviewAttemptDate": "2026-12-16",
       "lastSuccessfulCheck": "2026-12-09"
     },
     {
@@ -4371,8 +4373,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 60,000 BofA points; $4,000 qualifying purchases within 90 days; $95 ongoing annual fee. Official product details include complete online welcome terms and fee. Promotional earning rates are separate from the fixed bonus.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 60,000 BofA points; $4,000 qualifying purchases within 90 days; $95 ongoing annual fee. Official product details include complete online welcome terms and fee. Promotional earning rates are separate from the fixed bonus.",
       "tags": [
         "travel",
         "cash",
@@ -4392,16 +4394,16 @@
         "offerNote": "DoC tracks elevated 60K offer.",
         "issuerUrl": null
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.bankofamerica.com/credit-cards/products/premium-rewards-credit-card/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "monitorExpected": [],
       "spendPeriod": "90 days",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/premium-rewards-credit-card/",
-      "issuerUrlVerified": "2026-11-16"
+      "issuerUrlVerified": "2026-12-16"
     },
     {
       "id": 8402,
@@ -4416,8 +4418,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 75,000 BofA points; $5,000 qualifying purchases within 90 days; $550 ongoing annual fee. Official product details include complete online welcome terms and fee. Promotional earning rates are separate from the fixed bonus.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 75,000 BofA points; $5,000 qualifying purchases within 90 days; $550 ongoing annual fee. Official product details include complete online welcome terms and fee. Promotional earning rates are separate from the fixed bonus.",
       "tags": [
         "travel",
         "premium",
@@ -4437,16 +4439,16 @@
         "offerNote": "DoC tracks elevated 75K offer.",
         "issuerUrl": null
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.bankofamerica.com/credit-cards/products/premium-rewards-elite-credit-card/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "monitorExpected": [],
       "spendPeriod": "90 days",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/premium-rewards-elite-credit-card/",
-      "issuerUrlVerified": "2026-11-16"
+      "issuerUrlVerified": "2026-12-16"
     },
     {
       "id": 8403,
@@ -4461,8 +4463,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 200 cash; $1,000 qualifying purchases within 90 days; $0 ongoing annual fee. Official product details include complete online welcome terms and fee. Promotional earning rates are separate from the fixed bonus.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 200 cash; $1,000 qualifying purchases within 90 days; $0 ongoing annual fee. Official product details include complete online welcome terms and fee. Promotional earning rates are separate from the fixed bonus.",
       "tags": [
         "cash",
         "bofa",
@@ -4472,7 +4474,7 @@
       ],
       "spendPeriod": "90 days",
       "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/cash-back-credit-card/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [],
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
@@ -4513,9 +4515,9 @@
         "offerNote": "Official Bank of America offer: $200 online cash rewards bonus after at least $1,000 in purchases in the first 90 days of account opening; no annual fee.",
         "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/cash-back-credit-card/"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.bankofamerica.com/credit-cards/products/cash-back-credit-card/",
-      "offerSourceCheckedDate": "2026-11-16"
+      "offerSourceCheckedDate": "2026-12-16"
     },
     {
       "id": 8404,
@@ -4530,11 +4532,11 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "offerState": "verified-current",
-      "offerNote": "Official public channel reviewed 2026-11-16: 250 cash; $1,000 qualifying purchases within 90 days; $0 ongoing annual fee. Official product details include complete online welcome terms and fee. Promotional earning rates are separate from the fixed bonus.",
+      "offerNote": "Official public channel reviewed 2026-12-16: 250 cash; $1,000 qualifying purchases within 90 days; $0 ongoing annual fee. Official product details include complete online welcome terms and fee. Promotional earning rates are separate from the fixed bonus.",
       "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "tags": [
         "cash",
         "bofa"
@@ -4557,9 +4559,9 @@
         "offerNote": "Issuer verified limited-time online offer: $250 cash rewards bonus after at least $1,000 in purchases in the first 90 days. Base unlimited cash back is 1.5%; relationship boosts apply only when eligible and enabled.",
         "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "monitorExpected": [],
       "spendPeriod": "90 days",
       "offerType": "public-channel-specific",
@@ -4578,15 +4580,15 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 25,000 BofA points; $1,000 qualifying purchases within 90 days; $0 ongoing annual fee. Official product details include complete online welcome terms and fee. Promotional earning rates are separate from the fixed bonus.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 25,000 BofA points; $1,000 qualifying purchases within 90 days; $0 ongoing annual fee. Official product details include complete online welcome terms and fee. Promotional earning rates are separate from the fixed bonus.",
       "tags": [
         "travel",
         "bofa"
       ],
       "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/travel-rewards-credit-card/",
       "monitorExpected": [],
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
@@ -4608,9 +4610,9 @@
         "offerNote": "Official Bank of America public offer: 25,000 online bonus points after at least $1,000 in purchases in the first 90 days; no annual fee.",
         "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/travel-rewards-credit-card/"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.bankofamerica.com/credit-cards/products/travel-rewards-credit-card/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "90 days"
     },
     {
@@ -4626,15 +4628,15 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 70,000 Atmos points; $2,500 qualifying purchases within 90 days; $95 ongoing annual fee. Companion Fare costs $99 plus taxes/fees from $23; no cash or point value assigned.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 70,000 Atmos points; $2,500 qualifying purchases within 90 days; $95 ongoing annual fee. Companion Fare costs $99 plus taxes/fees from $23; no cash or point value assigned.",
       "tags": [
         "airline",
         "atmos"
       ],
       "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/",
       "monitorExpected": [],
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
@@ -4668,9 +4670,9 @@
         "offerNote": "Official Bank of America public offer: 50,000 Atmos points plus a $99 Companion Fare (plus taxes/fees from $23) after $1,500 in purchases within the first 90 days; $95 annual fee.",
         "issuerUrl": "https://www.bankofamerica.com/credit-cards/"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "90 days"
     },
     {
@@ -4686,8 +4688,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-12-10",
-      "offerNote": "Official Bank of America public product page reviewed 2026-12-10: 80,000 Atmos points after $4,000 in qualifying purchases within 90 days; $395 annual fee. A separate 25,000-point Global Companion Award remains part of the welcome offer and is excluded from the unrestricted-points bonus amount.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official Bank of America public product page reviewed 2026-12-16: 80,000 Atmos points after $4,000 in qualifying purchases within 90 days; $395 annual fee. A separate 25,000-point Global Companion Award remains part of the welcome offer and is excluded from the unrestricted-points bonus amount.",
       "tags": [
         "airline",
         "atmos",
@@ -4699,7 +4701,7 @@
         "4000",
         "90 days"
       ],
-      "issuerUrlVerified": "2026-12-10",
+      "issuerUrlVerified": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-current",
       "confidence": "official-issuer",
@@ -4729,12 +4731,12 @@
         "offerNote": "Official Bank of America public product page reviewed 2026-12-04: 70,000 Atmos points after $3,000 in qualifying purchases within 90 days; $395 annual fee. A separate 25,000-point Global Companion Award remained part of the welcome offer and was excluded from the unrestricted-points bonus amount.",
         "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/"
       },
-      "offerReviewDate": "2026-12-10",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/",
-      "offerSourceCheckedDate": "2026-12-10",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "90 days",
       "firstYearAnnualFee": 395,
-      "lastReviewAttemptDate": "2026-12-10",
+      "lastReviewAttemptDate": "2026-12-16",
       "lastSuccessfulCheck": "2026-12-10"
     },
     {
@@ -4750,8 +4752,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 50,000 Flying Blue miles; $2,000 qualifying purchases within 90 days; $89 ongoing annual fee. Issuer catalog online offer; 100 XP is separate status credit and excluded from redeemable-mile valuation. Partner channel may differ.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 50,000 Flying Blue miles; $2,000 qualifying purchases within 90 days; $89 ongoing annual fee. Issuer catalog online offer; 100 XP is separate status credit and excluded from redeemable-mile valuation. Partner channel may differ.",
       "tags": [
         "airline",
         "flying blue"
@@ -4772,13 +4774,13 @@
       },
       "spendPeriod": "90 days",
       "issuerUrl": "https://www.bankofamerica.com/credit-cards/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.bankofamerica.com/credit-cards/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source"
     },
     {
@@ -4844,8 +4846,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-12-15",
-      "offerNote": "Official public channel reviewed 2026-11-16: 60,000 Wells Fargo Rewards; $4,000 qualifying purchases within 3 months; $95 ongoing annual fee. Official welcome-offer terms on product page.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 60,000 Wells Fargo Rewards; $4,000 qualifying purchases within 3 months; $95 ongoing annual fee. Official welcome-offer terms on product page.",
       "tags": [
         "travel",
         "transferable",
@@ -4865,16 +4867,16 @@
         "offerNote": "DoC tracks 60K public; targeted Premier in-branch offers have been higher.",
         "issuerUrl": null
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/?sub_channel=WEB&vendor_code=WF",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "monitorExpected": [],
       "spendPeriod": "3 months",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/?sub_channel=WEB&vendor_code=WF",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "lastSuccessfulCheck": "2026-12-15T11:24:59.778Z"
     },
     {
@@ -4890,8 +4892,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 100 cash; $500 qualifying purchases within 3 months; $0 ongoing annual fee. Official welcome-offer terms on product page.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 100 cash; $500 qualifying purchases within 3 months; $0 ongoing annual fee. Official welcome-offer terms on product page.",
       "tags": [
         "cash",
         "wells fargo"
@@ -4915,14 +4917,14 @@
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.wellsfargo.com/active-cash-credit-card/?sub_channel=WEB&vendor_code=WF",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.wellsfargo.com/active-cash-credit-card/?sub_channel=WEB&vendor_code=WF",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source"
     },
     {
@@ -4938,8 +4940,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 40,000 Choice points; $1,000 qualifying purchases within 3 months; $0 ongoing annual fee. Confirmed official product headline, welcome terms and fee.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 40,000 Choice points; $1,000 qualifying purchases within 3 months; $0 ongoing annual fee. Confirmed official product headline, welcome terms and fee.",
       "tags": [
         "hotel",
         "choice"
@@ -4963,14 +4965,14 @@
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.wellsfargo.com/choice-hotel-privileges-mastercard/?sub_channel=WEB&vendor_code=WF",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.wellsfargo.com/choice-hotel-privileges-mastercard/?sub_channel=WEB&vendor_code=WF",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source"
     },
     {
@@ -4986,8 +4988,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 60,000 Choice points; $3,000 qualifying purchases within 3 months; $95 ongoing annual fee. Confirmed official product headline, welcome terms and fee.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 60,000 Choice points; $3,000 qualifying purchases within 3 months; $95 ongoing annual fee. Confirmed official product headline, welcome terms and fee.",
       "tags": [
         "hotel",
         "choice"
@@ -5007,14 +5009,14 @@
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.wellsfargo.com/choice-hotels-privileges-select-mastercard/?sub_channel=WEB&vendor_code=WF",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.wellsfargo.com/choice-hotels-privileges-select-mastercard/?sub_channel=WEB&vendor_code=WF",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source"
     },
     {
@@ -5030,8 +5032,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 250 OneKeyCash; $2,000 qualifying purchases within 3 months; $0 ongoing annual fee. OneKeyCash is restricted travel currency, not redeemable for cash.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 250 OneKeyCash; $2,000 qualifying purchases within 3 months; $0 ongoing annual fee. OneKeyCash is restricted travel currency, not redeemable for cash.",
       "tags": [
         "travel",
         "expedia"
@@ -5055,14 +5057,14 @@
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.wellsfargo.com/one-key-credit-card/?sub_channel=WEB&vendor_code=WF",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://creditcards.wellsfargo.com/one-key-credit-card/?sub_channel=WEB&vendor_code=WF",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
       "bonusRestricted": true
     },
@@ -5079,8 +5081,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 0 cash; $0 ongoing annual fee. No standard cash/points welcome bonus advertised on the reviewed official product page; ongoing rewards or introductory APR are not welcome cash. Targeted offers may differ.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 0 cash; $0 ongoing annual fee. No standard cash/points welcome bonus advertised on the reviewed official product page; ongoing rewards or introductory APR are not welcome cash. Targeted offers may differ.",
       "tags": [
         "cash",
         "us bank",
@@ -5103,7 +5105,7 @@
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.usbank.com/credit-cards/bank-smartly-visa-signature-credit-card.html",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "rewardsVerifiedDate": "2026-10-04",
       "rewardsSource": "official-issuer",
       "monitorExpected": [],
@@ -5119,9 +5121,9 @@
         "offerNote": "No fixed welcome bonus is currently advertised on the official product page. Ranked for ongoing rewards.",
         "issuerUrl": "https://www.usbank.com/credit-cards/bank-smartly-visa-signature-credit-card.html"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.usbank.com/credit-cards/bank-smartly-visa-signature-credit-card.html",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": null,
       "offerRequirementType": "no-standard-public-sub"
     },
@@ -5138,8 +5140,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 20,000 points; $1,000 qualifying purchases within 90 days; $0 ongoing annual fee. Official bonus disclosure and no-annual-fee confirmation; preserve 90-day deadline.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 20,000 points; $1,000 qualifying purchases within 90 days; $0 ongoing annual fee. Official bonus disclosure and no-annual-fee confirmation; preserve 90-day deadline.",
       "tags": [
         "cash",
         "dining",
@@ -5160,14 +5162,14 @@
       },
       "spendPeriod": "90 days",
       "issuerUrl": "https://www.usbank.com/credit-cards/altitude-go-visa-signature-credit-card.html",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.usbank.com/credit-cards/altitude-go-visa-signature-credit-card.html",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
       "pointsCatchAllRate": 1,
       "pointsCategories": [
@@ -5195,8 +5197,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 20,000 points; $1,000 qualifying purchases within 90 days; $0 ongoing annual fee. Official bonus disclosure and no-annual-fee confirmation; preserve 90-day deadline.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 20,000 points; $1,000 qualifying purchases within 90 days; $0 ongoing annual fee. Official bonus disclosure and no-annual-fee confirmation; preserve 90-day deadline.",
       "tags": [
         "travel",
         "us bank"
@@ -5216,14 +5218,14 @@
       },
       "spendPeriod": "90 days",
       "issuerUrl": "https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
       "pointsCatchAllRate": 1,
       "pointsCategories": [
@@ -5314,8 +5316,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 0 APR-focused; $0 ongoing annual fee. No standard cash/points welcome bonus advertised on the reviewed official product page; ongoing rewards or introductory APR are not welcome cash. Targeted offers may differ.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 0 APR-focused; $0 ongoing annual fee. No standard cash/points welcome bonus advertised on the reviewed official product page; ongoing rewards or introductory APR are not welcome cash. Targeted offers may differ.",
       "tags": [
         "apr",
         "us bank"
@@ -5336,14 +5338,14 @@
         "issuerUrl": "https://www.usbank.com/credit-cards/shield-visa-credit-card.html"
       },
       "issuerUrl": "https://www.usbank.com/credit-cards/shield-visa-credit-card.html",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.usbank.com/credit-cards/shield-visa-credit-card.html",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "offerVerificationMethod": "Manual review of official issuer/partner page",
       "spendPeriod": null,
       "monitorExpected": [],
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
       "offerRequirementType": "no-standard-public-sub"
     },
@@ -5360,7 +5362,7 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-21",
+      "verifiedDate": "2026-12-16",
       "offerNote": "No standard public welcome bonus. Requires a refundable $300–$5,000 security deposit, which sets the credit limit. Earn 4X on up to $2,000 in eligible dining, takeout and delivery each quarter, 2X on eligible groceries, gas, EV charging and streaming, and 1X elsewhere. Qualifying streaming activity can earn a $15 annual credit.",
       "tags": [
         "secured",
@@ -5370,9 +5372,9 @@
       ],
       "histStatus": "research-pending",
       "issuerUrl": "https://www.usbank.com/credit-cards/altitude-go-secured-visa-credit-card.html",
-      "issuerUrlVerified": "2026-11-21",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.usbank.com/credit-cards/altitude-go-secured-visa-credit-card.html",
-      "offerSourceCheckedDate": "2026-11-21",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "offerState": "no-standard-public-sub",
@@ -5406,7 +5408,7 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-21",
+      "verifiedDate": "2026-12-16",
       "offerNote": "No standard public welcome bonus. Requires a refundable $300–$5,000 security deposit, which sets the credit limit. Earn 5% on the first $2,000 in combined eligible quarterly purchases across two selected categories after enrollment, 2% on one selected everyday category, and 1% on other eligible purchases.",
       "tags": [
         "secured",
@@ -5416,9 +5418,9 @@
       ],
       "histStatus": "research-pending",
       "issuerUrl": "https://www.usbank.com/credit-cards/cash-plus-secured-visa-credit-card.html",
-      "issuerUrlVerified": "2026-11-21",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.usbank.com/credit-cards/cash-plus-secured-visa-credit-card.html",
-      "offerSourceCheckedDate": "2026-11-21",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "offerState": "no-standard-public-sub",
@@ -5446,7 +5448,7 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-21",
+      "verifiedDate": "2026-12-16",
       "offerNote": "No standard public welcome bonus. Requires a refundable $300–$5,000 security deposit, which sets the credit limit. Basic credit-building card with no annual fee.",
       "tags": [
         "secured",
@@ -5455,9 +5457,9 @@
       ],
       "histStatus": "research-pending",
       "issuerUrl": "https://www.usbank.com/credit-cards/secured-visa-credit-card.html",
-      "issuerUrlVerified": "2026-11-21",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.usbank.com/credit-cards/secured-visa-credit-card.html",
-      "offerSourceCheckedDate": "2026-11-21",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "offerState": "no-standard-public-sub",
@@ -5479,8 +5481,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 45,000 Wyndham Rewards points; $2,000 qualifying purchases within 90 days; $0 ongoing annual fee. Official partner page confirms 45,000 points after $2,000 in 90 days; no annual fee.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 45,000 Wyndham Rewards points; $2,000 qualifying purchases within 90 days; $0 ongoing annual fee. Official partner page confirms 45,000 points after $2,000 in 90 days; no annual fee.",
       "tags": [
         "hotel",
         "wyndham"
@@ -5489,7 +5491,7 @@
       "histStatus": "research-pending",
       "offerState": "verified-current",
       "issuerUrl": "https://www.wyndhamrewardscreditcard.com/earner-card/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "lastAttemptedSourceReview": "2026-10-13",
       "monitoringStatus": "manual-review-required",
       "previousOfferSnapshot": {
@@ -5504,13 +5506,13 @@
         "issuerUrl": "https://cards.barclaycardus.com/banking/cards/wyndham-rewards-earner-card/"
       },
       "offerSourceUrl": "https://www.wyndhamrewardscreditcard.com/earner-card/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "offerVerificationMethod": "Manual review of official issuer/partner page",
       "spendPeriod": "90 days",
       "histComparable": false,
       "monitorExpected": [],
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source"
     },
     {
@@ -5526,8 +5528,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-12-08",
-      "offerNote": "Official Wyndham/Barclays public offer reviewed 2026-12-08: 45,000 Wyndham Rewards points after $1,000 in qualifying purchases within 90 days, plus 45,000 additional points after $500 at Hotels by Wyndham within 180 days, for up to 90,000 points total. $0 introductory annual fee for the first year, then $95. Ranking uses the fixed first tier only unless the hotel-spend requirement is explicitly considered.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official Wyndham/Barclays public offer reviewed 2026-12-16: 45,000 Wyndham Rewards points after $1,000 in qualifying purchases within 90 days, plus 45,000 additional points after $500 at Hotels by Wyndham within 180 days, for up to 90,000 points total. $0 introductory annual fee for the first year, then $95. Ranking uses the fixed first tier only unless the hotel-spend requirement is explicitly considered.",
       "tags": [
         "hotel",
         "wyndham"
@@ -5540,7 +5542,7 @@
       "histSourceUrl": "https://www.pocketfinanceclub.com/cards/wyndham-earner-plus/",
       "offerState": "verified-current",
       "issuerUrl": "https://www.wyndhamrewardscreditcard.com/earner-plus/",
-      "issuerUrlVerified": "2026-12-08",
+      "issuerUrlVerified": "2026-12-16",
       "lastAttemptedSourceReview": "2026-10-13",
       "monitoringStatus": "source-configured",
       "previousOfferSnapshot": {
@@ -5558,7 +5560,7 @@
         "maximumCombinedBonus": 100000
       },
       "offerSourceUrl": "https://www.wyndhamrewardscreditcard.com/earner-plus/",
-      "offerSourceCheckedDate": "2026-12-08",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-current",
       "offerVerificationMethod": "Manual review of official Wyndham/Barclays public product page",
       "spendPeriod": "90 days",
@@ -5573,13 +5575,13 @@
         "0 introductory annual fee",
         "95"
       ],
-      "offerReviewDate": "2026-12-08",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-issuer",
       "additionalBonus": 45000,
       "maximumCombinedBonus": 90000,
       "additionalRequirement": "Spend $500 at Hotels by Wyndham in the first 180 days.",
       "firstYearAnnualFee": 0,
-      "lastReviewAttemptDate": "2026-12-08",
+      "lastReviewAttemptDate": "2026-12-16",
       "lastSuccessfulCheck": "2026-12-08"
     },
     {
@@ -5595,8 +5597,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 90,000 Wyndham Rewards points; $6,000 qualifying purchases within 90 days; $395 ongoing annual fee. 90,000 base points after $6,000 and payment of annual fee within 90 days. A separate 30,000 points requires $750 at Hotels by Wyndham within 180 days. Ranking uses the base tier only.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 90,000 Wyndham Rewards points; $6,000 qualifying purchases within 90 days; $395 ongoing annual fee. 90,000 base points after $6,000 and payment of annual fee within 90 days. A separate 30,000 points requires $750 at Hotels by Wyndham within 180 days. Ranking uses the base tier only.",
       "tags": [
         "hotel",
         "wyndham",
@@ -5616,16 +5618,16 @@
         "offerNote": "DoC tracks up to 120K with a Wyndham-spend component.",
         "issuerUrl": null
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.wyndhamrewardscreditcard.com/earner-premier-card/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "monitorExpected": [],
       "spendPeriod": "90 days",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.wyndhamrewardscreditcard.com/earner-premier-card/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "additionalBonus": 30000,
       "maximumCombinedBonus": 120000,
       "additionalRequirement": "Pay annual fee within 90 days; spend $750 at Hotels by Wyndham within 180 days."
@@ -5643,8 +5645,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 200 Bilt Cash; $95 ongoing annual fee. Bilt Cash upon approval, no spending requirement; Bilt Cash is distinct from cash back and transferable Bilt Points.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 200 Bilt Cash; $95 ongoing annual fee. Bilt Cash upon approval, no spending requirement; Bilt Cash is distinct from cash back and transferable Bilt Points.",
       "tags": [
         "bilt",
         "travel",
@@ -5713,14 +5715,14 @@
       },
       "spendPeriod": null,
       "issuerUrl": "https://www.bilt.com/card/obsidian",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.bilt.com/card/obsidian",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
       "offerRequirementType": "approval-only",
       "bonusRestricted": true
@@ -5819,16 +5821,16 @@
       "issuer": "Discover",
       "name": "Discover it Cash Back",
       "type": "Personal",
-      "bonus": 0,
+      "bonus": 200,
       "unit": "cash",
       "hist": null,
-      "spend": 0,
+      "spend": 500,
       "af": 0,
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 0 cash; $0 ongoing annual fee. First 365 days' earned cashback is matched under the official terms; no fixed dollar bonus or purchase minimum.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "$200 bonus statement credit after $500 in purchases within the first 3 months when applying through the linked Discover page. $0 annual fee. Cashback Match applies separately to eligible cash back earned during the first year and excludes the $200 statement credit.",
       "tags": [
         "cash",
         "discover",
@@ -5848,8 +5850,8 @@
       "currentQuarterCategories": "Q4 2026: restaurants, entertainment and utilities",
       "currentQuarterEnd": "2026-12-31",
       "issuerUrl": "https://www.discover.com/credit-cards/cash-back/it-card/",
-      "issuerUrlVerified": "2026-11-16",
-      "offerState": "first-year-cashback-match",
+      "issuerUrlVerified": "2026-12-16",
+      "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "firstYearCashBackMatchMultiplier": 2,
@@ -5860,20 +5862,21 @@
       "monitoringStatus": "manual-review-required",
       "previousOfferSnapshot": {
         "bonus": 0,
+        "unit": "cash",
         "spend": 0,
         "spendPeriod": null,
         "af": 0,
-        "unit": "cash",
         "verified": true,
-        "verifiedDate": "2026-10-05",
-        "offerNote": "Unlimited dollar-for-dollar Cashback Match on all cash back earned during the first year, paid after the first year. No purchase minimum. Earn 5% in activated quarterly categories on up to $1,500 in purchases each quarter, then 1%; earn 1% on other purchases. With the match, those rates are effectively 10% and 2% for the first year after the match is received.",
+        "verifiedDate": "2026-11-16",
+        "offerNote": "Official public channel reviewed 2026-11-16: 0 cash; $0 ongoing annual fee. First 365 days' earned cashback is matched under the official terms; no fixed dollar bonus or purchase minimum.",
+        "offerExpires": null,
         "issuerUrl": "https://www.discover.com/credit-cards/cash-back/it-card/"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.discover.com/credit-cards/cash-back/it-card/",
-      "offerSourceCheckedDate": "2026-11-16",
-      "spendPeriod": null,
-      "offerRequirementType": "first-year-match"
+      "offerSourceCheckedDate": "2026-12-16",
+      "spendPeriod": "3 months",
+      "offerRequirementType": "standard-spend"
     },
     {
       "id": 8803,
@@ -5888,8 +5891,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 0 Discover miles; $0 ongoing annual fee. First 365 days' earned miles match; no fixed bonus, no purchase minimum.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 0 Discover miles; $0 ongoing annual fee. First 365 days' earned miles match; no fixed bonus, no purchase minimum.",
       "tags": [
         "cash",
         "travel",
@@ -5911,14 +5914,14 @@
       },
       "spendPeriod": null,
       "issuerUrl": "https://www.discover.com/credit-cards/travel/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.discover.com/credit-cards/travel/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "firstYearCashBackMatchMultiplier": 2,
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
       "offerRequirementType": "first-year-match"
     },
@@ -5935,8 +5938,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 0 Daily Cash; $0 ongoing annual fee. Official page describes eliminated fees and ongoing Daily Cash; no standard public welcome bonus advertised. Targeted offers may differ.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 0 Daily Cash; $0 ongoing annual fee. Official page describes eliminated fees and ongoing Daily Cash; no standard public welcome bonus advertised. Targeted offers may differ.",
       "tags": [
         "cash",
         "apple"
@@ -5957,14 +5960,14 @@
         "issuerUrl": "https://www.apple.com/apple-card/"
       },
       "issuerUrl": "https://www.apple.com/apple-card/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "offerSourceUrl": "https://www.apple.com/apple-card/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
       "offerVerificationMethod": "Manual review of official issuer/partner page",
       "spendPeriod": null,
       "monitorExpected": [],
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
       "offerRequirementType": "no-standard-public-sub"
     },
@@ -5981,9 +5984,9 @@
       "reports": true,
       "status": "waitlist",
       "verified": true,
-      "verifiedDate": "2026-11-16",
+      "verifiedDate": "2026-12-16",
       "offerState": "invitation-waitlist",
-      "offerNote": "Official public channel reviewed 2026-11-16: 0 points; $0 ongoing annual fee. Official reserve/invitation flow; no standard fixed welcome bonus advertised. No annual card fee; annual Gold subscription required in this channel, with some partner exceptions.",
+      "offerNote": "Official public channel reviewed 2026-12-16: 0 points; $0 ongoing annual fee. Official reserve/invitation flow; no standard fixed welcome bonus advertised. No annual card fee; annual Gold subscription required in this channel, with some partner exceptions.",
       "tags": [
         "cash",
         "travel",
@@ -6000,7 +6003,7 @@
       "rewardsVerifiedDate": "2026-10-04",
       "rewardsSource": "official-issuer",
       "issuerUrl": "https://robinhood.com/creditcard/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
       "previousOfferSnapshot": {
@@ -6014,9 +6017,9 @@
         "offerNote": "No standard public welcome bonus. The Robinhood Gold Card earns 3% cash back on eligible purchases and has a $0 card annual fee. Access starts through the Robinhood waitlist/invitation flow, and an annual Robinhood Gold subscription ($50) is required to apply for and maintain the card.",
         "issuerUrl": "https://robinhood.com/creditcard/"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://robinhood.com/creditcard/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": null,
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
@@ -6035,8 +6038,8 @@
       "reports": true,
       "status": "regional",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 250 cash; $1,000 qualifying purchases within 3 months; $0 ongoing annual fee. Official $250 offer; prior $200 is superseded.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 250 cash; $1,000 qualifying purchases within 3 months; $0 ongoing annual fee. Official $250 offer; prior $200 is superseded.",
       "tags": [
         "cash",
         "pnc"
@@ -6055,16 +6058,16 @@
         "offerNote": "Available in many states; DoC tracks $200 after $1,000.",
         "issuerUrl": null
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.pnc.com/en/personal-banking/banking/credit-cards/pnc-cash-rewards-visa-credit-card.html",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "monitorExpected": [],
       "spendPeriod": "3 months",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.pnc.com/en/personal-banking/banking/credit-cards/pnc-cash-rewards-visa-credit-card.html",
-      "issuerUrlVerified": "2026-11-16"
+      "issuerUrlVerified": "2026-12-16"
     },
     {
       "id": 8809,
@@ -6140,8 +6143,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 30,000 Royal ONE points; $1,500 qualifying purchases within 90 days; $0 ongoing annual fee. Opened issuer catalog with complete welcome spending terms and annual fee; cruise redemption restrictions apply.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 30,000 Royal ONE points; $1,500 qualifying purchases within 90 days; $0 ongoing annual fee. Opened issuer catalog with complete welcome spending terms and annual fee; cruise redemption restrictions apply.",
       "tags": [
         "cruise",
         "royal caribbean",
@@ -6163,16 +6166,16 @@
         "offerNote": "30,000 bonus points, redeemable for $300 in onboard credit or cruise discounts, after $1,500 in purchases in the first 90 days. Rewards can be used across Royal Caribbean, Celebrity Cruises, and Silversea.",
         "issuerUrl": null
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.bankofamerica.com/credit-cards/products/royal-one-credit-card/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "monitorExpected": [],
       "spendPeriod": "90 days",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/royal-one-credit-card/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "pointsCatchAllRate": 1,
       "pointsCategories": [
         {
@@ -6198,8 +6201,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 60,000 Royal ONE points; $2,500 qualifying purchases within 90 days; $99 ongoing annual fee. Opened issuer catalog with complete welcome spending terms and annual fee; cruise redemption restrictions apply.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 60,000 Royal ONE points; $2,500 qualifying purchases within 90 days; $99 ongoing annual fee. Opened issuer catalog with complete welcome spending terms and annual fee; cruise redemption restrictions apply.",
       "tags": [
         "cruise",
         "royal caribbean",
@@ -6222,16 +6225,16 @@
         "offerNote": "60,000 bonus points, redeemable for $600 in onboard credit or cruise discounts, after $2,500 in purchases in the first 90 days. $99 annual fee; cruise perks include priority suite boarding and luggage benefits.",
         "issuerUrl": null
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.bankofamerica.com/credit-cards/products/royal-one-plus-credit-card/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "monitorExpected": [],
       "spendPeriod": "90 days",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/royal-one-plus-credit-card/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "pointsCatchAllRate": 1,
       "pointsCategories": [
         {
@@ -6257,8 +6260,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 20,000 WorldPoints; $1,000 qualifying purchases within 90 days; $0 ongoing annual fee. Opened issuer catalog with complete welcome spending terms and annual fee; cruise redemption restrictions apply.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 20,000 WorldPoints; $1,000 qualifying purchases within 90 days; $0 ongoing annual fee. Opened issuer catalog with complete welcome spending terms and annual fee; cruise redemption restrictions apply.",
       "tags": [
         "cruise",
         "norwegian",
@@ -6278,16 +6281,16 @@
         "offerNote": "20,000 bonus points after $1,000 in purchases in the first 90 days, worth $200 onboard credit or $200 off a Norwegian cruise. No annual fee and no foreign transaction fee.",
         "issuerUrl": null
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://www.bankofamerica.com/credit-cards/products/norwegian-cruise-lines-credit-card/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "monitorExpected": [],
       "spendPeriod": "90 days",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.bankofamerica.com/credit-cards/products/norwegian-cruise-lines-credit-card/",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "pointsCatchAllRate": 1,
       "pointsCategories": [
         {
@@ -6313,8 +6316,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-11-16",
-      "offerNote": "Official public channel reviewed 2026-11-16: 150,000 IHG points; $4,000 qualifying purchases within 3 months; $350 ongoing annual fee. Additional 10,000 for adding an authorized user in 3 months is excluded from base bonus.",
+      "verifiedDate": "2026-12-16",
+      "offerNote": "Official public channel reviewed 2026-12-16: 150,000 IHG points; $4,000 qualifying purchases within 3 months; $350 ongoing annual fee. Additional 10,000 for adding an authorized user in 3 months is excluded from base bonus.",
       "tags": [
         "hotel",
         "ihg",
@@ -6325,7 +6328,7 @@
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select",
-      "issuerUrlVerified": "2026-11-16",
+      "issuerUrlVerified": "2026-12-16",
       "monitorExpected": [],
       "histResearchDate": "2026-10-02",
       "histPublicSpend": 5000,
@@ -6348,9 +6351,9 @@
         "offerNote": "Official Chase launch offer: 200,000 IHG One Rewards points after $5,000 in purchases in the first 3 months; $350 annual fee. Plus 10,000 points after adding an authorized user in the first 3 months. Eligibility is card-specific: current cardmembers or prior cardmembers who received this card bonus within 24 months are restricted.",
         "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-16",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-16",
       "additionalBonus": 10000,
       "offerRequirementType": "split",
       "additionalRequirement": "Add an authorized user within the first 3 months; see linked channel terms.",
