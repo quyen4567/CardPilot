@@ -87,7 +87,10 @@ assert.equal(netRange('{...netFixtures[0],firstYearAnnualFee:-1}'),'null');
 assert.equal(netRange('{...netFixtures[0],firstYearAnnualFee:"0"}'),'null');
 for(let i=1;i<6;i++)assert.equal(netRange(`netFixtures[${i}]`),'null');
 
-context.netHyatt=context.reviewedCatalog.find(c=>c.id===8012);
+// Keep certificate valuation coverage independent of the rotating public Hyatt offer.
+context.netHyatt={...cashFixture,id:8012,name:'Hyatt certificate fixture',issuer:'Chase',af:95,
+  bonus:4,unit:'Category 1–4 Hyatt Free Night Awards',bonusIsCertificate:true,
+  welcomeFreeNights:{type:'hyattCat1to4',count:4,checkedDate:cashFixture.verifiedDate}};
 context.netHilton=context.reviewedCatalog.find(c=>c.id===8110);
 assert.equal(netRange('netHyatt'),'{"low":265,"high":865}');
 assert.equal(netRange('netHilton'),'{"low":425,"high":720}');

@@ -37,7 +37,7 @@ for (let i=0;i<targets.length;i+=5) {
   results.push(...await Promise.all(targets.slice(i,i+5).map(check)));
 }
 const report={catalogVersion:payload.catalogVersion||null,checkedAt:new Date().toISOString(),checked:results.length,broken:results.filter(r=>!r.ok).length,results};
-fs.writeFileSync('link-report.json',JSON.stringify(report,null,2));
+fs.writeFileSync(process.argv[3] || 'link-report.json',JSON.stringify(report,null,2));
 
 const lines=['# CardPilot issuer-link check','',`Catalog: ${report.catalogVersion || 'unknown'}`,`Checked: ${report.checked}`,`Broken: ${report.broken}`,''];
 for(const r of results){

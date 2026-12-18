@@ -64,7 +64,12 @@ for(const id of [8507,8816]){
   assert.equal(run('bonusValueRange(reviewOffer)'),null);
   assert.equal(run('offerEstimatedSubValue(reviewOffer)'),0);
 }
-// December 3 welcome awards. Read data through the browser ranking functions.
+// Exercise certificate valuation with a fixed offer while the live Hyatt bonus changes.
+const hyattCertificates={...base,id:8012,name:'Hyatt certificate fixture',issuer:'Chase',type:'Personal',
+  bonus:4,unit:'Category 1–4 Hyatt Free Night Awards',spend:5000,af:95,bonusIsCertificate:true,
+  verifiedDate:new Date(reviewedAt).toISOString().slice(0,10),tags:['hotel','hyatt'],
+  welcomeFreeNights:{type:'hyattCat1to4',count:4,checkedDate:new Date(reviewedAt).toISOString().slice(0,10)}};
+const hotelOfferFor=id=>id===8012?hyattCertificates:context.reviewedCatalog.find(card=>card.id===id);
 const hotelOffers=[
   [8012,0,0,360,960,5000,95,0],
   [8016,0,0,324,840,3000,95,0],
@@ -73,7 +78,7 @@ const hotelOffers=[
   [7111,525,600,645,950,8000,195,150000],
 ];
 for(const [id,beforeLow,beforeHigh,low,high,spend,fee,points] of hotelOffers){
-  context.reviewOffer=context.reviewedCatalog.find(c=>c.id===id);
+  context.reviewOffer=hotelOfferFor(id);
   assert.equal(run('offerEstimatedSubValue(reviewOffer,"low")'),low);
   assert.equal(run('offerEstimatedSubValue(reviewOffer,"high")'),high);
   assert.equal(run('offerEstimatedSubValue({...reviewOffer,welcomeFreeNights:undefined},"low")'),beforeLow);
@@ -97,7 +102,8 @@ assert.equal(run('welcomeBonusValues({...reviewOffer,spendQualifiedBonus:100000}
 assert.match(run('netWelcomeBonusText({...reviewOffer,firstYearAnnualFee:0},welcomeBonusValues(reviewOffer))'),/\$575–\$870/);
 assert.equal(run('netWelcomeBonusText({...reviewOffer,af:null},welcomeBonusValues(reviewOffer))'),'');
 assert.equal(run("welcomeFreeNightValue(reviewedCatalog.find(c=>c.id===8111))"),null,'Aspire renewal award must stay out of welcome bonus');
-context.hotelSubset=context.reviewedCatalog.filter(c=>[8012,8016,8109,8110,7111,8014,7006].includes(c.id));
+context.hotelSubset=context.reviewedCatalog.filter(card=>[8012,8016,8109,8110,7111,8014,7006].includes(card.id))
+  .map(card=>card.id===8012?hyattCertificates:card);
 const idsFor=rank=>run(`primaryBonusCandidates(hotelSubset.map(offer=>({offer,fit:{score:0}})),'${rank}').map(x=>x.offer.id).join()`);
 run("data.profile.bonusEstimateBasis='low'");
 assert.equal(idsFor('estimatedBonus'),'7006,8014,7111,8110,8109,8012,8016');
