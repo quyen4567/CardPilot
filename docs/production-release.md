@@ -3,17 +3,16 @@
 ## Switch production to the quality-gated workflow
 
 1. Open a pull request for the workflows and review the changes and hosted quality results, including iPhone SE WebKit and Pixel 7 Chromium. Preview the six packaged files together. Pause merges into `main` during the switch and choose a window outside the scheduled offer run at 14:15 UTC.
-2. Confirm the current live revision and save its successful Pages run URL. Check that no branch-based Pages job or legacy offer-update run is active before the switch. Record the current Pages source and path.
+2. Match the live HTML and catalog to the last successful Pages run. Record its SHA and run URL, smoke-test it, and retain its six site files as the pre-cutover baseline. Record the current Pages source and path. Check that no branch-based Pages job or legacy offer-update run is active before the switch.
 3. In Settings → Pages, select **GitHub Actions** as the source before merging the pull request. Keep the `github-pages` environment restricted to `main` where supported. Protect `main` with pull requests and all three hosted quality checks where supported. Verify that neither scheduled monitoring nor another workflow can publish around the gate.
 4. Merge the approved pull request and follow **Publish Cardimize** for the resulting SHA. If the source change started a legacy Pages job, verify it completed before the first gated deployment. If a required quality job fails, fix it through a new pull request and verify the live site still serves the pre-switch release.
 5. Confirm live `release.json` matches the successful run SHA. Compare the returned catalog and HTML to that commit, then smoke-test Home, Go Big and offer details on the existing public URL. Record the SHA, run URL and smoke-test outcome as the first last-known-good release under the new workflow. A release is eligible as a rollback target only after those checks.
 
-The pre-switch reference observed on December 9, 2026 UTC was
-`8ab90156f1a0505fcc927dd49ffc7c5f55ab667d`. The live HTML and catalog
-matched that commit and the legacy regression check passed. It predates the
-keeper fixes exercised by the new mobile suite. Validate the first gated
-candidate fully before the switch and keep the current site serving if that
-candidate fails its deployment gate.
+Confirm the first gated candidate passes all required checks before the switch.
+If the first deployment is blocked, verify that the recorded baseline is still
+serving. After a successful deployment, use the rollback procedure below. Until
+a gated release has passed its live smoke test, the recorded pre-cutover
+baseline is the fallback for a rollback pull request.
 
 ## Review monitoring evidence
 
@@ -35,7 +34,8 @@ merged commit.
 ## Restore the last-known-good release
 
 1. Pause routine merges, then identify the last revision supported by a
-   successful **Publish Cardimize** run and a recorded live smoke test.
+   successful **Publish Cardimize** run and a recorded live smoke test, or
+   use the recorded pre-cutover baseline during the first rollout.
    Save the incident run, rollback SHA and previous live SHA.
 2. From current `main`, create a rollback branch. Restore the production
    files from the known-good revision, keeping the current workflow and

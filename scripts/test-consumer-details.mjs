@@ -11,7 +11,9 @@ const context=vm.createContext({console,Date,Intl,URL,Set,Map,JSON,Math,Number,S
  window:{},navigator:{},alert(){},setTimeout,clearTimeout});
 vm.runInContext(script,context);
 const run=code=>vm.runInContext(code,context);
-const today=new Date().toISOString().slice(0,10);
+// Review dates are calendar dates in the browser's local timezone.
+const now=new Date();
+const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
 context.card={id:9991,issuer:'Fixture',name:'Fixture',type:'Personal',status:'open',bonus:500,unit:'cash',spend:3000,spendPeriod:'3 months',af:95,verified:true,verifiedDate:today,issuerUrlVerified:today,issuerUrl:'https://issuer.example/card'};
 context.date=today;
 run('data.profile={};data.offers=[card]');

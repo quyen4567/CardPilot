@@ -160,7 +160,13 @@
     .credit-actions a{align-self:center}
     .credit-note,.credit-history{margin:9px 0 0}
     .credit-history summary{cursor:pointer;font-size:.9rem}
-    .credit-history ul{margin:8px 0;padding-left:20px;font-size:.82rem}
+    .credit-history-period{margin-top:10px;border-top:1px solid var(--line);padding-top:8px;font-size:.88rem}
+    .credit-history ul{margin:0;padding:0;list-style:none}
+    .credit-history li{padding:8px 0;font-size:.82rem}
+    .credit-history li+li{border-top:1px solid var(--line)}
+    .credit-card .credit-history button.btn,.credit-card form.credit-form button{min-height:44px}
+    .credit-form input[type=date]{min-width:0;max-width:100%;box-sizing:border-box}
+    .credit-form [hidden]{display:none}
     .credit-form,.credit-setup{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:12px}
     .credit-setup h4{margin:0 0 10px}
     .credit-setup .credit-form{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0 0}
@@ -221,7 +227,6 @@ data.savedCardIds=Array.isArray(data.savedCardIds)?[...new Set(data.savedCardIds
 // Card catalog is loaded from cards.json so offer/link updates do not require rebuilding the UI.
 let BUSINESS_CATALOG=[];
 let PERSONAL_CATALOG=[];
-let popularCardPick=null;
 const CATALOG_VERSION='2026-10-13.3';
 // v11.3.42: prior ownership is neutral unless a verified official issuer rule restricts eligibility; previously held cards no longer count as current benefit overlap.
 
@@ -2132,7 +2137,10 @@ function creditOpenPeriods(credit,today){
   const previous=creditPeriod(credit,creditISO(priorDate));
   return [previous,current].filter(p=>p.start<=p.deadline&&today<=p.deadline);
 }
-function creditEntries(credit,start){return (credit.entries||[]).filter(entry=>entry.period===start)}
+function creditEntries(credit,start){
+  return (credit.entries||[]).filter(entry=>entry.period===start)
+    .sort((a,b)=>a.date.localeCompare(b.date));
+}
 function creditRemaining(entries){
   let remaining=null;
   for(const entry of entries){
@@ -2147,13 +2155,18 @@ function creditReadAmount(text,unit){
   const amount=Math.round(Number(text)*(unit==='uses'?1:100));
   return Number.isSafeInteger(amount)?amount:null;
 }
-function creditLogMessage(credit,period,entry,today){
+function creditEntryMessage(credit,period,entry,today){
   if(!['balance','use','full'].includes(entry.mode)||!Number.isSafeInteger(entry.amount)||entry.amount<0||entry.amount>credit.cap||
-    entry.date<period.start||entry.date>period.deadline||entry.date>today)return 'Check the amount and date for this period.';
+    !entry.date||entry.date<period.start||entry.date>period.deadline||entry.date>today)return 'Check the amount and date for this period.';
+  if(entry.mode==='use'&&entry.amount===0)return 'Enter an amount greater than zero.';
+  return '';
+}
+function creditLogMessage(credit,period,entry,today){
+  const warning=creditEntryMessage(credit,period,entry,today);
+  if(warning)return warning;
   const entries=creditEntries(credit,period.start);
   if(entries.some(prior=>prior.date>entry.date))return 'Choose a date on or after the last recorded entry.';
   if(entry.mode==='balance'||entry.mode==='full')return '';
-  if(entry.amount===0)return 'Enter an amount greater than zero.';
   const available=creditRemaining(entries);
   if(available!==null&&entry.amount>available)return 'That amount exceeds your recorded remaining balance.';
   return '';
@@ -2161,20 +2174,47 @@ function creditLogMessage(credit,period,entry,today){
 function creditDateLabel(value){
   return new Date(value+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
 }
-function creditHistory(credit){
+function creditBalanceLabel(remaining,unit){
+  if(remaining===null)return 'Balance unconfirmed';
+  if(remaining<0)return creditAmount(0,unit)+' left · recorded use exceeds checked balance';
+  return creditAmount(remaining,unit)+' left';
+}
+function creditActivityLabel(entry,unit){
+  if(entry.mode==='full')return 'Marked fully used';
+  return (entry.mode==='balance'?'Balance checked ':'Used ')+creditAmount(entry.amount,unit);
+}
+function creditHistory(credit,index){
   const entries=credit.entries||[];
   if(!entries.length)return '';
-  return `<details class="credit-history"><summary>History (${entries.length})</summary><ul>${[...entries].reverse().map(entry=>`<li>
-    ${creditDateLabel(entry.date)} · ${entry.mode==='full'?'Marked fully used':`${entry.mode==='balance'?'Balance checked':'Used'} <b>${creditAmount(entry.amount,credit.unit)}</b>`}
-    · Period starting ${creditDateLabel(entry.period)}${entry.note?' · '+htmlSafe(entry.note):''}
-  </li>`).join('')}</ul></details>`;
+  const periods=new Map();
+  entries.forEach((entry,position)=>{
+    if(!periods.has(entry.period))periods.set(entry.period,[]);
+    periods.get(entry.period).push({entry,position});
+  });
+  return `<details class="credit-history" id="creditHistory${index}"><summary>History (${entries.length})</summary>
+    ${[...periods.keys()].sort().reverse().map(start=>`<div class="credit-history-period">
+      <strong>Period starting ${creditDateLabel(start)}</strong>
+      <div>${creditBalanceLabel(creditRemaining(creditEntries(credit,start)),credit.unit)}</div>
+      <ul>${periods.get(start).reverse().sort((a,b)=>b.entry.date.localeCompare(a.entry.date)).map(({entry,position})=>{
+        const label=creditActivityLabel(entry,credit.unit);
+        const description=htmlSafe(label+' on '+creditDateLabel(entry.date));
+        return `<li id="creditActivity${index}-${position}">
+          ${creditDateLabel(entry.date)} · <b>${label}</b>${entry.note?' · '+htmlSafe(entry.note):''}
+          <div class="row credit-actions">
+            <button type="button" class="btn ghost" aria-label="Edit: ${description}" onclick="showCreditEntryEdit(${index},${position},this)">Edit</button>
+            <button type="button" class="btn ghost" aria-label="Undo: ${description}" onclick="undoCreditEntry(${index},${position})">Undo</button>
+          </div>
+        </li>`;
+      }).join('')}</ul>
+    </div>`).join('')}
+  </details>`;
 }
 function creditPeriodRow(credit,index,period){
   const remaining=creditRemaining(creditEntries(credit,period.start));
-  const status=remaining===null?'Balance unconfirmed':creditAmount(remaining,credit.unit)+' left';
+  const status=creditBalanceLabel(remaining,credit.unit);
   return `<div class="credit-period">
     <div><strong>${status}</strong><div class="small">${period.deadline>period.close?'Deposit window ends '+creditDateLabel(period.close)+' · ':''}Use by ${creditDateLabel(period.deadline)}</div></div>
-    <button type="button" class="btn ghost" onclick="showCreditLog(${index},'${period.start}')">Log activity</button>
+    <button type="button" class="btn ghost" onclick="showCreditLog(${index},'${period.start}',this)">Log activity</button>
   </div>`;
 }
 function creditCard(credit,index,periods){
@@ -2188,7 +2228,7 @@ function creditCard(credit,index,periods){
       <button type="button" class="btn ghost" onclick="setCreditArchived(${index},${!credit.archived})">${credit.archived?'Restore':'Archive'}</button>
       ${credit.source?`<a class="small" href="${htmlSafe(credit.source)}" target="_blank" rel="noopener noreferrer">Issuer terms</a>`:''}
     </div>
-    ${creditHistory(credit)}
+    ${creditHistory(credit,index)}
     <div id="creditLog${index}"></div>
   </article>`;
 }
@@ -2288,40 +2328,123 @@ function setCreditArchived(index,archived){
   benefits[index]={...benefits[index],archived};
   saveBenefits(benefits);
 }
-function showCreditLog(index,start){
-  const credit=data.benefits[index],today=creditToday();
-  if(credit?.kind!=='recurring'||credit.archived)return;
-  const period=creditOpenPeriods(credit,today).find(p=>p.start===start);
-  if(!period)return;
-  const box=$('#creditLog'+index);
-  box.innerHTML=`<form class="credit-form" onsubmit="event.preventDefault();saveCreditLog(${index},'${start}')">
-    <h4>Log activity · ${creditDateLabel(period.start)}</h4>
+function creditActivityForm(index,credit,today,{period,entry,submit}){
+  const editing=Boolean(entry);
+  const mode=entry?.mode||'use';
+  const amount=editing&&mode!=='full'?(credit.unit==='uses'?entry.amount:entry.amount/100):'';
+  return `<form class="credit-form" onsubmit="event.preventDefault();${submit}">
+    <h4 tabindex="-1">${editing?'Edit activity':'Log activity · '+creditDateLabel(period.start)}</h4>
     <div class="formgrid">
-      <div class="field"><label class="field-label" for="creditLogMode${index}">Activity</label><select id="creditLogMode${index}" onchange="document.getElementById('creditLogAmount${index}').disabled=this.value==='full'"><option value="use">Record partial use</option><option value="balance">Set checked balance</option><option value="full">Mark fully used</option></select></div>
-      <div class="field"><label class="field-label" for="creditLogAmount${index}">Amount (${credit.unit==='uses'?'uses':'USD'})</label><input id="creditLogAmount${index}" inputmode="decimal" required></div>
-      <div class="field"><label class="field-label" for="creditLogDate${index}">Date</label><input id="creditLogDate${index}" type="date" min="${start}" max="${today}" value="${today}" required></div>
-      <div class="field"><label class="field-label" for="creditLogNote${index}">Note (optional)</label><input id="creditLogNote${index}"></div>
+      <div class="field"><label class="field-label" for="creditLogMode${index}">Activity</label><select id="creditLogMode${index}" name="mode" onchange="this.form.elements.amount.disabled=this.value==='full'"><option value="use" ${mode==='use'?'selected':''}>Record partial use</option><option value="balance" ${mode==='balance'?'selected':''}>Set checked balance</option><option value="full" ${mode==='full'?'selected':''}>Mark fully used</option></select></div>
+      <div class="field"><label class="field-label" for="creditLogAmount${index}">Amount (${credit.unit==='uses'?'uses':'USD'})</label><input id="creditLogAmount${index}" name="amount" inputmode="${credit.unit==='uses'?'numeric':'decimal'}" value="${amount}" ${mode==='full'?'disabled':''} required></div>
+      <div class="field"><label class="field-label" for="creditLogDate${index}">Date</label><input id="creditLogDate${index}" name="date" type="date" ${editing?'':'min="'+period.start+'"'} max="${today}" value="${editing?htmlSafe(entry.date):today}" required></div>
+      ${editing?`<div class="field" hidden><label class="field-label" for="creditEditPeriod${index}">Benefit period</label><select id="creditEditPeriod${index}" name="period"></select></div>`:''}
+      <div class="field"><label class="field-label" for="creditLogNote${index}">Note (optional)</label><input id="creditLogNote${index}" name="note" value="${htmlSafe(entry?.note)}"></div>
     </div>
-    <p class="small">Set the remaining amount you checked with the issuer. Record later uses to subtract them from that balance.</p>
-    <div class="row credit-actions"><button type="submit">Save activity</button><button type="button" class="btn ghost" onclick="this.form.parentElement.replaceChildren()">Cancel</button></div>
+    ${editing?'':'<p class="small">Set the remaining amount you checked with the issuer. Record later uses to subtract them from that balance.</p>'}
+    <div class="row credit-actions"><button type="submit">${editing?'Save changes':'Save activity'}</button><button type="button" class="btn ghost" data-credit-cancel>Cancel</button></div>
   </form>`;
-  box.scrollIntoView({block:'nearest'});
-  $('#creditLogAmount'+index).focus();
 }
-function saveCreditLog(index,start){
+function openCreditActivityForm(index,slot,trigger,markup){
+  const box=$('#creditLog'+index);
+  slot.append(box);
+  box.innerHTML=markup;
+  const form=box.firstElementChild;
+  form.querySelector('[data-credit-cancel]').onclick=()=>{
+    box.replaceChildren();
+    trigger.focus();
+  };
+  form.querySelector('h4').focus();
+  return form;
+}
+function showCreditLog(index,start,trigger){
   const credit=data.benefits[index],today=creditToday();
   if(credit?.kind!=='recurring'||credit.archived)return;
   const period=creditOpenPeriods(credit,today).find(p=>p.start===start);
   if(!period)return;
-  const mode=$('#creditLogMode'+index).value;
-  const amount=mode==='full'?0:creditReadAmount($('#creditLogAmount'+index).value,credit.unit);
-  const entry={period:start,mode,amount,
-    date:$('#creditLogDate'+index).value,note:$('#creditLogNote'+index).value.trim()};
+  openCreditActivityForm(index,trigger.closest('.credit-card'),trigger,creditActivityForm(index,credit,today,{
+    period,submit:`saveCreditLog(${index},'${start}',this)`
+  }));
+}
+function creditEntryFromForm(credit,form,start){
+  const {mode,amount,date,note}=form.elements;
+  return {period:start,mode:mode.value,amount:mode.value==='full'?0:creditReadAmount(amount.value,credit.unit),
+    date:date.value,note:note.value.trim()};
+}
+function saveCreditLog(index,start,form){
+  const credit=data.benefits[index],today=creditToday();
+  if(credit?.kind!=='recurring'||credit.archived)return;
+  const period=creditOpenPeriods(credit,today).find(p=>p.start===start);
+  if(!period)return;
+  const entry=creditEntryFromForm(credit,form,start);
   const warning=creditLogMessage(credit,period,entry,today);
   if(warning){alert(warning);return}
+  saveCreditEntries(index,[...(credit.entries||[]),entry]);
+}
+function creditEditPeriods(credit,date){
+  // Date inputs return ISO dates. Require a canonical value before using period arithmetic.
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<'0100-01-01'||!Number.isFinite(Date.parse(date)))return [];
+  return creditOpenPeriods(credit,date).filter(period=>period.start<=date);
+}
+function showCreditEntryEdit(index,position,trigger){
+  const credit=data.benefits[index],entry=credit?.entries?.[position];
+  if(credit?.kind!=='recurring'||!entry)return;
+  const form=openCreditActivityForm(index,trigger.closest('li'),trigger,creditActivityForm(index,credit,creditToday(),{
+    entry,submit:`saveCreditEntryEdit(${index},${position},this)`
+  }));
+  const {date,period}=form.elements;
+  function updatePeriods(){
+    const periods=creditEditPeriods(credit,date.value);
+    const previous=period.value||entry.period;
+    period.replaceChildren(...periods.map(p=>new Option('Starting '+creditDateLabel(p.start),p.start)));
+    period.value=periods.some(p=>p.start===previous)?previous:periods.at(-1)?.start||'';
+    period.parentElement.hidden=periods.length<2;
+  }
+  date.addEventListener('input',updatePeriods);
+  date.addEventListener('change',updatePeriods);
+  updatePeriods();
+}
+function saveCreditEntryEdit(index,position,form){
+  const credit=data.benefits[index],entry=credit?.entries?.[position];
+  if(credit?.kind!=='recurring'||!entry)return;
+  const today=creditToday();
+  const periods=creditEditPeriods(credit,form.elements.date.value);
+  const period=periods.find(p=>p.start===form.elements.period.value);
+  if(!period){alert('Choose a date within a benefit period.');return}
+  const updated={...entry,...creditEntryFromForm(credit,form,period.start)};
+  const warning=creditEntryMessage(credit,period,updated,today);
+  if(warning){alert(warning);return}
+  const entries=[...credit.entries];
+  let updatedPosition=position;
+  if(entry.date===updated.date&&entry.period===updated.period){
+    entries[position]=updated;
+  }else{
+    // A moved entry follows activity already recorded for the destination date.
+    entries.splice(position,1);
+    updatedPosition=entries.push(updated)-1;
+  }
+  if(saveCreditEntries(index,entries))focusCreditHistory(index,updatedPosition);
+}
+function undoCreditEntry(index,position){
+  const credit=data.benefits[index],entry=credit?.entries?.[position];
+  if(credit?.kind!=='recurring'||!entry)return;
+  if(!confirm(`Undo this entry? ${creditDateLabel(entry.date)} · ${creditActivityLabel(entry,credit.unit)}`))return;
+  const entries=credit.entries.filter((_,i)=>i!==position);
+  if(saveCreditEntries(index,entries))focusCreditHistory(index);
+}
+function saveCreditEntries(index,entries){
   const benefits=[...data.benefits];
-  benefits[index]={...credit,entries:[...(credit.entries||[]),entry]};
-  saveBenefits(benefits);
+  benefits[index]={...benefits[index],entries};
+  return saveBenefits(benefits);
+}
+function focusCreditHistory(index,position){
+  const box=$('#creditLog'+index),history=$('#creditHistory'+index);
+  const archive=box.closest('details');
+  if(archive)archive.open=true;
+  if(history)history.open=true;
+  const target=$('#creditActivity'+index+'-'+position+' button')||history?.querySelector('summary')||
+    box.closest('.credit-card').querySelector('.credit-actions button');
+  target.focus();
 }
 
 const benefitTypes={
@@ -2432,6 +2555,7 @@ function saveBenefits(benefits){
   catch{alert('Could not save your benefit changes on this device.');return}
   data.benefits=benefits;
   render();
+  return true;
 }
 function saveSouthwestStrategy(){const y=+($('#swTarget')?.value||0);if(!y){alert('Enter a target year.');return}data.profile.savedStrategies=(data.profile.savedStrategies||[]).filter(s=>s.type!=='southwest_cp');data.profile.savedStrategies.push({type:'southwest_cp',targetYear:y,note:$('#swNote')?.value||''});save();showView('benefitsView')}
 function removeSouthwestStrategy(){data.profile.savedStrategies=(data.profile.savedStrategies||[]).filter(s=>s.type!=='southwest_cp');save();showView('benefitsView')}
@@ -2492,7 +2616,6 @@ async function loadCatalog(){
     if(!payload||!Array.isArray(payload.cards)) throw new Error('Invalid cards.json');
     BUSINESS_CATALOG=payload.cards.filter(c=>c.type==='Business');
     PERSONAL_CATALOG=payload.cards.filter(c=>c.type==='Personal');
-    popularCardPick=payload.popularCard||null;
     if(payload.catalogVersion) data.catalogSourceVersion=payload.catalogVersion;
     migrateV8();
     data.catalogLoadStatus='live';
@@ -2555,32 +2678,12 @@ function finishSimpleSearch(){
 }
 function openFindFlow(){if(data.profile.simpleGoal&&data.profile.setupComplete){simpleStep=0;setSearchMode('results');data.profile.editingPreferences=false;save();render();showView('applyView');}else simpleGo(0);}
 function changeFindAnswers(){data.profile.editingPreferences=false;simpleGo(0);}
-function popularCardHTML(){
-  const pick=popularCardPick;
-  if(!pick||data.catalogLoadStatus!=='live'||!/^https:\/\//i.test(pick.sourceUrl))return '';
-  const reviewAge=daysTo(pick.reviewedDate);
-  const daysLeft=daysTo(pick.showThrough);
-  if(!Number.isFinite(reviewAge)||reviewAge>0||!Number.isFinite(daysLeft)||daysLeft<0)return '';
-  const offer=data.offers.find(card=>card.id===pick.cardId);
-  if(!offer||offer.status!=='open'||offerDataQuality(offer).needsReview)return '';
-  const reviewed=new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(pick.reviewedDate));
-  return `<aside class="card" aria-labelledby="popularCardHeading" style="margin-top:16px">
-    <h3 id="popularCardHeading">Most Popular Right Now</h3>
-    <div class="small">Editorial pick based on recent coverage · Reviewed ${htmlSafe(reviewed)}</div>
-    <div class="item-title" style="margin-top:9px">${htmlSafe(offer.issuer)} ${htmlSafe(offer.name)}</div>
-    <div class="meta">${htmlSafe(friendlyOfferLabel(offer))} · ${htmlSafe(currentSpendLabel(offer))} · ${htmlSafe(annualFeeLabel(offer))} annual fee</div>
-    ${netWelcomeBonusText(offer,welcomeBonusValues(offer),true)}
-    <p class="small">${htmlSafe(pick.reason)} <a href="${htmlSafe(pick.sourceUrl)}" referrerpolicy="no-referrer">Read the coverage</a></p>
-    ${issuerLinkHTML(offer)}
-  </aside>`;
-}
 function home(){
   const returning=data.profile.simpleGoal&&data.profile.setupComplete;
   return `<div class="calm-home"><div class="preview-tag">LESS GUESSWORK. MORE GOOD STUFF.</div><h2>Your money called.<br><span class="hero-punch">It wants better perks.</span></h2><p class="calm-lead">You do the spending. Let the card do something useful for once.</p>
   ${returning?`<button class="resume-search" onclick="openFindFlow()"><span><b>Your matches missed you.</b><small>Same preferences. Zero repeat interrogation.</small></span><span aria-hidden="true">→</span></button>`:''}
   <div class="goal-label">What are we making your next card do?</div><div class="goal-stack">
   ${[['cash','💵','Earn more cash back','Because “thanks for your purchase” isn’t a reward.'],['travel','✈️','Help pay for travel','Your grocery bill could use a side hustle. Preferably airfare.'],['bonus','🎉','Go big on the welcome bonus','Make the bank roll out the red carpet—in cash or points. Meet the spending requirement. Collect your welcome bonus.']].map(([key,icon,title,sub])=>`<button class="goal-card" onclick="chooseSimpleGoal('${key}')"><span class="goal-icon" aria-hidden="true">${icon}</span><span><b>${title}</b><small>${sub}</small></span><span class="goal-arrow" aria-hidden="true">›</span></button>`).join('')}</div>
-  ${popularCardHTML()}
   <div class="calm-footer">Card math. With a pulse.<br><span>Preferences stay on this device.</span><br><span>Some application links may compensate Cardimize. Your preferences and verified offer terms drive rankings.</span></div><button class="text-link" onclick="browseCards()">Just here to window-shop? Browse cards →</button></div>`;
 }
 function simpleBonusRank(){

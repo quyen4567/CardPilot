@@ -6,6 +6,8 @@ import vm from 'node:vm';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {offerDataQuality,verifiedRecordErrors} from './offer-quality.mjs';
+import {normalize} from './check-offers.mjs';
+import {addFieldDiagnostics,summarizeFieldDiagnostics} from './offer-field-report.mjs';
 import {isHiltonComparison,sharedOfferSources,sourceKey} from './offer-source.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -129,6 +131,63 @@ assert.equal(unitedMissingFees.detectedOffer.changed,false);
 for(const [field,value] of Object.entries({bonus:70000,spend:3000,spendPeriod:'3 months',af:null,firstYearAnnualFee:null})){
   assert.equal(unitedMissingFees.detectedOffer[field],value,field);
 }
+
+// Numeric terms and missing fee shape from the 2026-12-12 UTC monitoring report.
+const businessExamples=[
+  [7003,100000,8000,'3 months',95],
+  [7004,1000,10000,'3 months',195],
+  [7005,200000,30000,'6 months',795],
+  [7006,70000,7000,'3 months',199],
+  [7008,80000,5000,'3 months',299],
+  [7009,60000,3000,'3 months',149],
+  [7110,75000,6000,'6 months',125],
+  [7404,90000,6000,'90 days',195],
+  [7507,1000,15000,'150 days',295]
+];
+const catalogCards=JSON.parse(fs.readFileSync(path.join(root,'cards.json'),'utf8')).cards;
+const feeReviewRows=[];
+for(const [id,bonus,spend,period,fee] of businessExamples){
+  const catalogCard=catalogCards.find(c=>c.id===id);
+  assert(catalogCard);
+  const card={...catalogCard,bonus,spend,spendPeriod:period,af:fee,monitorExpected:[String(bonus),String(spend),period]};
+  const reward=card.unit==='cash'?`$${bonus} bonus cash back`:`${bonus} bonus points`;
+  const issuerHtml=`<h1>${card.name}</h1><p>Earn ${reward} after you spend $${spend} within the first ${period}.</p>`;
+  const raw=await check(card,issuerHtml);
+  const row=addFieldDiagnostics(raw,card,normalize);
+  feeReviewRows.push(row);
+  assert.equal(row.status,'needs_review',card.name);
+  assert.equal(row.detectedOffer.confidence,'review',card.name);
+  assert.equal(row.detectedOffer.changed,false,card.name);
+  assert.equal(row.fieldVerification.queue,'fee_evidence_missing',card.name);
+  for(const field of ['bonus','spend','spendPeriod']) assert.equal(row.fieldVerification.fields[field].status,'match',card.name);
+  assert.deepEqual(row.fieldVerification.fields.af,{status:'missing',expected:fee,observed:null},card.name);
+  const confirmed=addFieldDiagnostics(await check(card,issuerHtml+`<p>$${fee} annual fee.</p>`),card,normalize);
+  assert.equal(confirmed.status,'verified',card.name);
+  assert.deepEqual(confirmed.fieldVerification.fields.af,{status:'match',expected:fee,observed:fee},card.name);
+}
+assert.equal(summarizeFieldDiagnostics(feeReviewRows).countsByQueue.fee_evidence_missing,9);
+
+const firstYearDiagnostic=addFieldDiagnostics(unitedMissingFees,unitedExplorer,normalize).fieldVerification;
+assert.deepEqual(firstYearDiagnostic.fields.firstYearAnnualFee,{status:'missing',expected:0,observed:null});
+const baseFeeReview=feeReviewRows[0];
+const baseFeeCard=catalogCards.find(c=>c.id===baseFeeReview.id);
+const diagnose=(result,card=baseFeeCard)=>addFieldDiagnostics(result,card,normalize).fieldVerification;
+assert.equal(diagnose({...baseFeeReview,source:'shared-issuer-page'}).queue,'other_review');
+assert.equal(diagnose({...baseFeeReview,missingTerms:['extra certificate']}).queue,'additional_terms_review');
+assert.equal(diagnose(baseFeeReview,{...baseFeeCard,offerRequirementType:'split'}).queue,'additional_terms_review');
+assert.equal(diagnose({...baseFeeReview,issues:['The recorded welcome offer has expired.']}).queue,'other_review');
+assert.equal(diagnose({status:'blocked_by_issuer',httpStatus:403}).queue,'source_unavailable');
+assert.equal(diagnose({...baseFeeReview,detectedOffer:{}}).queue,'other_review');
+const feeDifference=diagnose({...baseFeeReview,detectedOffer:{...baseFeeReview.detectedOffer,af:0,changed:true}});
+assert.equal(feeDifference.queue,'possible_change');
+assert.deepEqual(feeDifference.fields.af,{status:'differs',expected:95,observed:0});
+const matchingZeroFee=diagnose({...baseFeeReview,detectedOffer:{...baseFeeReview.detectedOffer,af:0}},{...baseFeeCard,af:0});
+assert.deepEqual(matchingZeroFee.fields.af,{status:'match',expected:0,observed:0});
+const changedPeriod=diagnose({...baseFeeReview,detectedOffer:{...baseFeeReview.detectedOffer,spendPeriod:'6 months',changed:true}});
+assert.equal(changedPeriod.queue,'possible_change');
+assert.equal(changedPeriod.fields.spendPeriod.status,'differs');
+const normalizedPeriod=diagnose({...baseFeeReview,detectedOffer:{...baseFeeReview.detectedOffer,spendPeriod:'90 days'}});
+assert.equal(normalizedPeriod.fields.spendPeriod.status,'match');
 
 const htmlFixture=renderHilton(sections);
 for(const card of hiltonCards){

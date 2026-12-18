@@ -232,7 +232,7 @@ const expectedAirlineBonuses=new Map([
   [8011,['united',480,580]], [8018,['aeroplan',600,750]],
   [8019,['avios',750,900]], [8020,['avios',750,900]], [8021,['avios',750,900]],
   [8206,['aadvantage',1040,1160]], [8207,['aadvantage',1040,1160]],
-  [8208,['aadvantage',780,870]], [8406,['atmos',875,1050]], [8407,['atmos',875,1050]],
+  [8208,['aadvantage',780,870]], [8406,['atmos',875,1050]], [8407,['atmos',1000,1200]],
   [8408,['flying blue',450,575]],
 ]);
 const airlineBonuses=context.reviewedCatalog.filter(card=>card.tags.includes('airline')&&card.bonus>0);
@@ -426,17 +426,8 @@ context.Date=class extends Date {
 };
 context.fetch=async()=>({ok:true,json:async()=>spotlightCatalog});
 await run('loadCatalog()');
-assert.match(run('home()'), /Most Popular Right Now/);
-assert.match(run('popularCardHTML()'), /Editorial pick based on recent coverage/);
-assert.match(run('popularCardHTML()'), /Fixture Purchase required[\s\S]*\$200 cash back/);
-assert.match(run('popularCardHTML()'), /href="https:\/\/example\.org\/review"/);
-
-run("data.catalogLoadStatus='fallback'");
-assert.equal(run('popularCardHTML()'),'','Fallback data cannot power a current editorial pick');
-run("data.catalogLoadStatus='live';data.offers.find(card=>card.id===popularCardPick.cardId).verified=false");
-assert.equal(run('popularCardHTML()'),'','Unverified offers are hidden from the spotlight');
-run("data.offers.find(card=>card.id===popularCardPick.cardId).verified=true");
-spotlightDate=new Date(`${spotlight.showThrough}T12:00:00`);
-assert.match(run('popularCardHTML()'), /Most Popular Right Now/);
-spotlightDate.setDate(spotlightDate.getDate()+1);
-assert.equal(run('popularCardHTML()'),'','The spotlight expires after the last review date');
+assert.equal(run('data.catalogLoadStatus'),'live');
+assert.doesNotMatch(run('home()'), /Most Popular Right Now|Editorial pick|https:\/\/example\.org\/review/);
+assert.match(run('home()'), /Earn more cash back/);
+assert.match(run('home()'), /Browse cards/);
+console.log('Homepage ignores legacy spotlight metadata and retains card discovery controls.');

@@ -159,8 +159,9 @@ assert.equal(saved().benefits[3].cap,5000);
 assert.equal(run('activeCompanionBenefits().length'),0);
 
 const logCredit=(mode,amount,date='2026-12-06',period='2026-10-01')=>{
-  creditFields({creditLogMode3:mode,creditLogAmount3:amount,creditLogDate3:date,creditLogNote3:'Test entry'});
-  run(`saveCreditLog(3,${JSON.stringify(period)})`);
+  run(`saveCreditLog(3,${JSON.stringify(period)},{elements:${JSON.stringify({
+    mode:{value:mode},amount:{value:amount},date:{value:date},note:{value:'Test entry'}
+  })}})`);
 };
 logCredit('use','5.43','2026-12-04');
 assert.match(run('benefits()'),/Balance unconfirmed/,'Partial logging does not establish an unknown baseline');
@@ -197,7 +198,8 @@ assert.match(run('benefits()'),/\$0 left/);
 
 now=new NativeDate(2027,0,1,0,1).getTime();
 assert.match(run('benefits()'),/Balance unconfirmed/,'A new quarter starts with an unchecked balance');
-assert.doesNotMatch(run('benefits()'),/\$0 left/);
+assert.doesNotMatch(run('creditPeriodRow(data.benefits[3],3,creditOpenPeriods(data.benefits[3],creditToday())[0])'),/\$0 left/);
+assert.match(run('creditHistory(data.benefits[3],3)'),/\$0 left/,'Past history still shows its own final balance');
 assert.match(run('benefits()'),/History \(4\)/);
 logCredit('balance','50','2027-01-01','2027-01-01');
 assert.match(run('benefits()'),/\$50 left/);
@@ -209,3 +211,35 @@ persisted=JSON.stringify(otherTab);
 logCredit('use','6','2027-01-01','2027-01-01');
 assert.deepEqual(saved().benefits,otherTab.benefits,'A stale tab must preserve newer entries');
 assert.match(run('benefits()'),/\$45 left/,'A stale tab shows current activity before retry');
+
+const januaryEntries=saved().benefits[3].entries.slice(4);
+run('focusCreditHistory=()=>{}');
+const fullEntryPosition=3;
+const beforeCancel=saved().benefits;
+confirmRemoval=false;
+run(`undoCreditEntry(3,${fullEntryPosition})`);
+assert.deepEqual(saved().benefits,beforeCancel,'Cancel keeps every history entry');
+confirmRemoval=true;
+failStorage=true;
+run(`undoCreditEntry(3,${fullEntryPosition})`);
+assert.deepEqual(saved().benefits,beforeCancel,'A failed storage write keeps every history entry');
+assert.match(run('creditHistory(data.benefits[3],3)'),/Marked fully used/);
+failStorage=false;
+run(`undoCreditEntry(3,${fullEntryPosition})`);
+assert.match(run('creditHistory(data.benefits[3],3)'),/\$34\.55 left/);
+assert.deepEqual(saved().benefits[3].entries.slice(3),januaryEntries,'Undo does not alter the January entries');
+assert.deepEqual(saved().benefits.slice(0,3),beforeCancel.slice(0,3),'Other benefits remain intact');
+app=boot();
+assert.match(run('creditHistory(data.benefits[3],3)'),/\$34\.55 left/,'Undo persists across reload');
+const edit=(position,{date,period,amount})=>{
+  run(`saveCreditEntryEdit(3,${position},{elements:${JSON.stringify({
+    mode:{value:'use'},amount:{value:amount},date:{value:date},note:{value:'Corrected'},period:{value:period}
+  })}})`);
+};
+run('focusCreditHistory=()=>{}');
+edit(2,{date:'2027-01-01',period:'2027-01-01',amount:'7.50'});
+assert.match(run('creditHistory(data.benefits[3],3)'),/\$44\.57 left/);
+assert.equal(saved().benefits[3].entries.at(-1).period,'2027-01-01');
+assert.deepEqual(saved().benefits[3].entries.slice(2,4),januaryEntries);
+assert.match(run('creditHistory(data.benefits[3],3)'),/\$37\.50 left/,'A moved entry follows existing activity on the destination date');
+console.log('Recurring correction checks passed: canceled and failed undo, recovery of prior-period balance, date correction, persistence, and unrelated activity preservation.');
