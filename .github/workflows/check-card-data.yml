@@ -63,6 +63,21 @@ jobs:
             echo 'available=true' >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Prepare updater diagnostics when no candidate report was produced
+        if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
+        shell: bash
+        run: |
+          if [[ ! -s "$OFFER_REPORT_DIR/offer-report.json" || -s "$OFFER_REPORT_DIR/auto-update-report.json" ]]; then
+            exit 0
+          fi
+          updater="$PWD/scripts/auto-update-offers.mjs"
+          work_dir=$(mktemp -d)
+          trap 'rm -rf -- "$work_dir"' EXIT
+          cp cards.json "$work_dir/cards.json"
+          cd "$work_dir"
+          node "$updater" cards.json "$OFFER_REPORT_DIR/offer-report.json"
+          cp auto-update-report.json "$OFFER_REPORT_DIR/auto-update-report.json"
+
       - name: Upload monitoring reports
         if: ${{ !cancelled() && env.OFFER_REPORT_DIR != '' }}
         uses: actions/upload-artifact@v7
@@ -83,73 +98,58 @@ jobs:
 
       - name: Create or update review notification issue
         if: ${{ !cancelled() }}
-        uses: actions/github-script@v7
         env:
           MONITOR_STATUS: ${{ job.status }}
+        uses: actions/github-script@v7
         with:
           script: |
-            const fs = require('fs');
-            const path = require('path');
-            const reports = process.env.OFFER_REPORT_DIR;
-            const failedChecks = process.env.MONITOR_STATUS === 'failure';
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const { pathToFileURL } = require('node:url');
+            const { buildOwnerReview, renderOwnerReview } = await import(
+              pathToFileURL(path.resolve('scripts/offer-owner-review.mjs')).href
+            );
+            let monitorFailed = process.env.MONITOR_STATUS === 'failure';
+            const reportDir = process.env.OFFER_REPORT_DIR;
+            const readJSON = file => JSON.parse(fs.readFileSync(file, 'utf8'));
+            let review;
+            try {
+              review = buildOwnerReview(readJSON('cards.json'),
+                readJSON(path.join(reportDir, 'offer-report.json')),
+                readJSON(path.join(reportDir, 'auto-update-report.json')));
+            } catch (error) {
+              core.setFailed(`Owner review diagnostics unavailable: ${error.message}`);
+              monitorFailed = true;
+            }
+            const warning = monitorFailed ? 'One or more monitoring checks failed. Review the workflow run for diagnostics.' : '';
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '\n## Cardimize owner review\n\n' +
+              [warning, review ? renderOwnerReview(review, {summary: true}) : ''].filter(Boolean).join('\n\n') + '\n');
+
             const title = '[CardPilot] Offer review needed';
-            let offer = {};
-            let auto = {};
-            try { offer = JSON.parse(fs.readFileSync(path.join(reports, 'offer-report.json'), 'utf8')); } catch {}
-            try { auto = JSON.parse(fs.readFileSync(path.join(reports, 'auto-update-report.json'), 'utf8')); } catch {}
-
-            const needsReview = Number(offer?.counts?.needs_review || 0);
-            const blocked = Number(offer?.counts?.blocked_by_issuer || 0);
-            const broken = Number(offer?.counts?.broken || 0);
-            const human = Number(auto?.needsHumanReview || 0);
-            const shouldNotify = failedChecks || needsReview > 0 || blocked > 0 || broken > 0 || human > 0;
-
-            const owner = context.repo.owner;
-            const repo = context.repo.repo;
-            const { data: issues } = await github.rest.issues.listForRepo({
+            const { owner, repo } = context.repo;
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
               owner, repo, state: 'open', per_page: 100
             });
-            const existing = issues.find(i => i.title === title && !i.pull_request);
+            const existing = issues.find(issue => issue.title === title && !issue.pull_request);
 
-            if (shouldNotify) {
-              const reviewItems = Array.isArray(offer.results)
-                ? offer.results.filter(r => ['needs_review','broken'].includes(r.status)).slice(0,20)
-                : [];
-              const lines = reviewItems.map(r => {
-                const issues = Array.isArray(r.issues) ? r.issues : [];
-                const detail = [r.fieldVerification?.summary, ...issues].filter(Boolean).join('; ');
-                return `- **${r.issuer || ''} — ${r.name || ''}**: ${r.status}${detail ? ` — ${detail}` : ''}`;
-              });
+            if (monitorFailed || review?.actionableCount) {
+              const repoUrl = `${context.serverUrl}/${owner}/${repo}`;
               const body = [
-                `@${owner} CardPilot found items that need attention.`,
+                warning,
+                review ? renderOwnerReview(review) : '',
                 '',
-                `- Workflow step failed: ${failedChecks ? 'yes' : 'no'}`,
-                `- Needs review: ${needsReview}`,
-                `- Updater rows needing human review: ${human}`,
-                `- Possible offer changes: ${Number(offer?.fieldSummary?.countsByQueue?.possible_change || 0)}`,
-                `- Matching bonus terms, missing fee evidence: ${Number(offer?.fieldSummary?.countsByQueue?.fee_evidence_missing || 0)}`,
-                `- Broken sources: ${broken}`,
-                `- Blocked by issuer: ${blocked}`,
-                '',
-                '### Items needing review',
-                ...(lines.length ? lines : ['- See the latest CardPilot Card Data Check workflow summary.']),
-                '',
-                `Last workflow: ${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`
+                `[Workflow summaries](${repoUrl}/actions/workflows/check-card-data.yml)`,
+                'Field-level diagnostics are in the run’s offer-monitoring-reports artifact.'
               ].join('\n');
-
-              if (existing) {
-                await github.rest.issues.update({ owner, repo, issue_number: existing.number, body });
+              if (!existing) {
+                await github.rest.issues.create({owner, repo, title, body: `@${owner}\n\n${body}`});
+              } else if (existing.body?.replace(`@${owner}\n\n`, '') !== body) {
+                await github.rest.issues.update({owner, repo, issue_number: existing.number, body});
                 await github.rest.issues.createComment({
                   owner, repo, issue_number: existing.number,
-                  body: `Updated by workflow run ${context.runNumber}.`
+                  body: `@${owner} The actionable offer review list changed in workflow run ${context.runNumber}.`
                 });
-              } else {
-                await github.rest.issues.create({ owner, repo, title, body });
               }
             } else if (existing) {
-              await github.rest.issues.createComment({
-                owner, repo, issue_number: existing.number,
-                body: 'Latest automated check is clear. Closing this review issue.'
-              });
-              await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed' });
+              await github.rest.issues.update({owner, repo, issue_number: existing.number, state: 'closed'});
             }
