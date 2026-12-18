@@ -56,6 +56,7 @@ jobs:
         run: node scripts/check-offers.mjs cards.json offer-report.json
 
       - name: Apply only high-confidence offer changes
+        id: offer_update
         if: always()
         run: node scripts/auto-update-offers.mjs cards.json offer-report.json
 
@@ -79,7 +80,7 @@ jobs:
           echo '' >> "$GITHUB_STEP_SUMMARY"
           echo '## CardPilot automatic offer update' >> "$GITHUB_STEP_SUMMARY"
           if [ -f auto-update-report.json ]; then
-            node -e "const r=require('./auto-update-report.json'); console.log('- Auto-updated: '+(r.autoUpdated||0)+'\n- Needs human review: '+(r.needsHumanReview||0))" >> "$GITHUB_STEP_SUMMARY"
+            node -e "const r=require('./auto-update-report.json'); console.log('- Auto-updated: '+(r.autoUpdated||0)+'\n- Raw updater review rows: '+(r.needsHumanReview||0))" >> "$GITHUB_STEP_SUMMARY"
           else
             echo '- No auto-update report was produced.' >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -90,66 +91,51 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const fs = require('fs');
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const { execFileSync, spawnSync } = require('node:child_process');
+            const { pathToFileURL } = require('node:url');
+            const { buildOwnerReview, renderOwnerReview } = await import(
+              pathToFileURL(path.resolve('scripts/offer-owner-review.mjs')).href
+            );
+            const offer = JSON.parse(fs.readFileSync('offer-report.json', 'utf8'));
+            const auto = JSON.parse(fs.readFileSync('auto-update-report.json', 'utf8'));
+            const originalCatalog = JSON.parse(execFileSync('git', ['show', 'HEAD:cards.json'], {encoding: 'utf8'}));
+            const reportChanged = spawnSync('git', ['diff', '--quiet', 'HEAD', '--', 'offer-report.json']).status === 1;
+            if (!reportChanged || '${{ steps.offer_update.outcome }}' !== 'success' ||
+                ('${{ steps.offers.outcome }}' !== 'success' && !offer.counts?.broken)) {
+              throw new Error('The current run did not produce both offer reports.');
+            }
+            const review = buildOwnerReview(originalCatalog, offer, auto);
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '\n## Cardimize owner review\n\n' +
+              renderOwnerReview(review, {summary: true}) + '\n');
+
             const title = '[CardPilot] Offer review needed';
-            let offer = {};
-            let auto = {};
-            try { offer = JSON.parse(fs.readFileSync('offer-report.json','utf8')); } catch {}
-            try { auto = JSON.parse(fs.readFileSync('auto-update-report.json','utf8')); } catch {}
-
-            const needsReview = Number(offer?.counts?.needs_review || 0);
-            const blocked = Number(offer?.counts?.blocked_by_issuer || 0);
-            const broken = Number(offer?.counts?.broken || 0);
-            const human = Number(auto?.needsHumanReview || 0);
-            const shouldNotify = needsReview > 0 || broken > 0 || human > 0;
-
-            const owner = context.repo.owner;
-            const repo = context.repo.repo;
-            const { data: issues } = await github.rest.issues.listForRepo({
+            const { owner, repo } = context.repo;
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
               owner, repo, state: 'open', per_page: 100
             });
-            const existing = issues.find(i => i.title === title && !i.pull_request);
+            const existing = issues.find(issue => issue.title === title && !issue.pull_request);
 
-            if (shouldNotify) {
-              const reviewItems = Array.isArray(offer.results)
-                ? offer.results.filter(r => ['needs_review','broken'].includes(r.status)).slice(0,20)
-                : [];
-              const lines = reviewItems.map(r => {
-                const issues = Array.isArray(r.issues) ? r.issues : [];
-                const detail = [r.fieldVerification?.summary, ...issues].filter(Boolean).join('; ');
-                return `- **${r.issuer || ''} — ${r.name || ''}**: ${r.status}${detail ? ` — ${detail}` : ''}`;
-              });
+            if (review.actionableCount) {
+              const repoUrl = `${context.serverUrl}/${owner}/${repo}`;
               const body = [
-                `@${owner} CardPilot found items that need attention.`,
+                renderOwnerReview(review),
                 '',
-                `- Needs review: ${needsReview}`,
-                `- Updater rows needing human review: ${human}`,
-                `- Possible offer changes: ${Number(offer?.fieldSummary?.countsByQueue?.possible_change || 0)}`,
-                `- Matching bonus terms, missing fee evidence: ${Number(offer?.fieldSummary?.countsByQueue?.fee_evidence_missing || 0)}`,
-                `- Broken sources: ${broken}`,
-                `- Blocked by issuer: ${blocked}`,
-                '',
-                '### Items needing review',
-                ...(lines.length ? lines : ['- See the latest CardPilot Card Data Check workflow summary.']),
-                '',
-                `Last workflow: ${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`
+                `[Workflow summaries](${repoUrl}/actions/workflows/check-card-data.yml)`,
+                `[Field-level diagnostics](${repoUrl}/blob/main/offer-report.json)`
               ].join('\n');
-
-              if (existing) {
-                await github.rest.issues.update({ owner, repo, issue_number: existing.number, body });
+              if (!existing) {
+                await github.rest.issues.create({owner, repo, title, body: `@${owner}\n\n${body}`});
+              } else if (existing.body?.replace(`@${owner}\n\n`, '') !== body) {
+                await github.rest.issues.update({owner, repo, issue_number: existing.number, body});
                 await github.rest.issues.createComment({
                   owner, repo, issue_number: existing.number,
-                  body: `Updated by workflow run ${context.runNumber}.`
+                  body: `@${owner} The actionable offer review list changed in workflow run ${context.runNumber}.`
                 });
-              } else {
-                await github.rest.issues.create({ owner, repo, title, body });
               }
             } else if (existing) {
-              await github.rest.issues.createComment({
-                owner, repo, issue_number: existing.number,
-                body: 'Latest automated check is clear. Closing this review issue.'
-              });
-              await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed' });
+              await github.rest.issues.update({owner, repo, issue_number: existing.number, state: 'closed'});
             }
 
       - name: Commit safe catalog and monitoring changes
