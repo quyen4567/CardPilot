@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-17T18:59:39.272Z",
+  "checkedAt": "2026-12-18T18:52:28.436Z",
   "autoUpdated": 0,
-  "needsHumanReview": 100,
+  "needsHumanReview": 99,
   "updates": [],
   "reviews": [
     {
@@ -247,19 +247,52 @@
       "id": 8005,
       "issuer": "Chase",
       "name": "Southwest Rapid Rewards Plus",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Detected change did not meet strict auto-update rules",
+      "detectedOffer": {
+        "confidence": "review",
+        "changed": true,
+        "bonus": 50000,
+        "spend": 1000,
+        "spendPeriod": "3 months",
+        "af": null,
+        "firstYearAnnualFee": null,
+        "snippet": "Earn 50,000 bonus points * 2X points on Southwest Airlines purchases and on the first $5,000 in combined purchases at gas stations and grocery stores per year * 1X points on all other purchases * NEW CARDMEMBER OFFER Earn 50,000 bonus points after you spend $1,000 on purchases in the first 3 months from account opening",
+        "reason": "Offer pattern requires review"
+      }
     },
     {
       "id": 8006,
       "issuer": "Chase",
       "name": "Southwest Rapid Rewards Premier",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Detected change did not meet strict auto-update rules",
+      "detectedOffer": {
+        "confidence": "review",
+        "changed": true,
+        "bonus": 55000,
+        "spend": 1500,
+        "spendPeriod": "3 months",
+        "af": null,
+        "firstYearAnnualFee": null,
+        "snippet": "Earn 55,000 bonus points * 3X points on Southwest Airlines purchases * 2X points on the first $8,000 in combined purchases at grocery stores and restaurants per year * NEW CARDMEMBER OFFER Earn 55,000 bonus points after you spend $1,500 on purchases in the first 3 months from account opening",
+        "reason": "Offer pattern requires review"
+      }
     },
     {
       "id": 8007,
       "issuer": "Chase",
       "name": "Southwest Rapid Rewards Priority",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Detected change did not meet strict auto-update rules",
+      "detectedOffer": {
+        "confidence": "review",
+        "changed": true,
+        "bonus": 60000,
+        "spend": 2000,
+        "spendPeriod": "3 months",
+        "af": null,
+        "firstYearAnnualFee": null,
+        "snippet": "Earn 60,000 bonus points * 4X points on Southwest Airlines purchases * 2X points at gas stations and restaurants * NEW CARDMEMBER OFFER Earn 60,000 bonus points after you spend $2,000 on purchases in the first 3 months from account opening * AT A GLANCE First checked bag free",
+        "reason": "Offer pattern requires review"
+      }
     },
     {
       "id": 8008,
@@ -283,7 +316,18 @@
       "id": 8012,
       "issuer": "Chase",
       "name": "World of Hyatt",
-      "reason": "Offer terms could not be independently extracted with high confidence."
+      "reason": "Detected change did not meet strict auto-update rules",
+      "detectedOffer": {
+        "confidence": "review",
+        "changed": true,
+        "bonus": 30000,
+        "spend": 3000,
+        "spendPeriod": "3 months",
+        "af": null,
+        "firstYearAnnualFee": null,
+        "snippet": "30,000 Bonus Points After You Spend $3,000 On Purchases In The First 3 Months From Account Opening: The credit card is not available to either (i) current Cardmembers of this credit card, or (ii) previous Card members of this credit card who received a new Card member bonus ",
+        "reason": "Offer pattern requires review"
+      }
     },
     {
       "id": 8013,
@@ -502,12 +546,6 @@
       "id": 8408,
       "issuer": "Bank of America",
       "name": "Air France KLM Visa Signature",
-      "reason": "Offer terms could not be independently extracted with high confidence."
-    },
-    {
-      "id": 8502,
-      "issuer": "Wells Fargo",
-      "name": "Autograph Journey",
       "reason": "Offer terms could not be independently extracted with high confidence."
     },
     {
