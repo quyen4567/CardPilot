@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026-12-18.1",
-  "generatedAt": "2026-12-18T18:52:48.083Z",
+  "catalogVersion": "2026-12-18.2",
+  "generatedAt": "2026-12-18T22:06:00.000Z",
   "popularCard": {
     "cardId": 8202,
     "reviewedDate": "2026-12-06",
@@ -2796,16 +2796,16 @@
       "issuer": "Chase",
       "name": "World of Hyatt",
       "type": "Personal",
-      "bonus": 4,
-      "unit": "Category 1–4 Hyatt Free Night Awards",
+      "bonus": 30000,
+      "unit": "Hyatt points",
       "hist": 65000,
-      "spend": 5000,
+      "spend": 3000,
       "af": 95,
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-12-16",
-      "offerNote": "Public offer checked 2026-12-16. Chase confirmed four Category 1–4 Free Night Awards after $5,000 in three months. Confirm eligibility and terms when applying.",
+      "verifiedDate": "2026-12-18",
+      "offerNote": "Official Chase public offer reviewed 2026-12-18: 30,000 bonus Hyatt points after $3,000 in purchases within 3 months. Cardmembers can also earn 2X total points on purchases that normally earn 1X, on up to $15,000 in purchases during the first 6 months; Chase markets this as up to 30,000 additional total points. Because half of those 30,000 points are ordinary base earning, Cardimize does not treat the second component as a guaranteed 30,000-point incremental welcome bonus. $95 annual fee.",
       "tags": [
         "hotel",
         "hyatt"
@@ -2818,35 +2818,56 @@
       "histSourceUrl": "https://upgradedpoints.com/credit-cards/reviews/chase-hyatt-credit-card/welcome-offer-history/",
       "histAlternativeNote": "The card has also offered 5 Category 1-4 free-night awards; certificate offers are not directly comparable to points-only offers.",
       "previousOfferSnapshot": {
-        "bonus": 30000,
-        "spend": 3000,
+        "bonus": 4,
+        "unit": "Category 1–4 Hyatt Free Night Awards",
+        "spend": 5000,
         "spendPeriod": "3 months",
         "af": 95,
-        "unit": "Hyatt points",
+        "firstYearAnnualFee": 95,
         "verified": true,
-        "verifiedDate": "2026-10-13",
-        "offerNote": "30,000 bonus points after $3,000 in 3 months. Additional first-six-month 2X earning on up to $15,000 is separate from the fixed bonus; advertised up to 60,000 includes base earning.",
-        "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
+        "verifiedDate": "2026-12-17",
+        "offerNote": "Public offer: four Category 1–4 Hyatt Free Night Awards after $5,000 in purchases within 3 months; $95 annual fee.",
+        "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
+        "bonusIsCertificate": true,
+        "welcomeFreeNights": {
+          "type": "hyattCat1to4",
+          "count": 4
+        }
       },
       "spendPeriod": "3 months",
       "issuerUrl": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
-      "issuerUrlVerified": "2026-12-16",
+      "issuerUrlVerified": "2026-12-18",
       "offerSourceUrl": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
-      "offerSourceCheckedDate": "2026-12-16",
+      "offerSourceCheckedDate": "2026-12-18",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
-      "monitorExpected": [],
-      "monitoringStatus": "manual-review-required",
-      "offerReviewDate": "2026-12-16",
+      "monitorExpected": [
+        "30000",
+        "3000",
+        "3 months",
+        "2X",
+        "15000",
+        "6 months",
+        "95"
+      ],
+      "monitoringStatus": "source-configured",
+      "offerReviewDate": "2026-12-18",
       "confidence": "official-public-source",
       "histComparable": false,
-      "offerRequirementType": "certificate",
-      "bonusIsCertificate": true,
-      "welcomeFreeNights": {
-        "type": "hyattCat1to4",
-        "count": 4,
-        "checkedDate": "2026-12-16"
-      }
+      "offerRequirementType": "points",
+      "bonusIsCertificate": false,
+      "welcomeFreeNights": null,
+      "firstYearAnnualFee": 95,
+      "promotionalEarning": {
+        "advertisedAdditionalPoints": 30000,
+        "incrementalBonusPointsAtCap": 15000,
+        "qualifyingSpendCap": 15000,
+        "period": "6 months",
+        "mechanism": "2X total points on purchases that normally earn 1X",
+        "valuationTreatment": "Do not count the advertised 30,000 as a full incremental welcome bonus; only 15,000 points are incremental at the cap because 15,000 points are normal base earning."
+      },
+      "lastReviewAttemptDate": "2026-12-18",
+      "lastSuccessfulCheck": "2026-12-18"
     },
     {
       "id": 8013,
