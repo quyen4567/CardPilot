@@ -37,6 +37,13 @@ for(const card of catalog.cards||[]){
   const r=byId.get(String(card.id));
   if(!r||!card.issuerUrl){reviews.push({id:card.id,issuer:card.issuer,name:card.name,reason:'Issuer monitoring source is missing; offer needs source review.'});continue;}
   const d=r.detectedOffer;
+  if(card.offerMonitoring?.strategy==='fixed-disclosure' || card.offerMonitoring?.allowAutomaticUpdate===false){
+    if(r.status!=='verified' || r.url!==card.offerSourceUrl || r.finalUrl!==r.url ||
+       r.source!=='fixed-disclosure' || d?.confidence!=='high' || d.changed!==false ||
+       ['bonus','unit','spend','spendPeriod','af'].some(k=>d[k]!==card[k]))
+      reviews.push({id:card.id,issuer:card.issuer,name:card.name,reason:r.issues?.join('; ')||'Fixed disclosure requires review.',detectedOffer:d});
+    continue;
+  }
   if([card.issuerUrl,r.finalUrl].some(url=>sharedSources.has(sourceKey(url)))){
     reviews.push({id:card.id,issuer:card.issuer,name:card.name,
       reason:'Shared issuer page requires manual offer review.',detectedOffer:d});
