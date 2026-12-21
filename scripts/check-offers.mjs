@@ -1,9 +1,11 @@
+import {monitorDisclosure} from './amex-disclosure.mjs';
 import {offerDataQuality} from './offer-quality.mjs';
 import fs from 'fs';
 import {pathToFileURL} from 'node:url';
 import {addFieldDiagnostics,summarizeFieldDiagnostics} from './offer-field-report.mjs';
 import {isHiltonComparison,sharedOfferSources,sourceKey} from './offer-source.mjs';
 
+export {fetchCard};
 const now = new Date();
 let sharedSources=sharedOfferSources([]);
 let renderedSource;
@@ -148,6 +150,13 @@ function extractOffer(text,c,hilton=false){
 
 async function fetchCard(c){
   const localIssues=localQuality(c);
+  if(c.offerMonitoring?.strategy==='fixed-disclosure'){
+    const render=process.env.CARDPILOT_RENDERED_FALLBACK==='1' ? async (product,url)=>{
+      renderedSource||=await import('./read-rendered-offer.mjs');
+      return renderedSource.readLinkedDisclosure(product,url);
+    } : undefined;
+    return monitorDisclosure(c,localIssues.filter(x=>!/^Verification is /.test(x)),htmlToText,undefined,render);
+  }
   if(!c.issuerUrl){
     return {id:c.id,issuer:c.issuer,name:c.name,status:localIssues.length?'needs_review':'unmonitored',source:'catalog-only',issues:localIssues,checkedAt:now.toISOString()};
   }
