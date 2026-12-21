@@ -232,8 +232,8 @@ const expectedAirlineBonuses=new Map([
   [7008,['southwest',1000,1120]], [7009,['southwest',750,840]],
   [7010,['united',1080,1305]], [7011,['united',1080,1305]],
   [7301,['aadvantage',975,1088]], [7404,['atmos',1125,1350]],
-  [8005,['southwest',1000,1120]], [8006,['southwest',1063,1190]],
-  [8007,['southwest',1125,1260]], [8008,['united',840,1015]],
+  [8005,['southwest',625,700]], [8006,['southwest',688,770]],
+  [8007,['southwest',750,840]], [8008,['united',840,1015]],
   [8009,['united',960,1160]], [8010,['united',1080,1305]],
   [8011,['united',480,580]], [8018,['aeroplan',600,750]],
   [8019,['avios',750,900]], [8020,['avios',750,900]], [8021,['avios',750,900]],
@@ -309,7 +309,7 @@ run(`data.profile={cardPath:'either',interests:['hist'],subInterests:{},relation
   subSpendPref:'10000plus',ownedCardMode:'include',simpleGoal:'bonus',refineRank:'overall'}`);
 assert.equal(run(`refinementCandidates().filter(({offer})=>offer.tags.includes('airline')).length`),23);
 assert.equal(run('bonusEstimateBasis()'),'low','Use the conservative endpoint by default');
-assert.equal(run(`refinementCandidates().find(({offer})=>offer.tags.includes('airline')).offer.id`),8007);
+assert.equal(run(`refinementCandidates().find(({offer})=>offer.tags.includes('airline')).offer.id`),7404);
 fields.simpleBonusRank.value='estimatedBonus';
 run('data.profile.reduceMotion=true;finishSimpleSearch()');
 assert.equal(run('primaryBonusRank()'),'estimatedBonus');
@@ -318,7 +318,7 @@ assert.match(run('apply()'),/value="low" selected/);
 const getCandidateIds=()=>Array.from(run('refinementCandidates()'),({offer})=>offer.id);
 const southwestPriority=8007, unitedBusiness=7010;
 const lowValueRanks=getCandidateIds();
-assert(lowValueRanks.indexOf(southwestPriority)<lowValueRanks.indexOf(unitedBusiness));
+assert(lowValueRanks.indexOf(southwestPriority)>lowValueRanks.indexOf(unitedBusiness),'The reduced Southwest offer must rank below the higher-value United bonus');
 const previousQuerySelector=context.document.querySelector;
 let estimateBasisFocused=false;
 context.document.querySelector=selector=>selector==='#bonusEstimateBasis'
@@ -343,8 +343,8 @@ assert.equal(run('refinementCandidates()[0].offer.id'),8005);
 assert.equal(run(`refinementCandidates().filter(({offer})=>offer.tags.includes('airline')).length`),23);
 run('simpleStep=0');
 assert.match(run('apply()'),/Best welcome bonus value per dollar spent/);
-assert.match(run('apply()'),/Estimated bonus value:<\/b> \$1,000–\$1,120/);
-assert.match(run('apply()'),/Estimated bonus return:<\/b> 100\.0%–112\.0%/);
+assert.match(run('apply()'),/Estimated bonus value:<\/b> \$625–\$700/);
+assert.match(run('apply()'),/Estimated bonus return:<\/b> 62\.5%–70\.0%/);
 run("data.profile.refineRank='overall';data.profile.simpleBonusRank='cashBonus'");
 assert.equal(run(`refinementCandidates().some(({offer})=>offer.tags.includes('airline'))`),false);
 run("data.profile.simpleBonusRank='pointsBonus'");
