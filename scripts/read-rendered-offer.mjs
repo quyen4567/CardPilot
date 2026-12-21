@@ -53,3 +53,33 @@ export async function readRenderedOfferPage(url){
 export async function closeRenderedBrowser(){
   if(browserPromise){try{await (await browserPromise).close();}finally{browserPromise=undefined;pageCache.clear();}}
 }
+
+// Isolate the linked disclosure, including cookies, from all other products.
+export async function readLinkedDisclosure(product,url){
+  browserPromise ||= launchOfferBrowser();
+  const context=await (await browserPromise).newContext({serviceWorkers:'block'});
+  try {
+    const page=await context.newPage();
+    page.setDefaultTimeout(15000);
+    let expected=product;
+    await context.route('**/*',async route=>{
+      const request=route.request();
+      if(!request.isNavigationRequest()) return route.continue();
+      if(request.url()!==expected || request.redirectedFrom()) return route.abort();
+      const response=await route.fetch({maxRedirects:0,timeout:12000}).catch(()=>null);
+      if(!response) return route.abort();
+      if(response.status()>=300 && response.status()<400) return route.abort();
+      return route.fulfill({response});
+    });
+    const productResponse=await page.goto(product,{waitUntil:'domcontentloaded'});
+    if(productResponse?.status()!==200 || page.url()!==product) throw Error('Product unavailable.');
+    const links=page.locator('a[href]').filter({hasText:/offer\s*&\s*benefit terms/i});
+    await links.first().waitFor({state:'attached'});
+    const urls=await links.evaluateAll(nodes=>nodes.map(a=>a.href));
+    if(!urls.length || urls.some(link=>link!==url)) throw Error('Unconfirmed disclosure channel.');
+    expected=url;
+    const response=await page.goto(url,{referer:product,waitUntil:'domcontentloaded'});
+    if(response?.status()===200) await page.getByText(/you can earn/i).first().waitFor({state:'attached'});
+    return {status:response?.status(),url:page.url(),html:await page.content()};
+  } finally { await context.close(); }
+}
