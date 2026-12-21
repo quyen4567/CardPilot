@@ -556,6 +556,20 @@ function bonusEligibilityInfo(o){
   }else if(rule.ruleType==='no-fee-business-family-ever'){
     const family=anyCardHistory(x=>x.includes('ink business cash')||x.includes('ink business unlimited'));
     if(family.length){likely=true;warnings.push(rule.summary);}
+  }else if(rule.ruleType==='same-card-current-or-recent-bonus'){
+    const cutoff=new Date(), day=cutoff.getDate();cutoff.setDate(1);
+    cutoff.setMonth(cutoff.getMonth()-Number(rule.months||24));
+    cutoff.setDate(Math.min(day,new Date(cutoff.getFullYear(),cutoff.getMonth()+1,0).getDate()));
+    const today=creditToday(), cutoffDay=creditToday(cutoff);
+    if(currentExact.length){likely=true;warnings.push(rule.summary);}
+    else for(const c of exact){
+      if(c.bonusReceived==='no')continue;
+      const received=c.bonusReceivedDate;
+      const parsed=received?new Date(received+'T12:00:00'):null;
+      const valid=parsed&&!Number.isNaN(parsed.getTime())&&creditToday(parsed)===received&&received<=today;
+      if(c.bonusReceived==='yes'&&valid&&received>=cutoffDay){likely=true;warnings.push(rule.summary);break;}
+      if(c.bonusReceived!=='yes'||!valid){needsReview=true;warnings.push('Confirm when you received this card’s bonus: '+rule.summary);}
+    }
   }else if(rule.ruleType==='same-card-prior-or-bonus'){
     const had=exact.length>0;
     const bonus=exact.some(c=>c.bonusReceived==='yes');
@@ -651,14 +665,31 @@ function cashPromoText(o){
   if(p.cap)detail+=`<div class="small" style="margin-top:3px;color:#667085">${p.cap}</div>`;
   return `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#f0f9f3;color:#176b3a">${headline}${detail}</div>`;
 }
+function rotatingQuarter(o,today=creditToday()){
+  return (o?.rotatingCalendar||[]).find(q=>q.start<=today&&today<=q.end)||null;
+}
+function rotatingCalendarHTML(o,today=creditToday()){
+  if(!o?.rotatingCalendar?.length)return '';
+  const quarters=o.rotatingCalendar.filter(q=>q.end>=today);
+  if(!quarters.length)return '<p class="small">Quarterly categories need a fresh issuer check. Confirm the current calendar before spending.</p>';
+  return '<div class="small" style="margin-top:9px"><b>Quarterly category calendar</b>'+quarters.map(q=>{
+    const active=q.start<=today;
+    let activation=q.activationStart&&today<q.activationStart?'Activation opens '+q.activationStart+'.':'Activation required.';
+    if(q.activationClosed)activation='Activation closed; the rate applies only if you already activated.';
+    if(q.activationDeadline)activation+=today>q.activationDeadline?' Activation closed; the rate applies only if you already activated.':' Activate by '+q.activationDeadline+'.';
+    return `<p><b>${active?'Current':'Upcoming'}: ${htmlSafe(q.start)} – ${htmlSafe(q.end)}</b><br>${htmlSafe(q.category)}. ${htmlSafe(activation)}</p>`;
+  }).join('')+'<p>5% total on up to $1,500 combined bonus-category purchases per quarter, then 1%. Merchant exclusions apply.</p></div>';
+}
 function categoryCashBackRate(o){
   const promo=cashPromoInfo(o);
   if(promo)return {effective:promo.rate,kind:'promo',note:`${promo.rate}% promotional cash back in ${promo.category} for ${promo.period}`};
+  const quarter=rotatingQuarter(o);
+  if(o?.rotatingCalendar?.length&&!quarter)return null;
   const rate=Number(o?.categoryCashBackRate||0);
   if(rate>0){
     const match=Number(o?.firstYearCashBackMatchMultiplier||1);
     const effective=match>1?rate*match:rate;
-    return {effective,statedRate:rate,matchMultiplier:match,kind:match>1?'first-year-match':'category',category:o.categoryCashBackCategory||'eligible category',period:o.categoryCashBackPeriod||'under current terms',cap:o.categoryCashBackCapNote||'',categoryType:o.categoryCashBackType||'fixed',note:o.categoryCashBackNote||`${rate}% cash back in ${o.categoryCashBackCategory||'an eligible category'} under current terms`};
+    return {effective,statedRate:rate,matchMultiplier:match,kind:match>1?'first-year-match':'category',category:quarter?.category||o.categoryCashBackCategory||'eligible category',period:quarter?`${quarter.start} through ${quarter.end} • activation required`:o.categoryCashBackPeriod||'under current terms',cap:o.categoryCashBackCapNote||'',categoryType:o.categoryCashBackType||'fixed',note:o.categoryCashBackNote||`${rate}% cash back in ${o.categoryCashBackCategory||'an eligible category'} under current terms`};
   }
   return null;
 }
@@ -2748,7 +2779,7 @@ function calmOfferCard(x,rank=0,showReason=false){
   const caution=fit.cautions?.[0];
   return `<article class="calm-offer ${rank===1?'best-offer':''}">${rank?`<div class="offer-eyebrow">${rank===1?'THE FRONT-RUNNER':`ALSO IN THE RUNNING · ${rank}`}</div>`:''}<div class="issuer-label">${htmlSafe(o.issuer)} · ${htmlSafe(o.type)}</div><h3>${htmlSafe(o.name)}</h3>${!checked?'<div class="pending-label">Offer needs verification</div>':''}<div class="offer-reward">${htmlSafe(friendlyOfferLabel(o))}</div>${rank&&showsBonusEstimates()?rankedBonusEstimateHTML(o):''}${checked?offerVisualBadgesHTML(o):''}${earningPreview(o)}<div class="offer-metrics"><div><span>To earn the bonus</span><b>${htmlSafe(o.spend===0?'No minimum purchase amount':currentSpendLabel(o))}</b></div><div><span>Annual fee</span><b>${annualFeeLabel(o)}</b></div></div>${(rank||showReason)?`<p class="fit-line">${htmlSafe(reason)}</p>`:''}${caution?`<p class="essential-caution">${htmlSafe(caution)}</p>`:''}<div class="calm-card-actions">${saveCardButtonHTML(o)}<button class="btn secondary" onclick="showView('savedCardsView')">Compare saved</button></div>
   ${o.status==='closed-new'?'':issuerLinkHTML(o)}
-  <details class="calm-details"><summary>Offer details</summary><div class="detail-body">${bonusValueText(o)}${o.relationshipStatementCredits?netWelcomeBonusText(o,welcomeBonusValues(o)):''}${subReturnText(o)}${cashPromoText(o)}${categoryCashBackText(o)}${pointEarningText(o)}${catchAllCashText(o)}${personalReportingWarningHTML(o)}${perksHTML(o)}${keeperDetailsHTML(o)}${cardHotTipsHTML(o)}${lifestyleGuidanceHTML(o)}${bofaOngoingText(o)}${bonusEligibilityText(o)}${rank?five24AfterApprovalHTML(o):''}<p class="small">${htmlSafe(o.offerNote||'')}</p><p class="small">${htmlSafe(historicalOfferText(o))}</p>${cardHistoryActionsHTML(o)}<p class="small">${checked?'Checked '+htmlSafe(o.verifiedDate):'Terms need verification'} · Confirm the offer and eligibility with the issuer.</p></div></details></article>`;
+  <details class="calm-details"><summary>Offer details</summary><div class="detail-body">${bonusValueText(o)}${o.relationshipStatementCredits?netWelcomeBonusText(o,welcomeBonusValues(o)):''}${subReturnText(o)}${cashPromoText(o)}${categoryCashBackText(o)}${rotatingCalendarHTML(o)}${pointEarningText(o)}${catchAllCashText(o)}${personalReportingWarningHTML(o)}${perksHTML(o)}${keeperDetailsHTML(o)}${cardHotTipsHTML(o)}${lifestyleGuidanceHTML(o)}${bofaOngoingText(o)}${bonusEligibilityText(o)}${rank?five24AfterApprovalHTML(o):''}<p class="small">${htmlSafe(o.offerNote||'')}</p><p class="small">${htmlSafe(historicalOfferText(o))}</p>${cardHistoryActionsHTML(o)}<p class="small">${checked?'Checked '+htmlSafe(o.verifiedDate):'Terms need verification'} · Confirm the offer and eligibility with the issuer.</p></div></details></article>`;
 }
 function netBonusRankingDescription(){
   const tier=data.profile.relationships?.citi;
