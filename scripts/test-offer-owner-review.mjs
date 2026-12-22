@@ -62,4 +62,44 @@ const material = buildOwnerReview(catalog, {...offer, results: [{
 }]}, auto);
 assert.match(renderOwnerReview(material), /annual fee: catalog 95, observed 150/);
 assert.equal(material.queues.material_discrepancy.length, 1);
+
+  // One monitoring snapshot, independent of live card counts and dates.
+{
+  const cards=Array.from({length:15},(_,i)=>({...base,id:i+1,name:'Card '+i}));
+  const checkedAt=now,catalogVersion='test';
+  const results=cards.map(c=>({id:c.id,url:c.issuerUrl,checkedAt,status:'blocked_by_issuer',
+    httpStatus:403,issues:[],fieldVerification:{queue:'source_unavailable',fields:{}}}));
+  const reviews=cards.map(({id})=>({id,reason:'Issuer offer could not be reconfirmed.'}));
+  const data=[{cards,catalogVersion},{results,catalogVersion,checkedAt},{checkedAt,reviews,needsHumanReview:15}];
+  const render=(change=()=>{},summary=false)=>{
+    const input=structuredClone(data);
+    change(input[0].cards,input[1].results,input[2]);
+    const snapshot=structuredClone(input);
+    const review=buildOwnerReview(...input);
+    const output=renderOwnerReview(review,{summary});
+    assert.deepEqual(input,snapshot);
+    return output;
+  };
+  const one=render();
+  assert.match(one,/after grouping: 1\n/);
+  assert.equal(one.match(/verified 2026-12-16/g).length,15);
+  assert.equal(render(undefined,true).match(/HTTP 403/g).length,15);
+  assert.equal(render(),one);
+  for(const change of [
+    (c,r)=>r[0].httpStatus=429,
+    c=>c[0].issuer='Other',
+    (c,r)=>r[0].checkedAt='2026-12-19',
+    c=>c[0].verifiedDate='2026-10-01',
+    c=>c[0].offerExpires='2026-12-15',
+    (c,r)=>r[0].issues=['Investigate'],
+    (c,r,a)=>a.reviews[0].reason='Other evidence'
+  ]) assert.match(render(change),/after grouping: 2\n/);
+  const mixed=render((c,r)=>Object.assign(r[0],{httpStatus:200,status:'needs_review',detectedOffer:{changed:true,reason:'New bonus'}}));
+  assert.match(mixed.split('<details>')[0],/Possible material offer changes: 1/);
+  assert.match(mixed,/New bonus/);
+  assert.doesNotMatch(render((c,r)=>r.slice(1).forEach(x=>x.httpStatus=500)),/<details>/);
+  assert.doesNotMatch(render((c,r)=>r.forEach(x=>Object.assign(x,{status:'verified',httpStatus:200}))),/<details>/);
+  assert.throws(()=>render((c,r)=>r.pop()),/same catalog/);
+  assert.throws(()=>render((c,r,a)=>a.checkedAt='bad'),/same catalog/);
+}
 console.log('Owner offer review notification tests passed');
