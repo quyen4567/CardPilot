@@ -135,9 +135,37 @@ function reviewLine(queue, {card, row, updaterReview}) {
   return `${name}${status}${detail.length ? ` — ${detail.join(' · ')}` : ''}`;
 }
 
+// Presentation only. Keep all source failures actionable in the workflow.
+function accessGroups(items) {
+  const groups = new Map();
+  for (const item of items) {
+    const {card, row, updaterReview} = item;
+    const checked = Date.parse(row.checkedAt);
+    if (!card.issuer || !card.issuerUrl || row.url !== card.issuerUrl ||
+        row.status !== 'blocked_by_issuer' || ![401,403,406,429].includes(row.httpStatus) ||
+        !Number.isFinite(checked) || row.issues?.length || row.detectedOffer ||
+        row.fieldVerification?.queue !== 'source_unavailable' ||
+        Object.values(row.fieldVerification.fields ?? {}).some(f => !['missing','not_applicable'].includes(f.status)) ||
+        row.missingTerms?.length || card.reviewReason || card.reviewOpenedDate ||
+        (updaterReview && (updaterReview.detectedOffer || updaterReview.reason !== 'Issuer offer could not be reconfirmed.')) ||
+        (card.offerExpires && !(checked < dateOnly(card.offerExpires) + DAY_MS)) ||
+        [card.verifiedDate, card.offerSourceCheckedDate].some(date => {
+          const age = checked - dateOnly(date);
+          return !(age >= 0 && age <= 30 * DAY_MS);
+        })) continue;
+    const key = JSON.stringify([card.issuer, row.httpStatus, row.checkedAt]);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  }
+  return [...groups.values()].filter(group => group.length > 1);
+}
+
 export function renderOwnerReview({queues, actionableCount}, {summary = false} = {}) {
   const entries = Object.entries(queues);
+  const groups = summary ? [] : accessGroups(queues.source_failure ?? []);
+  const grouped = new Set(groups.flat());
   const lines = [`- Offers requiring owner action: ${actionableCount}`];
+  if (groups.length) lines.push(`- Review items after grouping: ${actionableCount - grouped.size + groups.length}`);
   for (const [queue, items] of entries) {
     if (summary || !['manual_current_extraction_limited', 'automatically_verified'].includes(queue)) {
       lines.push(`- ${queueLabels[queue]}: ${items.length}`);
@@ -147,7 +175,17 @@ export function renderOwnerReview({queues, actionableCount}, {summary = false} =
     if (!items.length || queue === 'automatically_verified' ||
         (!summary && queue === 'manual_current_extraction_limited')) continue;
     lines.push('', `### ${queueLabels[queue]}`, '');
-    for (const item of items) lines.push(reviewLine(queue, item));
+    for (const item of items) if (!grouped.has(item)) lines.push(reviewLine(queue, item));
+    if (queue === 'source_failure') for (const group of groups) {
+      const [{card, row}] = group;
+      lines.push('', `- **${card.issuer} — HTTP ${row.httpStatus}** · ${group.length} offers unresolved. Check issuer access on the next scheduled run. If still blocked, compare official terms manually. Verification dates unchanged.`,
+        '', '<details><summary>Individual card diagnostics</summary>', '');
+      for (const entry of group) {
+        const c = entry.card;
+        lines.push(`${reviewLine(queue, entry)} · ID ${c.id} · verified ${c.verifiedDate} · source checked ${c.offerSourceCheckedDate}`);
+      }
+      lines.push('', '</details>', '');
+    }
   }
   return lines.join('\n');
 }
