@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026-12-21.1",
-  "generatedAt": "2026-12-21T18:00:00.000Z",
+  "catalogVersion": "2026-12-24.1",
+  "generatedAt": "2026-12-24T16:52:00.000Z",
   "popularCard": {
     "cardId": 8202,
     "reviewedDate": "2026-12-06",
@@ -719,7 +719,10 @@
       },
       "monitorExpected": [],
       "offerReviewDate": "2026-12-16",
-      "offerMonitoring": { "strategy": "fixed-disclosure", "allowAutomaticUpdate": false },
+      "offerMonitoring": {
+        "strategy": "fixed-disclosure",
+        "allowAutomaticUpdate": false
+      },
       "offerSourceUrl": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/business-platinum-charge-card/45094-9-0?isGCSCardMember=true&key=tncBody&rwdFlag=rwd",
       "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "3 months",
@@ -792,7 +795,10 @@
       },
       "monitorExpected": [],
       "offerReviewDate": "2026-12-16",
-      "offerMonitoring": { "strategy": "fixed-disclosure", "allowAutomaticUpdate": false },
+      "offerMonitoring": {
+        "strategy": "fixed-disclosure",
+        "allowAutomaticUpdate": false
+      },
       "offerSourceUrl": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/businessgold-card/45094-9-0?isGCSCardMember=true&key=tncBody&rwdFlag=rwd",
       "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "3 months",
@@ -850,7 +856,10 @@
       "monitorExpected": [],
       "offerType": "public-channel-specific",
       "offerReviewDate": "2026-12-16",
-      "offerMonitoring": { "strategy": "fixed-disclosure", "allowAutomaticUpdate": false },
+      "offerMonitoring": {
+        "strategy": "fixed-disclosure",
+        "allowAutomaticUpdate": false
+      },
       "offerSourceUrl": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/bluebusinesscash-credit-card/45094-9-0?isGCSCardMember=true&key=tncBody&rwdFlag=rwd",
       "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "3 months",
@@ -913,7 +922,10 @@
       "monitorExpected": [],
       "offerType": "public-channel-specific",
       "offerReviewDate": "2026-12-16",
-      "offerMonitoring": { "strategy": "fixed-disclosure", "allowAutomaticUpdate": false },
+      "offerMonitoring": {
+        "strategy": "fixed-disclosure",
+        "allowAutomaticUpdate": false
+      },
       "offerSourceUrl": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/bluebusinessplus-credit-card/45094-9-0?isGCSCardMember=true&key=tncBody&rwdFlag=rwd",
       "offerSourceCheckedDate": "2026-12-16",
       "spendPeriod": "3 months"
@@ -953,7 +965,10 @@
       "spendPeriod": "3 months",
       "issuerUrl": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-green-card-amex/",
       "issuerUrlVerified": "2026-12-16",
-      "offerMonitoring": { "strategy": "fixed-disclosure", "allowAutomaticUpdate": false },
+      "offerMonitoring": {
+        "strategy": "fixed-disclosure",
+        "allowAutomaticUpdate": false
+      },
       "offerSourceUrl": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/business-green-rewards-charge-card/45094-9-0?isGCSCardMember=true&key=tncBody&rwdFlag=rwd",
       "offerSourceCheckedDate": "2026-12-16",
       "offerType": "public-channel-specific",
@@ -4097,15 +4112,15 @@
       "name": "Venture Rewards",
       "type": "Personal",
       "bonus": 75000,
-      "unit": "Capital One miles + travel credit",
+      "unit": "Capital One miles",
       "hist": 100000,
       "spend": 4000,
       "af": 95,
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-12-18",
-      "offerNote": "Official public channel reviewed 2026-11-16: 75,000 Capital One miles + travel credit; $4,000 qualifying purchases within 3 months; $95 ongoing annual fee. The $300 first-year restricted stays credit is separate from the miles bonus and is not unrestricted cash.",
+      "verifiedDate": "2026-12-24",
+      "offerNote": "Official public offer reviewed 2026-12-24: 75,000 Capital One miles after $4,000 in qualifying purchases within 3 months; $95 first-year and ongoing annual fee. The prior $300 first-year restricted stays credit is no longer included in this public welcome offer.",
       "tags": [
         "travel",
         "transferable",
@@ -4130,26 +4145,30 @@
       "monitoringStatus": "manual-review-required",
       "previousOfferSnapshot": {
         "bonus": 75000,
-        "spend": 4000,
-        "spendPeriod": null,
-        "af": 95,
         "unit": "Capital One miles + travel credit",
+        "spend": 4000,
+        "spendPeriod": "3 months",
+        "af": 95,
+        "firstYearAnnualFee": 95,
         "verified": true,
-        "verifiedDate": "2026-09-21",
-        "offerNote": "DoC tracks 75K + $300 Capital One Travel credit.",
-        "issuerUrl": null
+        "verifiedDate": "2026-12-18",
+        "offerNote": "Official public channel reviewed 2026-11-16: 75,000 Capital One miles + travel credit; $4,000 qualifying purchases within 3 months; $95 ongoing annual fee. The $300 first-year restricted stays credit is separate from the miles bonus and is not unrestricted cash.",
+        "issuerUrl": "https://www.capitalone.com/credit-cards/venture/",
+        "offerSourceCheckedDate": "2026-11-16"
       },
-      "offerReviewDate": "2026-11-16",
+      "offerReviewDate": "2026-12-24",
       "offerSourceUrl": "https://www.capitalone.com/credit-cards/venture/",
-      "offerSourceCheckedDate": "2026-11-16",
+      "offerSourceCheckedDate": "2026-12-24",
       "monitorExpected": [],
       "spendPeriod": "3 months",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "issuerUrl": "https://www.capitalone.com/credit-cards/venture/",
-      "issuerUrlVerified": "2026-11-16",
-      "lastSuccessfulCheck": "2026-12-18T18:52:28.436Z"
+      "issuerUrlVerified": "2026-12-24",
+      "lastSuccessfulCheck": "2026-12-24",
+      "firstYearAnnualFee": 95,
+      "lastReviewAttemptDate": "2026-12-24"
     },
     {
       "id": 8303,
