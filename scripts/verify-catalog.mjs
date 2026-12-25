@@ -1,3 +1,4 @@
+import {channelErrors} from './wyndham-offers.mjs';
 import {verifiedRecordErrors} from './offer-quality.mjs';
 import fs from 'fs';
 const p=process.argv[2]||'cards.json';
@@ -7,6 +8,7 @@ const ids=new Set();
 const errors=[];
 const warnings=[];
 for(const c of payload.cards){
+  errors.push(...channelErrors(c));
   for(const issue of verifiedRecordErrors(c)) errors.push(`Card ${c.id} ${c.name}: ${issue}`);
   if(c.id==null) errors.push('Card missing id: '+JSON.stringify(c));
   else if(ids.has(c.id)) errors.push('Duplicate id '+c.id); else ids.add(c.id);

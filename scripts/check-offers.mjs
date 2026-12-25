@@ -1,3 +1,4 @@
+import {monitorWyndham} from './wyndham-offers.mjs';
 import {monitorDisclosure} from './amex-disclosure.mjs';
 import {offerDataQuality} from './offer-quality.mjs';
 import fs from 'fs';
@@ -150,6 +151,7 @@ function extractOffer(text,c,hilton=false){
 
 async function fetchCard(c){
   const localIssues=localQuality(c);
+  if(c.id===8704)return monitorWyndham(c,localIssues.filter(x=>!/^Verification is /.test(x) && x!=='The recorded offer needs a fresh check.'),htmlToText);
   if(c.offerMonitoring?.strategy==='fixed-disclosure'){
     const render=process.env.CARDPILOT_RENDERED_FALLBACK==='1' ? async (product,url)=>{
       renderedSource||=await import('./read-rendered-offer.mjs');

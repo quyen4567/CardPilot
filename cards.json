@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026-12-24.1",
-  "generatedAt": "2026-12-24T16:52:00.000Z",
+  "catalogVersion": "2026-12-25.1",
+  "generatedAt": "2026-12-25T15:55:02.759Z",
   "popularCard": {
     "cardId": 8202,
     "reviewedDate": "2026-12-06",
@@ -5613,8 +5613,8 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-12-16",
-      "offerNote": "Official Wyndham/Barclays public offer reviewed 2026-12-16: 45,000 Wyndham Rewards points after $1,000 in qualifying purchases within 90 days, plus 45,000 additional points after $500 at Hotels by Wyndham within 180 days, for up to 90,000 points total. $0 introductory annual fee for the first year, then $95. Ranking uses the fixed first tier only unless the hotel-spend requirement is explicitly considered.",
+      "verifiedDate": "2026-12-25",
+      "offerNote": "Ranked on the first 45,000 points only. The additional hotel bonus is conditional. Barclays pricing confirms the first-year waiver despite the $95 fee footnote on the preferred offer page.",
       "tags": [
         "hotel",
         "wyndham"
@@ -5627,8 +5627,8 @@
       "histSourceUrl": "https://www.pocketfinanceclub.com/cards/wyndham-earner-plus/",
       "offerState": "verified-current",
       "issuerUrl": "https://www.wyndhamrewardscreditcard.com/earner-plus/",
-      "issuerUrlVerified": "2026-12-16",
-      "lastAttemptedSourceReview": "2026-10-13",
+      "issuerUrlVerified": "2026-12-25",
+      "lastAttemptedSourceReview": "2026-12-25",
       "monitoringStatus": "source-configured",
       "previousOfferSnapshot": {
         "bonus": 45000,
@@ -5645,9 +5645,9 @@
         "maximumCombinedBonus": 100000
       },
       "offerSourceUrl": "https://www.wyndhamrewardscreditcard.com/earner-plus/",
-      "offerSourceCheckedDate": "2026-12-16",
+      "offerSourceCheckedDate": "2026-12-25",
       "offerType": "public-current",
-      "offerVerificationMethod": "Manual review of official Wyndham/Barclays public product page",
+      "offerVerificationMethod": "Manual review of both Wyndham offer pages and their linked Barclays pricing tables and bonus terms.",
       "spendPeriod": "90 days",
       "histComparable": false,
       "monitorExpected": [
@@ -5660,14 +5660,40 @@
         "0 introductory annual fee",
         "95"
       ],
-      "offerReviewDate": "2026-12-16",
+      "offerReviewDate": "2026-12-25",
       "confidence": "official-issuer",
       "additionalBonus": 45000,
       "maximumCombinedBonus": 90000,
-      "additionalRequirement": "Spend $500 at Hotels by Wyndham in the first 180 days.",
+      "additionalRequirement": "Spend $500 on eligible Hotels by Wyndham purchases in the first 180 days.",
       "firstYearAnnualFee": 0,
-      "lastReviewAttemptDate": "2026-12-16",
-      "lastSuccessfulCheck": "2026-12-08"
+      "lastReviewAttemptDate": "2026-12-25",
+      "lastSuccessfulCheck": "2026-12-08",
+      "pricingTermsVerifiedDate": "2026-12-25",
+      "additionalSpend": 500,
+      "additionalSpendPeriod": "180 days",
+      "offerRequirementType": "split",
+      "pricingTermsUrl": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc49153",
+      "alternativeOffers": [
+        {
+          "offerId": "wyndham-plus-branddeals-100k",
+          "bonus": 45000,
+          "spend": 1000,
+          "spendPeriod": "90 days",
+          "annualFeePaymentRequiredWithinDays": 90,
+          "additionalBonus": 55000,
+          "additionalSpend": 500,
+          "additionalSpendPeriod": "180 days",
+          "additionalRequirement": "Spend $500 on eligible Hotels by Wyndham purchases in the first 180 days.",
+          "maximumCombinedBonus": 100000,
+          "firstYearAnnualFee": 95,
+          "af": 95,
+          "issuerUrl": "https://www.wyndhamrewardscreditcard.com/earner-plus-card/?referrerid=BrandDeals",
+          "pricingTermsUrl": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc49154",
+          "verifiedDate": "2026-12-25",
+          "pricingTermsVerifiedDate": "2026-12-25",
+          "includeInDefaultRanking": false
+        }
+      ]
     },
     {
       "id": 8705,
