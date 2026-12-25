@@ -1922,10 +1922,37 @@ function reviewedPartnerOffer(o){
     ||!/^\d{4}-\d{2}-\d{2}$/.test(p.verifiedDate||'')||offerDataQuality(o).needsReview)return null;
   const age=daysTo(p.verifiedDate);
   if(!Number.isFinite(age)||age>0||age< -7||p.eligibilityEquivalent!==true)return null;
-  const fields=['bonus','unit','spend','spendPeriod','af','firstYearAnnualFee','bonusCashExtra','welcomeFreeNights','bonusIsCertificate','bonusRestricted','spendQualifiedBonus'];
+  const fields=['bonus','unit','spend','spendPeriod','af','firstYearAnnualFee','bonusCashExtra','welcomeFreeNights','bonusIsCertificate','bonusRestricted','spendQualifiedBonus','additionalBonus','additionalSpend','additionalSpendPeriod','additionalRequirement'];
   if(!p.terms||!fields.every(key=>JSON.stringify(p.terms[key]??null)===JSON.stringify(o[key]??null)))return null;
   if((p.offerExpires&&daysTo(p.offerExpires)<0)||o.status==='closed-new'||isVariablePublicOffer(o))return null;
   return p;
+}
+function wyndhamComparisonHTML(o){
+  const alt=o.alternativeOffers?.[0];
+  if(o.id!==8704 || !alt || alt.includeInDefaultRanking!==false)return '';
+  const points=n=>Number(n).toLocaleString('en-US');
+  function channel(c,label){
+    const terms=safeOfferUrl(c.pricingTermsUrl);
+    const page=safeOfferUrl(c.issuerUrl);
+    if(!terms||!page)return '';
+    const net=afterFirstYearAnnualFee(c,bonusValueRange(o,c.maximumCombinedBonus));
+    const pay=c.annualFeePaymentRequiredWithinDays?' and pay the full annual fee within those same '+Number(c.annualFeePaymentRequiredWithinDays)+' days':'';
+    return `<p><b>${label} · Up to ${points(c.maximumCombinedBonus)} points</b><br>
+      ${points(c.bonus)} points when you spend ${fmt(c.spend)} in ${htmlSafe(c.spendPeriod)}${pay}.
+      Earn another ${points(c.additionalBonus)} points with ${fmt(c.additionalSpend)} in eligible Hotels by Wyndham purchases within ${htmlSafe(c.additionalSpendPeriod)}.
+      Annual fee of ${annualFeeLabel(c)}.
+      ${net?'Estimated value after the first-year fee with both bonuses is '+fmt(net.low)+'–'+fmt(net.high)+'.':''}<br>
+      <a class="text-link" href="${htmlSafe(page)}" referrerpolicy="no-referrer">View ${points(c.maximumCombinedBonus)} offer</a> ·
+      <a class="text-link" href="${htmlSafe(terms)}" referrerpolicy="no-referrer">Barclays pricing</a></p>`;
+  }
+  const delta=alt.maximumCombinedBonus-o.maximumCombinedBonus;
+  const cost=alt.firstYearAnnualFee-o.firstYearAnnualFee;
+  const current=!offerDataQuality(o).needsReview && daysTo(alt.verifiedDate)>=-30;
+  return `<p>Earn another ${points(o.additionalBonus)} points with ${fmt(o.additionalSpend)} in eligible Hotels by Wyndham purchases within ${htmlSafe(o.additionalSpendPeriod)}. Only the base bonus counts toward rankings.</p>
+    <details class="calm-details"><summary>Compare two official Wyndham offers</summary><div class="detail-body">
+    ${channel(o,current?'Cardimize preferred':'Standard offer')}${channel(alt,'Alternative')}
+    ${current&&cost>0&&delta>0?`<p>Without qualifying hotel spending, the preferred offer saves ${fmt(cost)}. With both bonuses, the alternative wins only above ${(100*cost/delta).toFixed(2)}¢ per point.</p>`:'<p>Recheck both offers with Barclays before choosing.</p>'}
+    </div></details>`;
 }
 function issuerLinkHTML(o){
   const dest=officialCardUrl(o),official=safeOfferUrl(dest?.url);
@@ -2778,7 +2805,7 @@ function calmOfferCard(x,rank=0,showReason=false){
   const reason=fit.reasons?.find(r=>!r.includes('5/24'))||(showReason?fit.label:'Matches the goals and limits in your search.');
   const caution=fit.cautions?.[0];
   return `<article class="calm-offer ${rank===1?'best-offer':''}">${rank?`<div class="offer-eyebrow">${rank===1?'THE FRONT-RUNNER':`ALSO IN THE RUNNING · ${rank}`}</div>`:''}<div class="issuer-label">${htmlSafe(o.issuer)} · ${htmlSafe(o.type)}</div><h3>${htmlSafe(o.name)}</h3>${!checked?'<div class="pending-label">Offer needs verification</div>':''}<div class="offer-reward">${htmlSafe(friendlyOfferLabel(o))}</div>${rank&&showsBonusEstimates()?rankedBonusEstimateHTML(o):''}${checked?offerVisualBadgesHTML(o):''}${earningPreview(o)}<div class="offer-metrics"><div><span>To earn the bonus</span><b>${htmlSafe(o.spend===0?'No minimum purchase amount':currentSpendLabel(o))}</b></div><div><span>Annual fee</span><b>${annualFeeLabel(o)}</b></div></div>${(rank||showReason)?`<p class="fit-line">${htmlSafe(reason)}</p>`:''}${caution?`<p class="essential-caution">${htmlSafe(caution)}</p>`:''}<div class="calm-card-actions">${saveCardButtonHTML(o)}<button class="btn secondary" onclick="showView('savedCardsView')">Compare saved</button></div>
-  ${o.status==='closed-new'?'':issuerLinkHTML(o)}
+  ${o.status==='closed-new'?'':wyndhamComparisonHTML(o)+issuerLinkHTML(o)}
   <details class="calm-details"><summary>Offer details</summary><div class="detail-body">${bonusValueText(o)}${o.relationshipStatementCredits?netWelcomeBonusText(o,welcomeBonusValues(o)):''}${subReturnText(o)}${cashPromoText(o)}${categoryCashBackText(o)}${rotatingCalendarHTML(o)}${pointEarningText(o)}${catchAllCashText(o)}${personalReportingWarningHTML(o)}${perksHTML(o)}${keeperDetailsHTML(o)}${cardHotTipsHTML(o)}${lifestyleGuidanceHTML(o)}${bofaOngoingText(o)}${bonusEligibilityText(o)}${rank?five24AfterApprovalHTML(o):''}<p class="small">${htmlSafe(o.offerNote||'')}</p><p class="small">${htmlSafe(historicalOfferText(o))}</p>${cardHistoryActionsHTML(o)}<p class="small">${checked?'Checked '+htmlSafe(o.verifiedDate):'Terms need verification'} · Confirm the offer and eligibility with the issuer.</p></div></details></article>`;
 }
 function netBonusRankingDescription(){

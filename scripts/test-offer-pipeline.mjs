@@ -266,3 +266,44 @@ try{
   assert.throws(()=>update(original,result,{checkedAt:'2000-01-01T00:00:00Z'}),'Old reports must be rejected');
 }finally{fs.rmSync(dir,{recursive:true,force:true});}
 console.log('Offer pipeline regression checks passed.');
+
+// Use independent ad and disclosure fixtures so neither source can mask the other.
+{
+  const {fetchCard}=await import('./check-offers.mjs');
+  const card=catalogCards.find(c=>c.id===8704);
+  const alt=card.alternativeOffers[0];
+  const pages=new Map();
+  for(const [c,extra,max,fee,price,payment] of [
+    [card,'45,000','90,000','$0 introductory annual fee for the first year, then $95','$0 introductory annual fee the first year, $95 after that',''],
+    [alt,'55,000','100,000','$95 Annual Fee','$95',' and paying the annual fee in full, both']
+  ]){
+    pages.set(c.issuerUrl,`Wyndham Rewards Earner Plus Card ${fee} Earn up to ${max} bonus points
+      <a href="${c.pricingTermsUrl}">Pricing & Terms</a>
+      Earn 45,000 bonus points after spending $1,000 on purchases in the first 90 days and also earn ${extra} bonus points after spending $500 at Hotels by Wyndham in the first 180 days. Annual Fee is $95.`);
+    pages.set(c.pricingTermsUrl,`<tr><td>Annual Fee</td><td>${price}</td></tr> Wyndham Rewards Earner Plus
+      Earn 45,000 bonus points after spending $1,000 on purchases, less returns (excluding Example Inc.)${payment} within the first 90 days after Card Account open date.
+      Earn ${extra} bonus points after spending $500 on Hotels by Wyndham purchases, less returns, within the first 180 days after Card Account open date.`);
+  }
+  const oldFetch=globalThis.fetch;
+  try{
+    globalThis.fetch=async url=>({url,status:200,text:async()=>pages.get(url)});
+    const good=await fetchCard(card);
+    assert.equal(good.status,'verified',JSON.stringify(good.issues));
+    for(const [url,from,to,changed] of [
+      [card.issuerUrl,card.pricingTermsUrl,alt.pricingTermsUrl,false],
+      [card.pricingTermsUrl,'$0','$95',true],
+      [alt.pricingTermsUrl,'55,000','50,000',true],
+      [alt.issuerUrl,'$500','$700',true],
+      [alt.pricingTermsUrl,'paying','waiving',true],
+      [card.pricingTermsUrl,'Annual Fee','Missing',false],
+      [alt.pricingTermsUrl,/.*/gs,'',false]
+    ]){
+      const source=pages.get(url);
+      pages.set(url,source.replace(from,to));
+      const result=await fetchCard(card);
+      assert.equal(result.status,'needs_review');
+      assert.equal(result.detectedOffer.changed,changed);
+      pages.set(url,source);
+    }
+  }finally{globalThis.fetch=oldFetch;}
+}

@@ -437,3 +437,11 @@ assert.doesNotMatch(run('home()'), /Most Popular Right Now|Editorial pick|https:
 assert.match(run('home()'), /Earn more cash back/);
 assert.match(run('home()'), /Browse cards/);
 console.log('Homepage ignores legacy spotlight metadata and retains card discovery controls.');
+
+context.wyndham=context.reviewedCatalog.find(c=>c.id===8704);
+assert.equal(context.reviewedCatalog.filter(c=>c.id===8704).length,1);
+assert.equal(context.wyndham.alternativeOffers[0].includeInDefaultRanking,false);
+const comparison=run('wyndhamComparisonHTML(wyndham)');
+for(const term of ['90,000','100,000','55,000','45,000','$500','180 days','tc49153','tc49154','0.95¢','full annual fee'])assert.ok(comparison.includes(term),term);
+assert.equal(run('bonusNetForRanking(wyndham).high'),run('bonusValueRange(wyndham,45000).high'));
+assert.equal(run('bonusNetForRanking({...wyndham,alternativeOffers:[]}).high'),run('bonusNetForRanking(wyndham).high'));

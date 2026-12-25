@@ -37,6 +37,20 @@ for(const card of catalog.cards||[]){
   const r=byId.get(String(card.id));
   if(!r||!card.issuerUrl){reviews.push({id:card.id,issuer:card.issuer,name:card.name,reason:'Issuer monitoring source is missing; offer needs source review.'});continue;}
   const d=r.detectedOffer;
+  if(card.id===8704){
+    const variants=[card,...(card.alternativeOffers||[])];
+    if(r.source!=='wyndham-channels' || r.status!=='verified' || d?.confidence!=='high' || d.changed!==false ||
+       variants.length!==2 || r.channels?.length!==2 || !variants.every((v,i)=>{
+         const channel=r.channels[i];
+         return channel?.url===v.issuerUrl && channel.pricingTermsUrl===v.pricingTermsUrl &&
+           channel.issues?.length===0 && ['bonus','spend','spendPeriod','additionalBonus','additionalSpend','additionalSpendPeriod','af','firstYearAnnualFee']
+             .every(k=>channel.detectedOffer?.[k]===v[k]);
+       })){
+      reviews.push({id:card.id,issuer:card.issuer,name:card.name,reason:r.issues?.join('; ')||'Check both Wyndham channels.'});
+      continue;
+    }
+    for(const v of variants)v.verifiedDate=v.pricingTermsVerifiedDate=today;
+  }
   if(card.offerMonitoring?.strategy==='fixed-disclosure' || card.offerMonitoring?.allowAutomaticUpdate===false){
     if(r.status!=='verified' || r.url!==card.offerSourceUrl || r.finalUrl!==r.url ||
        r.source!=='fixed-disclosure' || d?.confidence!=='high' || d.changed!==false ||
