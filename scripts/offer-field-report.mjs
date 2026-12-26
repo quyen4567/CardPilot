@@ -48,7 +48,11 @@ export function addFieldDiagnostics(result, card, normalizePeriod) {
   } else {
     if (bonusMatches) detail.push('Extracted bonus, spend and period match the catalog');
     if (missingFees.length) detail.push('Missing fee evidence: ' + missingFees.map(key => fieldLabels[key]).join(', '));
-    if (differences.length || detected.changed) {
+    if (result.benefitVerification?.issues.length) {
+      queue = differences.length || detected.changed || result.benefitVerification.fields.some(
+        f=>['differs','new_candidate'].includes(f.status)) ? 'possible_change' : 'additional_terms_review';
+      detail.push('Review supplementary welcome terms');
+    } else if (differences.length || detected.changed) {
       queue = 'possible_change';
       detail.push('Possible change: ' + (differences.map(key => fieldLabels[key]).join(', ') || 'review detected terms'));
     } else if (bonusMatches && (complexOffer || result.missingTerms?.length)) {
