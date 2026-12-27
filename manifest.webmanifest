@@ -3,6 +3,6 @@
   "short_name": "Cardimize",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f5f8f2",
-  "theme_color": "#204d39"
+  "background_color": "#F6F9FC",
+  "theme_color": "#102A43"
 }

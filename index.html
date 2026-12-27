@@ -3,88 +3,88 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#102A43" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>Cardimize</title>
   <style>
-    :root{--navy:#0d2743;--blue:#1769ff;--bg:#f4f7fb;--card:#fff;--text:#162233;--muted:#667085;--green:#19a35b;--amber:#d97706;--red:#d92d20;--line:#e6eaf0}
+    :root{--navy:#102A43;--blue:#0077A6;--bg:#F6F9FC;--card:#fff;--text:#102A43;--muted:#50657A;--green:#0077A6;--amber:#d97706;--red:#d92d20;--line:#e6eaf0}
     *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
-    .app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:88px}.top{background:linear-gradient(135deg,#0d2743,#12395f);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 20px;position:sticky;top:0;z-index:3}.top h1{font-size:23px;margin:0}.sub{font-size:13px;opacity:.82;margin-top:4px}
-    .content{padding:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(16,24,40,.05)}.card h3{margin:0 0 5px;font-size:15px}.big{font-size:26px;font-weight:800}.small{font-size:12px;color:var(--muted)}.section{margin:18px 0 8px;font-size:17px;font-weight:800}.row{display:flex;gap:12px;align-items:center}.between{display:flex;justify-content:space-between;gap:10px;align-items:center}.pill{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:700}.green{background:#e9f8ef;color:#087a3f}.amber{background:#fff4dd;color:#9a5b00}.red{background:#feeceb;color:#b42318}.blue{background:#eaf1ff;color:#175cd3}.progress{height:9px;background:#e9edf3;border-radius:99px;overflow:hidden}.bar{height:100%;background:var(--green)}
-    button,.btn{border:none;border-radius:12px;padding:11px 13px;font-weight:700;background:var(--blue);color:#fff;cursor:pointer}.btn.secondary{background:#eef4ff;color:#175cd3}.btn.ghost{background:#fff;color:#344054;border:1px solid var(--line)}input,select{width:100%;padding:11px 12px;border:1px solid #d0d5dd;border-radius:10px;background:#fff;font:inherit}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{min-width:0}.field-label{display:block;font-size:12px;color:#98a2b3;margin:0 0 4px 3px}.namebox{width:100%;min-height:48px;resize:vertical;padding:11px 12px;border:1px solid #d0d5dd;border-radius:10px;background:#fff;font:inherit;line-height:1.25}.card-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}.help{font-size:11px;color:#667085;margin-top:5px;line-height:1.35}.subbox{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.list{display:flex;flex-direction:column;gap:10px}.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}.item-title{font-weight:800}.meta{color:var(--muted);font-size:12px;margin-top:3px}.tabs{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.tab{background:none;color:#667085;padding:7px 4px;font-size:11px}.tab.active{color:var(--blue)}.tab span{display:block;font-size:18px;margin-bottom:2px}.hidden{display:none}.kpi{font-weight:800;font-size:18px}.right{text-align:right}.note{background:#fff8e6;border:1px solid #f5d78e;padding:11px;border-radius:12px;font-size:12px}.empty{color:var(--muted);text-align:center;padding:30px 10px}.link{color:var(--blue);font-weight:700;cursor:pointer}.danger{color:var(--red)}.hero{background:linear-gradient(135deg,#eef4ff,#fff);border:1px solid #d7e4ff;border-radius:18px;padding:18px;margin-bottom:14px}.hero h2{margin:0 0 6px;font-size:22px}.stepdot{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#eaf1ff;color:#175cd3;font-weight:800;flex:0 0 auto}.choicegrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{background:#fff;color:#344054;border:1px solid #d0d5dd;text-align:left}.choice.selected{border-color:#1769ff;background:#eef4ff;color:#175cd3}.disabled-card{opacity:.48;filter:grayscale(.35)}.warningbox{background:#fff4e5;border:1px solid #f7c97b;border-radius:14px;padding:13px;margin-top:12px}.checkrow{display:flex;gap:9px;align-items:flex-start;padding:10px 0}.checkrow input{width:auto;margin-top:3px}.interestgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.interest{background:#fff;color:#344054;border:1px solid #d0d5dd;text-align:left;min-height:54px}.interest.selected{border-color:#1769ff;background:#eef4ff;color:#175cd3}.setup-progress{height:6px;background:#e9edf3;border-radius:99px;overflow:hidden;margin:10px 0 18px}.setup-progress>div{height:100%;background:#1769ff}.todo{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}.todo:first-of-type{border-top:none}.primary-action{font-size:18px;padding:14px 16px;width:100%;margin-top:12px}.recap{background:linear-gradient(135deg,#eef8ff,#fff);border:1px solid #cfe3ff;border-radius:18px;padding:18px;margin-bottom:14px}.recap h2{margin:0 0 5px;font-size:22px}.rec-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #e6eef9}.rec-row:first-of-type{border-top:none}.rec-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1769ff;color:#fff;font-weight:800;flex:0 0 auto}.rec-title{font-weight:800}.rec-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.subchoices{margin-top:12px;padding:12px;border:1px solid #d7e4ff;background:#f7faff;border-radius:14px}.subchoices h4{margin:0 0 8px;font-size:13px}.chipgrid{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#fff;color:#344054;border:1px solid #d0d5dd;padding:8px 10px;border-radius:999px;font-size:12px}.chip.selected{border-color:#1769ff;background:#eef4ff;color:#175cd3}.strategy-card{border-left:4px solid #1769ff}.timeline{display:flex;flex-direction:column;gap:8px;margin-top:10px}.timeline-step{display:flex;gap:9px;align-items:flex-start}.timeline-dot{width:22px;height:22px;border-radius:50%;background:#eaf1ff;color:#175cd3;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:0 0 auto}.rel-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}.rel-row{display:grid;grid-template-columns:46px minmax(0,1fr) minmax(145px,1.1fr) 34px;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fff}.rel-logo{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;letter-spacing:-.2px;background:#eef4ff;color:#175cd3}.rel-logo.citi{color:#056dae;background:#eef8ff;font-size:18px}.rel-logo.schwab{color:#fff;background:#149bd7}.rel-logo.ms{color:#111;background:#f5f5f5}.rel-logo.bilt{color:#fff;background:#111;letter-spacing:2px}.rel-name{font-weight:800;font-size:13px;line-height:1.2}.rel-sub{font-size:11px;color:var(--muted);margin-top:2px}.rel-clear{width:32px;height:32px;padding:0;border-radius:50%;background:#f2f4f7;color:#667085;font-size:18px}.rel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.clear-all{background:#fff;color:#1769ff;border:1px solid #b7d0ff;padding:8px 11px}.rel-note{margin-top:12px;padding:10px 12px;border-radius:12px;background:#eef4ff;color:#344054;font-size:12px}.rel-row select{min-width:0}@media(max-width:430px){.rel-row{grid-template-columns:40px minmax(0,1fr) 34px}.rel-row select{grid-column:2/4}.rel-logo{width:36px;height:36px}.rel-clear{grid-column:4;grid-row:1}}
+    .app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:88px}.top{background:linear-gradient(135deg,#102A43,#12395f);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 20px;position:sticky;top:0;z-index:3}.top h1{font-size:23px;margin:0}.sub{font-size:13px;opacity:.82;margin-top:4px}
+    .content{padding:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(16,24,40,.05)}.card h3{margin:0 0 5px;font-size:15px}.big{font-size:26px;font-weight:800}.small{font-size:12px;color:var(--muted)}.section{margin:18px 0 8px;font-size:17px;font-weight:800}.row{display:flex;gap:12px;align-items:center}.between{display:flex;justify-content:space-between;gap:10px;align-items:center}.pill{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:700}.green{background:#EAF6FA;color:#006B8F}.amber{background:#fff4dd;color:#9a5b00}.red{background:#feeceb;color:#b42318}.blue{background:#eaf1ff;color:#006B8F}.progress{height:9px;background:#e9edf3;border-radius:99px;overflow:hidden}.bar{height:100%;background:var(--green)}
+    button,.btn{border:none;border-radius:12px;padding:11px 13px;font-weight:700;background:var(--blue);color:#fff;cursor:pointer}.btn.secondary{background:#EAF6FA;color:#006B8F}.btn.ghost{background:#fff;color:#344054;border:1px solid var(--line)}input,select{width:100%;padding:11px 12px;border:1px solid #d0d5dd;border-radius:10px;background:#fff;font:inherit}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{min-width:0}.field-label{display:block;font-size:12px;color:#98a2b3;margin:0 0 4px 3px}.namebox{width:100%;min-height:48px;resize:vertical;padding:11px 12px;border:1px solid #d0d5dd;border-radius:10px;background:#fff;font:inherit;line-height:1.25}.card-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}.help{font-size:11px;color:#50657A;margin-top:5px;line-height:1.35}.subbox{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.list{display:flex;flex-direction:column;gap:10px}.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}.item-title{font-weight:800}.meta{color:var(--muted);font-size:12px;margin-top:3px}.tabs{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.tab{background:none;color:#50657A;padding:7px 4px;font-size:11px}.tab.active{color:var(--blue)}.tab span{display:block;font-size:18px;margin-bottom:2px}.hidden{display:none}.kpi{font-weight:800;font-size:18px}.right{text-align:right}.note{background:#fff8e6;border:1px solid #f5d78e;padding:11px;border-radius:12px;font-size:12px}.empty{color:var(--muted);text-align:center;padding:30px 10px}.link{color:var(--blue);font-weight:700;cursor:pointer}.danger{color:var(--red)}.hero{background:linear-gradient(135deg,#EAF6FA,#fff);border:1px solid #d7e4ff;border-radius:18px;padding:18px;margin-bottom:14px}.hero h2{margin:0 0 6px;font-size:22px}.stepdot{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#eaf1ff;color:#006B8F;font-weight:800;flex:0 0 auto}.choicegrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{background:#fff;color:#344054;border:1px solid #d0d5dd;text-align:left}.choice.selected{border-color:#0077A6;background:#EAF6FA;color:#006B8F}.disabled-card{opacity:.48;filter:grayscale(.35)}.warningbox{background:#fff4e5;border:1px solid #f7c97b;border-radius:14px;padding:13px;margin-top:12px}.checkrow{display:flex;gap:9px;align-items:flex-start;padding:10px 0}.checkrow input{width:auto;margin-top:3px}.interestgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.interest{background:#fff;color:#344054;border:1px solid #d0d5dd;text-align:left;min-height:54px}.interest.selected{border-color:#0077A6;background:#EAF6FA;color:#006B8F}.setup-progress{height:6px;background:#e9edf3;border-radius:99px;overflow:hidden;margin:10px 0 18px}.setup-progress>div{height:100%;background:#0077A6}.todo{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}.todo:first-of-type{border-top:none}.primary-action{font-size:18px;padding:14px 16px;width:100%;margin-top:12px}.recap{background:linear-gradient(135deg,#eef8ff,#fff);border:1px solid #cfe3ff;border-radius:18px;padding:18px;margin-bottom:14px}.recap h2{margin:0 0 5px;font-size:22px}.rec-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #e6eef9}.rec-row:first-of-type{border-top:none}.rec-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0077A6;color:#fff;font-weight:800;flex:0 0 auto}.rec-title{font-weight:800}.rec-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.subchoices{margin-top:12px;padding:12px;border:1px solid #d7e4ff;background:#f7faff;border-radius:14px}.subchoices h4{margin:0 0 8px;font-size:13px}.chipgrid{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#fff;color:#344054;border:1px solid #d0d5dd;padding:8px 10px;border-radius:999px;font-size:12px}.chip.selected{border-color:#0077A6;background:#EAF6FA;color:#006B8F}.strategy-card{border-left:4px solid #0077A6}.timeline{display:flex;flex-direction:column;gap:8px;margin-top:10px}.timeline-step{display:flex;gap:9px;align-items:flex-start}.timeline-dot{width:22px;height:22px;border-radius:50%;background:#eaf1ff;color:#006B8F;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:0 0 auto}.rel-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}.rel-row{display:grid;grid-template-columns:46px minmax(0,1fr) minmax(145px,1.1fr) 34px;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fff}.rel-logo{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;letter-spacing:-.2px;background:#EAF6FA;color:#006B8F}.rel-logo.citi{color:#0077A6;background:#eef8ff;font-size:18px}.rel-logo.schwab{color:#fff;background:#0077A6}.rel-logo.ms{color:#111;background:#f5f5f5}.rel-logo.bilt{color:#fff;background:#111;letter-spacing:2px}.rel-name{font-weight:800;font-size:13px;line-height:1.2}.rel-sub{font-size:11px;color:var(--muted);margin-top:2px}.rel-clear{width:32px;height:32px;padding:0;border-radius:50%;background:#f2f4f7;color:#50657A;font-size:18px}.rel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.clear-all{background:#fff;color:#0077A6;border:1px solid #b7d0ff;padding:8px 11px}.rel-note{margin-top:12px;padding:10px 12px;border-radius:12px;background:#EAF6FA;color:#344054;font-size:12px}.rel-row select{min-width:0}@media(max-width:430px){.rel-row{grid-template-columns:40px minmax(0,1fr) 34px}.rel-row select{grid-column:2/4}.rel-logo{width:36px;height:36px}.rel-clear{grid-column:4;grid-row:1}}
 
     /* v11.1 warm, trustworthy rewards UI */
-    :root{--navy:#102a43;--blue:#2563eb;--bg:#f7f8fc;--card:#fff;--text:#172033;--muted:#667085;--green:#159455;--amber:#c66a08;--red:#c9372c;--line:#e6e8ef;--violet:#7357e8;--mint:#e9fbf3;--sun:#fff4cf}
-    body{background:linear-gradient(180deg,#f8f9fd 0,#f4f7fb 55%,#f8fafc 100%)}
+    :root{--navy:#102a43;--blue:#0077A6;--bg:#F6F9FC;--card:#fff;--text:#102A43;--muted:#50657A;--green:#0077A6;--amber:#c66a08;--red:#c9372c;--line:#e6e8ef;--violet:#7357e8;--mint:#EAF6FA;--sun:#fff4cf}
+    body{background:linear-gradient(180deg,#f8f9fd 0,#F6F9FC 55%,#f8fafc 100%)}
     .top{background:linear-gradient(125deg,#102a43 0%,#153f67 62%,#285b88 100%);box-shadow:0 8px 26px rgba(16,42,67,.12)}
-    .trust-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:999px;background:var(--mint);color:#087a49;font-size:10px;font-weight:800}
+    .trust-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:999px;background:var(--mint);color:#006B8F;font-size:10px;font-weight:800}
     .fun-hero{background:linear-gradient(135deg,#ffffff 0%,#f3f7ff 62%,#f4f0ff 100%);border:1px solid #dfe6f5;border-radius:22px;padding:18px;box-shadow:0 10px 30px rgba(31,55,90,.07);position:relative;overflow:hidden}
     .fun-hero:after{content:'✦';position:absolute;right:16px;top:10px;font-size:34px;color:#7c6be8;opacity:.16}.fun-hero h2{font-size:27px;margin:5px 0 7px;letter-spacing:-.5px}.fun-hero p{margin:0;color:var(--muted);line-height:1.45}
-    .slot-row{display:flex;gap:6px;align-items:center;margin-top:8px}.slot{width:23px;height:8px;border-radius:99px;background:#dfe5ee}.slot.used{background:linear-gradient(90deg,#2563eb,#7357e8)}
+    .slot-row{display:flex;gap:6px;align-items:center;margin-top:8px}.slot{width:23px;height:8px;border-radius:99px;background:#dfe5ee}.slot.used{background:linear-gradient(90deg,#0077A6,#7357e8)}
     .explore-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.explore-card{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:17px;padding:14px;text-align:left;box-shadow:0 3px 12px rgba(16,24,40,.04)}.explore-card b{display:block;font-size:14px;margin-top:6px}.explore-card span{font-size:11px;color:var(--muted);font-weight:500;line-height:1.3}.explore-emoji{font-size:23px}
-    .session-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 13px}.session-actions button{font-size:12px}.trust-line{font-size:11px;color:#087a49;margin-top:8px;font-weight:650}.impact524{margin-top:9px;padding:10px 11px;border-radius:12px;background:#f0f5ff;border:1px solid #dbe7ff;font-size:12px;color:#284b7a}.impact524 b{color:#163d70}
+    .session-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 13px}.session-actions button{font-size:12px}.trust-line{font-size:11px;color:#006B8F;margin-top:8px;font-weight:650}.impact524{margin-top:9px;padding:10px 11px;border-radius:12px;background:#f0f5ff;border:1px solid #dbe7ff;font-size:12px;color:#284b7a}.impact524 b{color:#163d70}
     .other-card{padding:11px;border:1px solid var(--line);border-radius:13px;background:#fff}.other-card .why-not{font-size:12px;color:#8a3b35;margin-top:5px}
-    .verify-card{padding:11px;border:1px solid #f0dca8;border-radius:13px;background:#fffaf0}.verify-card .verify-title{font-size:12px;font-weight:800;color:#805b13}.specialty-card{padding:11px;border:1px dashed #c9d3e3;border-radius:13px;background:#f8fafc}.section-hint{font-size:12px;color:#667085;margin:7px 0 10px}.home-minirow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.home-mini{flex:1;min-width:120px;padding:10px 11px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:11px;color:#eaf3ff}.home-mini b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
+    .verify-card{padding:11px;border:1px solid #f0dca8;border-radius:13px;background:#fffaf0}.verify-card .verify-title{font-size:12px;font-weight:800;color:#805b13}.specialty-card{padding:11px;border:1px dashed #c9d3e3;border-radius:13px;background:#f8fafc}.section-hint{font-size:12px;color:#50657A;margin:7px 0 10px}.home-minirow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.home-mini{flex:1;min-width:120px;padding:10px 11px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:11px;color:#eaf3ff}.home-mini b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
 
     /* v11 progressive-disclosure UI */
     .welcome{padding:4px 0 8px}.welcome h2{font-size:28px;line-height:1.08;margin:6px 0 8px;letter-spacing:-.5px}.welcome p{margin:0;color:var(--muted);line-height:1.45}
-    .action-stack{display:flex;flex-direction:column;gap:11px;margin-top:15px}.action-tile{width:100%;text-align:left;background:#fff;color:var(--text);border:1px solid var(--line);padding:15px;border-radius:16px;box-shadow:0 2px 10px rgba(16,24,40,.04);display:flex;align-items:center;gap:12px}.action-tile.primary{background:linear-gradient(135deg,#1769ff,#0f57db);color:#fff;border-color:#1769ff}.action-icon{width:42px;height:42px;border-radius:12px;background:#eef4ff;color:#1769ff;display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 auto}.action-tile.primary .action-icon{background:rgba(255,255,255,.16);color:#fff}.action-copy b{display:block;font-size:16px}.action-copy span{display:block;font-size:12px;margin-top:3px;opacity:.75;font-weight:500;line-height:1.3}
+    .action-stack{display:flex;flex-direction:column;gap:11px;margin-top:15px}.action-tile{width:100%;text-align:left;background:#fff;color:var(--text);border:1px solid var(--line);padding:15px;border-radius:16px;box-shadow:0 2px 10px rgba(16,24,40,.04);display:flex;align-items:center;gap:12px}.action-tile.primary{background:linear-gradient(135deg,#0077A6,#006B8F);color:#fff;border-color:#0077A6}.action-icon{width:42px;height:42px;border-radius:12px;background:#EAF6FA;color:#0077A6;display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 auto}.action-tile.primary .action-icon{background:rgba(255,255,255,.16);color:#fff}.action-copy b{display:block;font-size:16px}.action-copy span{display:block;font-size:12px;margin-top:3px;opacity:.75;font-weight:500;line-height:1.3}
     .mini-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.mini-stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px;text-align:center}.mini-stat b{display:block;font-size:17px}.mini-stat span{font-size:10px;color:var(--muted)}
-    .simple-rec{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px}.rankline{display:flex;gap:10px;align-items:flex-start}.ranknum{width:30px;height:30px;border-radius:50%;background:#1769ff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex:0 0 auto}.rec-bonus{font-size:16px;font-weight:850;margin-top:10px}.reason-list{margin-top:9px;display:flex;flex-direction:column;gap:4px}.reason-item{font-size:12px;color:#157347}.rec-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}.details-clean{margin-top:10px;border-top:1px solid var(--line);padding-top:9px}.details-clean summary{cursor:pointer;color:#475467;font-size:12px;font-weight:700}
+    .simple-rec{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px}.rankline{display:flex;gap:10px;align-items:flex-start}.ranknum{width:30px;height:30px;border-radius:50%;background:#0077A6;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex:0 0 auto}.rec-bonus{font-size:16px;font-weight:850;margin-top:10px}.reason-list{margin-top:9px;display:flex;flex-direction:column;gap:4px}.reason-item{font-size:12px;color:#006B8F}.rec-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}.details-clean{margin-top:10px;border-top:1px solid var(--line);padding-top:9px}.details-clean summary{cursor:pointer;color:#475467;font-size:12px;font-weight:700}
     .more-list{display:flex;flex-direction:column;gap:10px}.more-row{width:100%;background:#fff;color:var(--text);border:1px solid var(--line);padding:14px;border-radius:14px;text-align:left;display:flex;justify-content:space-between;align-items:center}.more-row b{font-size:14px}.more-row span{color:var(--muted);font-size:12px;display:block;margin-top:3px;font-weight:500}.more-arrow{font-size:20px;color:#98a2b3}
     .tabs{grid-template-columns:repeat(4,1fr)}
 
     /* v11.2 engaging home + calmer alternatives */
-    .top{position:relative;background:linear-gradient(125deg,#0b2340 0%,#104e78 58%,#3478a8 100%)}
-    .home-stage{margin:-4px -4px 0}.home-hero{position:relative;overflow:hidden;border-radius:26px;padding:22px;background:linear-gradient(140deg,#122a4a 0%,#1d5c91 54%,#6c5ce7 118%);color:#fff;box-shadow:0 18px 42px rgba(20,58,96,.20)}
+    .top{position:relative;background:linear-gradient(125deg,#102A43 0%,#104e78 58%,#3478a8 100%)}
+    .home-stage{margin:-4px -4px 0}.home-hero{position:relative;overflow:hidden;border-radius:26px;padding:22px;background:linear-gradient(140deg,#102A43 0%,#1d5c91 54%,#6c5ce7 118%);color:#fff;box-shadow:0 18px 42px rgba(20,58,96,.20)}
     .home-hero:before{content:'';position:absolute;width:180px;height:180px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:-70px;top:-78px}.home-hero:after{content:'✦';position:absolute;right:24px;top:20px;font-size:44px;color:#fff;opacity:.18}
     .eyebrow{font-size:11px;font-weight:850;letter-spacing:.09em;opacity:.8}.home-hero h2{font-size:30px;line-height:1.04;margin:8px 0 9px;letter-spacing:-.7px}.home-hero p{font-size:14px;line-height:1.45;margin:0;max-width:390px;color:#e8f1ff}.hero-cta{width:100%;margin-top:17px;background:#fff;color:#174b7a;font-size:17px;padding:14px 16px;box-shadow:0 7px 18px rgba(8,30,60,.14)}.hero-foot{margin-top:9px;font-size:11px;color:#dcecff;text-align:center}
-    .snapshot{margin-top:13px;background:#fff;border:1px solid #e5e9f2;border-radius:20px;padding:15px;box-shadow:0 8px 22px rgba(31,55,90,.06)}.snapshot-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.snapshot-title{font-size:12px;font-weight:850;color:#475467}.snapshot-count{font-size:25px;font-weight:900;letter-spacing:-.4px}.slot-row.bigslots{gap:7px;margin-top:11px}.slot-row.bigslots .slot{height:10px;flex:1;width:auto}.snapshot-note{font-size:11px;color:#667085;margin-top:7px}
-    .home-section-title{font-size:18px;font-weight:900;margin:20px 2px 10px;letter-spacing:-.2px}.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.home-tile{position:relative;overflow:hidden;min-height:126px;border:0;border-radius:20px;padding:15px;text-align:left;color:#172033;box-shadow:0 8px 20px rgba(31,55,90,.06)}.home-tile:nth-child(1){background:linear-gradient(145deg,#fff1dd,#fffaf3)}.home-tile:nth-child(2){background:linear-gradient(145deg,#e9f7ff,#f7fcff)}.home-tile:nth-child(3){background:linear-gradient(145deg,#ecfbf4,#f8fffb)}.home-tile:nth-child(4){background:linear-gradient(145deg,#f0edff,#fbfaff)}.tile-icon{font-size:27px;display:block;margin-bottom:10px}.home-tile b{font-size:15px;display:block}.home-tile small{display:block;font-size:11px;color:#667085;line-height:1.35;margin-top:4px;font-weight:550}
-    .insight{margin-top:14px;border:0;border-radius:20px;padding:16px;background:linear-gradient(135deg,#fff,#f6f9ff);box-shadow:0 8px 22px rgba(31,55,90,.06)}.insight-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.insight-label{font-size:11px;font-weight:900;letter-spacing:.07em;color:#6c5ce7}.insight h3{font-size:17px;margin:7px 0 4px}.insight .small{line-height:1.45}.source-badge{font-size:10px;background:#e9fbf3;color:#087a49;border-radius:999px;padding:6px 8px;font-weight:800}
-    .other-card .pill.red{display:none}.other-card .why-not{color:#667085}.other-card{background:#fafbfc}.other-card .meta{font-size:11px}.other-card button{font-size:11px}.other-preview{display:flex;flex-direction:column;gap:9px}.data-note{font-size:11px;color:#8a5a00;margin-top:5px}.tabs{box-shadow:0 -8px 24px rgba(16,24,40,.04)}
+    .snapshot{margin-top:13px;background:#fff;border:1px solid #e5e9f2;border-radius:20px;padding:15px;box-shadow:0 8px 22px rgba(31,55,90,.06)}.snapshot-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.snapshot-title{font-size:12px;font-weight:850;color:#475467}.snapshot-count{font-size:25px;font-weight:900;letter-spacing:-.4px}.slot-row.bigslots{gap:7px;margin-top:11px}.slot-row.bigslots .slot{height:10px;flex:1;width:auto}.snapshot-note{font-size:11px;color:#50657A;margin-top:7px}
+    .home-section-title{font-size:18px;font-weight:900;margin:20px 2px 10px;letter-spacing:-.2px}.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.home-tile{position:relative;overflow:hidden;min-height:126px;border:0;border-radius:20px;padding:15px;text-align:left;color:#102A43;box-shadow:0 8px 20px rgba(31,55,90,.06)}.home-tile:nth-child(1){background:linear-gradient(145deg,#fff1dd,#fffaf3)}.home-tile:nth-child(2){background:linear-gradient(145deg,#e9f7ff,#f7fcff)}.home-tile:nth-child(3){background:linear-gradient(145deg,#EAF6FA,#F6F9FC)}.home-tile:nth-child(4){background:linear-gradient(145deg,#f0edff,#fbfaff)}.tile-icon{font-size:27px;display:block;margin-bottom:10px}.home-tile b{font-size:15px;display:block}.home-tile small{display:block;font-size:11px;color:#50657A;line-height:1.35;margin-top:4px;font-weight:550}
+    .insight{margin-top:14px;border:0;border-radius:20px;padding:16px;background:linear-gradient(135deg,#fff,#f6f9ff);box-shadow:0 8px 22px rgba(31,55,90,.06)}.insight-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.insight-label{font-size:11px;font-weight:900;letter-spacing:.07em;color:#6c5ce7}.insight h3{font-size:17px;margin:7px 0 4px}.insight .small{line-height:1.45}.source-badge{font-size:10px;background:#EAF6FA;color:#006B8F;border-radius:999px;padding:6px 8px;font-weight:800}
+    .other-card .pill.red{display:none}.other-card .why-not{color:#50657A}.other-card{background:#fafbfc}.other-card .meta{font-size:11px}.other-card button{font-size:11px}.other-preview{display:flex;flex-direction:column;gap:9px}.data-note{font-size:11px;color:#8a5a00;margin-top:5px}.tabs{box-shadow:0 -8px 24px rgba(16,24,40,.04)}
   
 
     /* v11.3.29 visual refresh: white-first, calmer surfaces, selective blue */
-    :root{--navy:#182230;--blue:#246bfd;--bg:#f8fafc;--card:#fff;--text:#182230;--muted:#667085;--green:#16845b;--amber:#b76a08;--red:#c9372c;--line:#edf0f4;--soft:#f6f8fb}
+    :root{--navy:#182230;--blue:#0077A6;--bg:#f8fafc;--card:#fff;--text:#182230;--muted:#50657A;--green:#0077A6;--amber:#b76a08;--red:#c9372c;--line:#edf0f4;--soft:#F6F9FC}
     html{background:#f8fafc}
     body{background:#f8fafc;color:var(--text);letter-spacing:-.01em}
     .app{background:#fff;box-shadow:0 0 0 1px rgba(16,24,40,.025)}
     .content{padding:18px 17px 22px}
     .top{position:sticky;background:rgba(255,255,255,.96);color:var(--text);border-bottom:1px solid #f0f2f5;box-shadow:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:calc(15px + env(safe-area-inset-top)) 18px 14px}
-    .top h1{font-size:22px;letter-spacing:-.45px;color:#172033}
-    .top .sub{color:#7a8493;opacity:1;font-size:12px}
+    .top h1{font-size:22px;letter-spacing:-.45px;color:#102A43}
+    .top .sub{color:#50657A;opacity:1;font-size:12px}
     .top .small{color:#98a2b3!important}
-    .section,.home-section-title{color:#172033;letter-spacing:-.35px}
+    .section,.home-section-title{color:#102A43;letter-spacing:-.35px}
     .card,.item,.simple-rec,.snapshot,.insight,.action-tile,.explore-card,.other-card,.verify-card,.specialty-card{border-color:#f0f2f5;box-shadow:0 5px 18px rgba(16,24,40,.045)}
     .card,.item,.simple-rec{border-width:1px;border-radius:18px}
     button,.btn{background:var(--blue);border-radius:13px;box-shadow:none}
-    .btn.secondary{background:#f1f5ff;color:#245fcf}.btn.ghost{background:#fff;color:#475467;border-color:#e9edf2}
+    .btn.secondary{background:#EAF6FA;color:#006B8F}.btn.ghost{background:#fff;color:#475467;border-color:#e9edf2}
     input,select,.namebox{border-color:#e4e7ec;background:#fff}
     .choice,.interest,.chip{border-color:#e5e9ef;background:#fff;color:#344054}
-    .choice.selected,.interest.selected,.chip.selected{border-color:#9ebcff;background:#f3f7ff;color:#205ecf;box-shadow:0 0 0 1px rgba(36,107,253,.05)}
+    .choice.selected,.interest.selected,.chip.selected{border-color:#9ebcff;background:#f3f7ff;color:#006B8F;box-shadow:0 0 0 1px rgba(0,119,166,.05)}
     .setup-progress{background:#eef1f5}.setup-progress>div{background:var(--blue)}
-    .stepdot,.timeline-dot{background:#f0f5ff;color:#245fcf}
+    .stepdot,.timeline-dot{background:#f0f5ff;color:#006B8F}
     .hero,.recap{background:#fff;border-color:#eef1f5;box-shadow:0 7px 22px rgba(16,24,40,.045)}
-    .rec-num,.ranknum{background:#172033;color:#fff}
+    .rec-num,.ranknum{background:#102A43;color:#fff}
     .strategy-card{border-left:3px solid var(--blue)}
     .subchoices,.quick-subpanel{background:#fafbfc;border-color:#eef1f5}
     .rel-note,.impact524{background:#f7f9fc;border-color:#edf0f4;color:#475467}
-    .rel-logo{background:#f1f5ff;color:#245fcf}
-    .clear-all{border-color:#dfe6f0;color:#245fcf}
+    .rel-logo{background:#EAF6FA;color:#006B8F}
+    .clear-all{border-color:#dfe6f0;color:#006B8F}
 
     /* Home: mostly white; blue is an action color rather than a backdrop. */
     .home-stage{margin:0}
     .home-hero{background:#fff;color:var(--text);border:0;border-radius:24px;padding:20px 18px 18px;box-shadow:0 8px 28px rgba(16,24,40,.055)}
-    .home-hero:before{width:150px;height:150px;border:0;background:radial-gradient(circle,rgba(36,107,253,.09),rgba(36,107,253,0) 70%);right:-35px;top:-50px}
+    .home-hero:before{width:150px;height:150px;border:0;background:radial-gradient(circle,rgba(0,119,166,.09),rgba(0,119,166,0) 70%);right:-35px;top:-50px}
     .home-hero:after{content:none}
-    .eyebrow{color:#246bfd;opacity:1;font-size:10px;letter-spacing:.11em}
-    .home-hero h2{color:#172033;font-size:28px;line-height:1.15;margin:14px 0 14px}
-    .home-hero p{color:#667085;font-size:13px;line-height:1.5}
+    .eyebrow{color:#0077A6;opacity:1;font-size:10px;letter-spacing:.11em}
+    .home-hero h2{color:#102A43;font-size:28px;line-height:1.15;margin:14px 0 14px}
+    .home-hero p{color:#50657A;font-size:13px;line-height:1.5}
     .home-minirow{gap:8px;margin-top:14px}
-    .home-mini{background:#f7f9fc;border:0;color:#667085;border-radius:13px;padding:10px 11px}
-    .home-mini b{color:#172033}
-    .hero-cta{background:var(--blue);color:#fff;border-radius:14px;box-shadow:0 6px 16px rgba(36,107,253,.18)}
+    .home-mini{background:#f7f9fc;border:0;color:#50657A;border-radius:13px;padding:10px 11px}
+    .home-mini b{color:#102A43}
+    .hero-cta{background:var(--blue);color:#fff;border-radius:14px;box-shadow:0 6px 16px rgba(0,119,166,.18)}
     .hero-foot{color:#98a2b3}
     .home-expert{margin-top:20px;padding:20px 18px;background:#f6f7fa;border-radius:22px}
     .home-expert h3{margin:0 0 10px;font-size:18px;line-height:1.3}
@@ -96,29 +96,29 @@
     .home-expert-links h3{font-size:15px;line-height:1.3;margin:0 0 8px}
     .home-expert-links button{display:block;background:transparent;color:var(--blue);padding:8px 0;text-align:left;font-size:14px}
     .snapshot{background:#f8fafc;border:0;box-shadow:none;padding:14px 15px}
-    .slot{background:#e9edf2}.slot.used{background:#246bfd}
+    .slot{background:#e9edf2}.slot.used{background:#0077A6}
     .home-grid{gap:9px}
     .home-tile,.home-tile:nth-child(1),.home-tile:nth-child(2),.home-tile:nth-child(3),.home-tile:nth-child(4){background:#fff;border:1px solid #f0f2f5;box-shadow:0 4px 16px rgba(16,24,40,.035);border-radius:18px;min-height:118px}
     .home-tile:active{background:#f8fafc}
     .tile-icon{font-size:25px;margin-bottom:9px}
     .insight{background:#fff;border:1px solid #f0f2f5;box-shadow:0 5px 18px rgba(16,24,40,.04);border-radius:18px}
-    .insight-label{color:#246bfd}.source-badge{background:#eef9f3;color:#147a55}
+    .insight-label{color:#0077A6}.source-badge{background:#EAF6FA;color:#006B8F}
 
     /* Results: emphasize the decision, not every data point. */
     .list{gap:12px}
     .simple-rec{padding:16px 15px;border:0;box-shadow:0 6px 22px rgba(16,24,40,.055)}
     .simple-rec .item-title{font-size:15px;line-height:1.25}
-    .simple-rec .meta{color:#7a8493}
-    .rec-bonus{font-size:17px;letter-spacing:-.25px;color:#172033}
-    .reason-list{gap:5px}.reason-item{color:#3d6f5c}
+    .simple-rec .meta{color:#50657A}
+    .rec-bonus{font-size:17px;letter-spacing:-.25px;color:#102A43}
+    .reason-list{gap:5px}.reason-item{color:#006B8F}
     .details-clean{border-top-color:#f0f2f5}
-    .pill{font-weight:750}.green{background:#eef8f3;color:#147a55}.amber{background:#fff7e8;color:#9b5b08}.blue{background:#f0f5ff;color:#245fcf}.red{background:#fff1f0;color:#b42318}
+    .pill{font-weight:750}.green{background:#EAF6FA;color:#006B8F}.amber{background:#fff7e8;color:#9b5b08}.blue{background:#f0f5ff;color:#006B8F}.red{background:#fff1f0;color:#b42318}
     .other-card{background:#fbfcfd;border:0;box-shadow:none}
     .note,.warningbox{box-shadow:none}
 
     /* Navigation stays neutral so the selected destination is the only blue element. */
     .tabs{background:rgba(255,255,255,.97);border-top-color:#eef1f5;box-shadow:0 -5px 18px rgba(16,24,40,.035)}
-    .tab{color:#8b95a5}.tab.active{color:#246bfd}
+    .tab{color:#50657A}.tab.active{color:#0077A6}
 
     @media(max-width:430px){
       .content{padding:16px 14px 20px}
@@ -137,15 +137,15 @@
     .rec-buttons{align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr))}
     .rec-buttons>.btn{margin:0!important;display:flex!important;align-items:center;justify-content:center;min-height:52px;width:100%;font:700 13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;padding:11px 10px}
     .save-card{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px;margin-top:9px;font-size:13px}
-    .save-card[aria-pressed="true"]{background:#eef4ff;color:#205ecf;border-color:#b8ccf7}
-    .ownership-actions{margin-top:10px;font-size:12px;color:#667085}
+    .save-card[aria-pressed="true"]{background:#EAF6FA;color:#006B8F;border-color:#b8ccf7}
+    .ownership-actions{margin-top:10px;font-size:12px;color:#50657A}
     .ownership-actions summary{cursor:pointer;padding:7px 0;font-weight:600}
     .ownership-actions .row{align-items:stretch;gap:8px;margin-top:7px}
     .ownership-actions button{flex:1;min-width:0;font-size:12px;line-height:1.35}
     .lifestyle-check{margin-top:11px;padding:10px 12px;border-radius:12px;background:#f7f9fc;color:#475467;font-size:12px;line-height:1.5}
     .shortlist-table{width:100%;border-collapse:collapse;font-size:12px}
     .shortlist-table th,.shortlist-table td{padding:9px 6px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-    .shortlist-table th{color:#667085;font-weight:600}
+    .shortlist-table th{color:#50657A;font-weight:600}
     .shortlist-table th:first-child{width:40%}
     @media(max-width:350px){.rec-buttons{grid-template-columns:1fr}}
 
@@ -177,8 +177,8 @@
     .credit-setup button,.credit-heading button{min-height:44px}
     @media(max-width:480px){.credit-form .formgrid{grid-template-columns:1fr}}
   </style>
-<link rel="stylesheet" href="redesign.css?v=12" />
-<link rel="stylesheet" href="motion.css" />
+<link rel="stylesheet" href="redesign.css?v=13" />
+<link rel="stylesheet" href="motion.css?v=13" />
 <style>
 .consumer-policies{margin:24px 0 12px;padding:16px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
 .consumer-policies details{margin:8px 0}.consumer-policies summary{cursor:pointer;padding:6px 0;font-weight:600}.consumer-policies p{margin:0 0 10px}.consumer-offer-note{font-size:13px;line-height:1.5;margin:10px 0;color:var(--muted)}
@@ -585,9 +585,9 @@ function bonusEligibilityInfo(o){
 }
 function bonusEligibilityText(o){
   const e=bonusEligibilityInfo(o);if(!e.warnings.length)return '';
-  const tone=e.likely?'#9b2c2c':e.needsReview?'#7a5a00':'#365d96';
+  const tone=e.likely?'#9b2c2c':e.needsReview?'#7a5a00':'#006B8F';
   const label=e.likely?'Welcome bonus eligibility':e.needsReview?'Welcome bonus eligibility — needs review':'Prior-card history';
-  return `<div class="small" style="margin-top:7px;color:${tone}"><b>${label}:</b> ${e.warnings[0]}${e.rule?.verifiedDate?` <span style="color:#667085">• issuer wording checked ${e.rule.verifiedDate}</span>`:''}</div>`
+  return `<div class="small" style="margin-top:7px;color:${tone}"><b>${label}:</b> ${e.warnings[0]}${e.rule?.verifiedDate?` <span style="color:#50657A">• issuer wording checked ${e.rule.verifiedDate}</span>`:''}</div>`
 }
 function setOwnedCardMode(mode,returnView=null){
   data.profile.ownedCardMode=mode;
@@ -628,7 +628,7 @@ function clearAllRelationships(){data.profile.relationships={bofaPersonal:'none'
 function relationshipSummary(){const r=data.profile.relationships||{};const a=[];const pm={member:'BofA Member','preferred-plus':'BofA Preferred Plus','preferred-honors':'BofA Preferred Honors',premier:'BofA Premier'};const bm={gold:'BofA Business Gold',platinum:'BofA Business Platinum','platinum-honors':'BofA Business Platinum Honors'};if(pm[r.bofaPersonal])a.push(pm[r.bofaPersonal]);if(bm[r.bofaBusiness])a.push(bm[r.bofaBusiness]);if(r.citi==='citigold')a.push('Citigold');if(r.citi==='private')a.push('Citigold Private Client');if(r.schwab&&r.schwab!=='none')a.push('Schwab');if(r.morganStanley&&r.morganStanley!=='none')a.push('Morgan Stanley');if(r.robinhood==='investor')a.push('Robinhood');if(r.robinhood==='gold')a.push('Robinhood Gold');if(r.robinhood==='gold-card')a.push('Robinhood Gold Card');if(r.fidelity&&r.fidelity!=='none')a.push('Fidelity');if(r.bilt==='member')a.push('Bilt member');if(r.bilt==='card')a.push('Bilt cardholder');if(r.chase&&r.chase!=='none')a.push(r.chase==='private'?'Chase Private Client / J.P. Morgan':'Chase banking');if(r.wells==='banking')a.push('Wells Fargo');if(r.usbank==='banking')a.push('U.S. Bank');if(r.usbank==='smartly-10k')a.push('U.S. Bank Smartly $10K+');if(r.usbank==='smartly-50k')a.push('U.S. Bank Smartly $50K+');if(r.usbank==='smartly-100k')a.push('U.S. Bank Smartly $100K+');if(r.sofi==='member')a.push('SoFi');if(r.navy==='member')a.push('Navy Federal');if(r.penfed==='member')a.push('PenFed');if(r.capitalone==='banking')a.push('Capital One');if(r.pnc==='banking')a.push('PNC');if(r.ally==='banking')a.push('Ally');if(r.usaa==='member')a.push('USAA');if(r.vanguard==='investor')a.push('Vanguard');if(r.etrade==='investor')a.push('E*TRADE');return a.length?a.join(', '):'None saved'}
 function bofaTierBonus(type){const r=data.profile.relationships||{};if(type==='Business')return ({gold:0.25,platinum:0.50,'platinum-honors':0.75})[r.bofaBusiness]||0;return ({member:0.10,'preferred-plus':0.25,'preferred-honors':0.50,premier:0.75})[r.bofaPersonal]||0}
 function bofaOngoingInfo(o){if(data.profile.applyRelationships===false||o.issuer!=='Bank of America')return null;const name=String(o.name||'').toLowerCase(),bonus=bofaTierBonus(o.type);if(!bonus)return null;let baseGeneral=null,travelDining=null,label='';if(name.includes('unlimited cash rewards')){baseGeneral=1.5;label='unlimited cash back'}else if(name.includes('premium rewards elite')||name==='premium rewards'){baseGeneral=1.5;travelDining=2.0;label='points redeemable for cash'}else if(name.includes('customized cash rewards')){const choice=3*(1+bonus);return {choiceRate:choice,bonus,label:'choice-category cash back'}}else{return null}const general=baseGeneral*(1+bonus);const td=travelDining?travelDining*(1+bonus):null;const spend=annualSpendAmount();const annual=spend?spend*general/100:null;const benchmark=spend?spend*0.02:null;return {generalRate:general,travelDiningRate:td,bonus,label,spend,annual,incrementalVs2:annual&&benchmark?annual-benchmark:null}}
-function bofaOngoingText(o){const x=bofaOngoingInfo(o);if(!x)return '';if(x.choiceRate){const cp=cashPromoInfo(o);const label=cp&&cp.relationshipAdjusted?'After the first-year promotion':'Relationship earning potential';return `<div class="small" style="margin-top:6px;color:#365d96"><b>${label}:</b> up to ${x.choiceRate.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')}% in the eligible choice category under current terms and category caps.</div>`;}let t=`<div class="small" style="margin-top:6px;color:#365d96"><b>Relationship earning potential:</b> ${x.generalRate.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')}% equivalent on general purchases`;if(x.travelDiningRate)t+=` and ${x.travelDiningRate.toFixed(2)} points/$ on travel & dining`;t+='.';if(x.annual)t+=` At ${annualSpendLabel()}, that is about <b>${fmt(Math.round(x.annual))}/year</b> on general spend before annual fees, credits, or redemption differences.`;t+='</div>';return t}
+function bofaOngoingText(o){const x=bofaOngoingInfo(o);if(!x)return '';if(x.choiceRate){const cp=cashPromoInfo(o);const label=cp&&cp.relationshipAdjusted?'After the first-year promotion':'Relationship earning potential';return `<div class="small" style="margin-top:6px;color:#006B8F"><b>${label}:</b> up to ${x.choiceRate.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')}% in the eligible choice category under current terms and category caps.</div>`;}let t=`<div class="small" style="margin-top:6px;color:#006B8F"><b>Relationship earning potential:</b> ${x.generalRate.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')}% equivalent on general purchases`;if(x.travelDiningRate)t+=` and ${x.travelDiningRate.toFixed(2)} points/$ on travel & dining`;t+='.';if(x.annual)t+=` At ${annualSpendLabel()}, that is about <b>${fmt(Math.round(x.annual))}/year</b> on general spend before annual fees, credits, or redemption differences.`;t+='</div>';return t}
 function cashPromoInfo(o){
   const publicRate=Number(o?.promoCashBackRate||0);
   if(publicRate<=0)return null;
@@ -659,11 +659,11 @@ function cashPromoText(o){
     ? `🔥 <b>First-year cash back: up to ${rate}%</b> in ${p.category} with your BofA relationship`
     : `🔥 <b>First-year cash back: ${publicRate}%</b> in ${p.category}`;
   let detail=p.relationshipAdjusted
-    ? `<div class="small" style="margin-top:3px;color:#365d96">${publicRate}% public first-year rate without the relationship boost • after year 1: up to ${after}% with your relationship.</div>`
+    ? `<div class="small" style="margin-top:3px;color:#006B8F">${publicRate}% public first-year rate without the relationship boost • after year 1: up to ${after}% with your relationship.</div>`
     : '';
-  if(p.relationshipAdjusted && p.relationshipRule)detail+=`<div class="small" style="margin-top:3px;color:#667085">Relationship bonus applies to the normal 3% category earnings, not the additional 3% first-year promotional bonus.</div>`;
-  if(p.cap)detail+=`<div class="small" style="margin-top:3px;color:#667085">${p.cap}</div>`;
-  return `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#f0f9f3;color:#176b3a">${headline}${detail}</div>`;
+  if(p.relationshipAdjusted && p.relationshipRule)detail+=`<div class="small" style="margin-top:3px;color:#50657A">Relationship bonus applies to the normal 3% category earnings, not the additional 3% first-year promotional bonus.</div>`;
+  if(p.cap)detail+=`<div class="small" style="margin-top:3px;color:#50657A">${p.cap}</div>`;
+  return `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#EAF6FA;color:#006B8F">${headline}${detail}</div>`;
 }
 function rotatingQuarter(o,today=creditToday()){
   return (o?.rotatingCalendar||[]).find(q=>q.start<=today&&today<=q.end)||null;
@@ -701,9 +701,9 @@ function categoryCashBackText(o){
   const label=x.categoryType==='rotating'?'Rotating category cash back':'Category cash back';
   const headline=x.kind==='first-year-match'?`${stated}% earned + first-year match = <b>${rate}% effective</b>`:`<b>${label}: ${rate}%</b>`;
   let t=`<div style="margin-top:9px;padding:9px 11px;border-radius:11px;background:#fff8e8;color:#7a4b00">${icon} ${headline} — ${x.category}`;
-  if(x.kind==='first-year-match')t+=`<div class="small" style="margin-top:3px;color:#667085">The extra match is paid after the first year; activation and quarterly spending caps still apply.</div>`;
-  if(x.period)t+=`<div class="small" style="margin-top:3px;color:#667085">${x.period}</div>`;
-  if(x.cap)t+=`<div class="small" style="margin-top:3px;color:#667085">${x.cap}</div>`;
+  if(x.kind==='first-year-match')t+=`<div class="small" style="margin-top:3px;color:#50657A">The extra match is paid after the first year; activation and quarterly spending caps still apply.</div>`;
+  if(x.period)t+=`<div class="small" style="margin-top:3px;color:#50657A">${x.period}</div>`;
+  if(x.cap)t+=`<div class="small" style="margin-top:3px;color:#50657A">${x.cap}</div>`;
   return t+'</div>';
 }
 function peakCashBackRate(o){
@@ -759,12 +759,12 @@ function catchAllCashText(o){
   const e=x.effective.toFixed(3).replace(/0+$/,'').replace(/\.$/,'');
   const b=x.base.toFixed(3).replace(/0+$/,'').replace(/\.$/,'');
   const rel=x.relationshipBoost
-    ? ` <span style="color:#667085">(base ${b}% + saved relationship tier)</span>`
-    : ` <span style="color:#667085">(base ${b}%)</span>`;
-  let t=`<div class="small" style="margin-top:6px;color:#0b6b3a"><b>Cash back everywhere:</b> ${e}%${rel}</div>`;
-  if(x.note)t+=`<div class="small" style="margin-top:2px;color:#667085">${x.note}</div>`;
+    ? ` <span style="color:#50657A">(base ${b}% + saved relationship tier)</span>`
+    : ` <span style="color:#50657A">(base ${b}%)</span>`;
+  let t=`<div class="small" style="margin-top:6px;color:#006B8F"><b>Cash back everywhere:</b> ${e}%${rel}</div>`;
+  if(x.note)t+=`<div class="small" style="margin-top:2px;color:#50657A">${x.note}</div>`;
   const spend=annualSpendAmount();
-  if(spend)t+=`<div class="small" style="margin-top:2px;color:#365d96">At ${annualSpendLabel()}, that rate is about <b>${fmt(Math.round(spend*x.effective/100))}/year</b> before annual fees, category bonuses, caps, or credits.</div>`;
+  if(spend)t+=`<div class="small" style="margin-top:2px;color:#006B8F">At ${annualSpendLabel()}, that rate is about <b>${fmt(Math.round(spend*x.effective/100))}/year</b> before annual fees, category bonuses, caps, or credits.</div>`;
   return t
 }
 function cashBackRateScore(o){
@@ -1072,7 +1072,7 @@ function cashRewardText(o){
   const x=cashRedemptionInfo(o);if(!x.cpp)return '';
   const pct=(x.cpp).toFixed(2).replace(/0+$/,'').replace(/\.$/,'');
   const mode=x.kind==='cash'?'true cash-back rewards':x.kind==='equivalent'?`points readily redeemable at about ${pct}¢ each`:`points redeemable for cash at about ${pct}¢ each`;
-  return `<div class="small" style="margin-top:6px;color:#0b6b3a"><b>Cash-back treatment:</b> ${mode}. Cardimize uses cash redemption value—not travel valuation—for this recommendation.</div>`;
+  return `<div class="small" style="margin-top:6px;color:#006B8F"><b>Cash-back treatment:</b> ${mode}. Cardimize uses cash redemption value—not travel valuation—for this recommendation.</div>`;
 }
 // Cents per point for a direct redemption. The existing estimates model transfers.
 const travelRedemptions={
@@ -1121,9 +1121,9 @@ function bonusValueWithoutFreeNightsText(o){
       const cash=Number(o.bonus||0);
       const isTransferableInk = o.issuer==='Chase' && /Ink Business (Unlimited|Cash)/i.test(String(o.name||'')) && (o.tags||[]).includes('ultimate rewards');
       const potential = isTransferableInk
-        ? `<div class="small" style="margin-top:2px;color:#365d96"><b>Potential travel value:</b> about ${fmt(Math.round(cash*1.75))}–${fmt(Math.round(cash*2.05))} if these rewards are combined with an eligible Chase Ultimate Rewards card that supports partner transfers, using Cardimize's estimated UR valuation range.</div><div class="small" style="margin-top:2px;color:#667085">*Potential travel value is estimated only and is not a guaranteed cash value.</div>`
+        ? `<div class="small" style="margin-top:2px;color:#006B8F"><b>Potential travel value:</b> about ${fmt(Math.round(cash*1.75))}–${fmt(Math.round(cash*2.05))} if these rewards are combined with an eligible Chase Ultimate Rewards card that supports partner transfers, using Cardimize's estimated UR valuation range.</div><div class="small" style="margin-top:2px;color:#50657A">*Potential travel value is estimated only and is not a guaranteed cash value.</div>`
         : '';
-      return `<div class="small" style="margin-top:5px"><b>Cash value:</b> ${fmt(cash)} <span style="color:#667085">(fixed cash amount)</span></div>${potential}`;
+      return `<div class="small" style="margin-top:5px"><b>Cash value:</b> ${fmt(cash)} <span style="color:#50657A">(fixed cash amount)</span></div>${potential}`;
     }
     return '';
   }
@@ -1132,19 +1132,19 @@ function bonusValueWithoutFreeNightsText(o){
   const totalLow=v.low+extraCash, totalHigh=v.high+extraCash;
   const totalRange=totalLow===totalHigh?fmt(totalLow):`${fmt(totalLow)}–${fmt(totalHigh)}`;
   const extraCashLabel=v.currency==='bilt'?'Bilt Cash':'cash';
-  const extraCashText=extraCash?`<div class="small" style="margin-top:2px"><b>Additional fixed ${extraCashLabel}:</b> ${fmt(extraCash)}</div><div class="small" style="margin-top:2px;color:#365d96"><b>Estimated total sign-up bonus value:</b> ${totalRange}</div>`:'';
-  const cert=/free night/i.test(String(o.unit||'')+' '+String(o.offerNote||''))?`<div class="small" style="margin-top:2px;color:#667085">Point estimate covers the points portion of the offer.</div>`:'';
+  const extraCashText=extraCash?`<div class="small" style="margin-top:2px"><b>Additional fixed ${extraCashLabel}:</b> ${fmt(extraCash)}</div><div class="small" style="margin-top:2px;color:#006B8F"><b>Estimated total sign-up bonus value:</b> ${totalRange}</div>`:'';
+  const cert=/free night/i.test(String(o.unit||'')+' '+String(o.offerNote||''))?`<div class="small" style="margin-top:2px;color:#50657A">Point estimate covers the points portion of the offer.</div>`:'';
   if(v.direct){
     return `<div class="small"><b>Standard travel redemption:</b> ${fmt(v.low)} for ${v.direct.method} (${v.direct.cpp}¢ per point or mile).</div>
       <div class="small"><b>Estimated transfer partner value:</b> ${bonusDollarRange({low:v.transferLow,high:v.high})}</div>
       <div class="small">Actual value depends on the partner, transfer ratio and award availability. These are alternative ways to redeem the same rewards.</div>${extraCashText}${cert}`;
   }
-  const bofaPotential=v.currency==='bofa'&&String(o.name||'').toLowerCase().includes('premium rewards elite')?`<div class="small" style="margin-top:2px;color:#365d96"><b>Potential airfare value:</b> up to about ${fmt(Math.round(Number(o.bonus||0)*0.0125))} if points receive the card's current 20% airfare savings when redeemed under eligible terms.</div>`:'';
+  const bofaPotential=v.currency==='bofa'&&String(o.name||'').toLowerCase().includes('premium rewards elite')?`<div class="small" style="margin-top:2px;color:#006B8F"><b>Potential airfare value:</b> up to about ${fmt(Math.round(Number(o.bonus||0)*0.0125))} if points receive the card's current 20% airfare savings when redeemed under eligible terms.</div>`:'';
   if(v.program){
     const label=v.program.cruiseValue?'Eligible cruise redemption value':v.program.fixedCashEquivalent?'Cash-equivalent value':'Estimated point value';
     return `<div class="small" style="margin-top:5px"><b>${label}:</b> ${range}. ${v.program.detail} <a href="${v.program.url}" target="_blank" rel="noopener noreferrer">Redemption terms</a></div>${extraCashText}`;
   }
-  return `<div class="small" style="margin-top:5px"><b>Estimated point value:</b> ${range} <span style="color:#667085">(${v.cppLow.toFixed(2)}–${v.cppHigh.toFixed(2)}¢/pt)</span></div>${extraCashText}${bofaPotential}<div class="small" style="margin-top:2px;color:#667085">*Estimated redemption value only; actual value can vary significantly.</div>${cert}`;
+  return `<div class="small" style="margin-top:5px"><b>Estimated point value:</b> ${range} <span style="color:#50657A">(${v.cppLow.toFixed(2)}–${v.cppHigh.toFixed(2)}¢/pt)</span></div>${extraCashText}${bofaPotential}<div class="small" style="margin-top:2px;color:#50657A">*Estimated redemption value only; actual value can vary significantly.</div>${cert}`;
 }
 
 
@@ -1165,7 +1165,7 @@ function bestPointCategory(o){return pointCategoryInfos(o).sort((a,b)=>b.rate-a.
 function pointEarningText(o){
   const ca=pointCatchAllInfo(o),cats=pointCategoryInfos(o);if(!ca&&!cats.length)return '';
   const top=cats.sort((a,b)=>b.rate-a.rate).slice(0,4);
-  let t='<div class="small" style="margin-top:7px;color:#365d96"><b>Points & miles earning:</b> ';
+  let t='<div class="small" style="margin-top:7px;color:#006B8F"><b>Points & miles earning:</b> ';
   const pieces=[];
   if(ca)pieces.push(`<b>${ca.rate}X</b> on other eligible purchases`);
   top.forEach(x=>pieces.push(`<b>${x.rate}X</b> ${x.category}`));
@@ -1175,12 +1175,12 @@ function pointEarningText(o){
     const low=best.estimatedLow.toFixed(1), high=best.estimatedHigh.toFixed(1);
     const pct=low===high?`${low}%`:`${low}%–${high}%`;
     const label=v.cruiseValue?'Eligible cruise reward value':'Estimated category reward value';
-    t+=`<div class="small" style="margin-top:3px;color:#0b6b3a"><b>${label}:</b> ${pct} on ${best.category}.</div>`;
+    t+=`<div class="small" style="margin-top:3px;color:#006B8F"><b>${label}:</b> ${pct} on ${best.category}.</div>`;
   }
-  else if(best&&v)t+=`<div class="small" style="margin-top:3px;color:#0b6b3a"><b>Estimated category reward value:</b> about ${best.estimatedLow.toFixed(1)}%–${best.estimatedHigh.toFixed(1)}% on ${best.category} using Cardimize's ${v.low.toFixed(2)}–${v.high.toFixed(2)}¢/${v.label.includes('miles')?'mile':'point'} valuation range.</div>`;
+  else if(best&&v)t+=`<div class="small" style="margin-top:3px;color:#006B8F"><b>Estimated category reward value:</b> about ${best.estimatedLow.toFixed(1)}%–${best.estimatedHigh.toFixed(1)}% on ${best.category} using Cardimize's ${v.low.toFixed(2)}–${v.high.toFixed(2)}¢/${v.label.includes('miles')?'mile':'point'} valuation range.</div>`;
   if(!v)t+='<div class="small" style="margin-top:3px">Dollar-equivalent reward rate unavailable.</div>';
-  if(best?.capNote)t+=`<div class="small" style="margin-top:2px;color:#667085">${best.capNote}</div>`;
-  if(o.pointsEarnNote)t+=`<div class="small" style="margin-top:2px;color:#667085">${o.pointsEarnNote}</div>`;
+  if(best?.capNote)t+=`<div class="small" style="margin-top:2px;color:#50657A">${best.capNote}</div>`;
+  if(o.pointsEarnNote)t+=`<div class="small" style="margin-top:2px;color:#50657A">${o.pointsEarnNote}</div>`;
   return t;
 }
 function pointsRateScore(o){
@@ -1312,7 +1312,7 @@ function offerVisualBadgesHTML(o){
 function perksHTML(o){
   const perks=Array.isArray(o.perks)?o.perks.filter(Boolean):[];
   if(!perks.length)return '';
-  return `<div style="margin-top:9px"><div class="small"><b>Key card perks</b></div>${perks.map(p=>`<div class="small" style="margin-top:4px;color:#157347">✓ ${p}</div>`).join('')}</div>`;
+  return `<div style="margin-top:9px"><div class="small"><b>Key card perks</b></div>${perks.map(p=>`<div class="small" style="margin-top:4px;color:#006B8F">✓ ${p}</div>`).join('')}</div>`;
 }
 function valuationInfoHTML(){
   return `<details class="card" style="margin-top:14px"><summary><b>How Cardimize values points</b></summary><div class="small" style="margin-top:9px"><b>Estimated values only.</b> Travel results use the low estimate for bonus value and return on spending. For transferable points, the range includes standard redemption and potential partner transfers. Airline and hotel award values vary by booking. No estimate is guaranteed. When Cash back is selected, Cardimize instead uses the reward's cash redemption value and does not substitute a higher travel valuation.</div><div class="small" style="margin-top:8px">Cardimize uses valuation ranges rather than a single fixed value. Current ranges include Bank of America points, Hyatt, Marriott, Hilton, IHG, Wyndham, Choice, Bilt, Chase Ultimate Rewards, Amex Membership Rewards, Citi ThankYou, Capital One miles, and Wells Fargo Rewards, plus Atmos, United MileagePlus, Southwest Rapid Rewards, AAdvantage, Avios, Aeroplan, and Flying Blue.</div><div class="small" style="margin-top:8px">Airline ranges reviewed ${AIRLINE_VALUATIONS_REVIEWED}. References include <a href="https://www.nerdwallet.com/travel/learn/airline-miles-and-hotel-points-valuations" target="_blank" rel="noopener noreferrer">NerdWallet</a>, <a href="https://frequentmiler.com/reasonable-redemption-values-rrvs/" target="_blank" rel="noopener noreferrer">Frequent Miler</a>, and <a href="https://thepointsguy.com/loyalty-programs/monthly-valuations?mod=article_inline" target="_blank" rel="noopener noreferrer">The Points Guy</a>.</div><div class="small" style="margin-top:8px">Verified welcome free-night awards contribute estimated accommodation savings. The low estimate counts 60% of a lower room-savings assumption to allow for awards going unused. The high estimate assumes all awards are used at a higher room-savings assumption. An award that expires unused saves $0. Cash and raw-points rankings use the cash or points in the offer. Annual and spending-based perks outside the welcome offer are excluded.</div></details>`;
@@ -1631,7 +1631,7 @@ function browseCards(){showView('offersView')}
 let addCardFilter='both';
 function walletRecommendationToggleHTML(){
   const include=(data.profile.ownedCardMode||'include')==='include';
-  return `<div class="card" style="margin-bottom:14px"><label for="walletIncludeHeld" class="between" style="gap:14px;cursor:pointer"><span><b>Include cards I already hold</b><span class="small" style="display:block;margin-top:5px">Allow these cards in new-card recommendations. Verified issuer welcome-bonus rules still apply.</span></span><input id="walletIncludeHeld" type="checkbox" role="switch" aria-label="Include cards I already hold" ${include?'checked':''} onchange="setOwnedCardMode(this.checked?'include':'exact','cardsView')" style="width:24px;height:24px;flex:0 0 24px;accent-color:#3865f4"></label><div class="small" style="margin-top:8px">${include?'On — currently held cards can be recommended.':'Off — currently held cards are excluded.'}</div></div>`;
+  return `<div class="card" style="margin-bottom:14px"><label for="walletIncludeHeld" class="between" style="gap:14px;cursor:pointer"><span><b>Include cards I already hold</b><span class="small" style="display:block;margin-top:5px">Allow these cards in new-card recommendations. Verified issuer welcome-bonus rules still apply.</span></span><input id="walletIncludeHeld" type="checkbox" role="switch" aria-label="Include cards I already hold" ${include?'checked':''} onchange="setOwnedCardMode(this.checked?'include':'exact','cardsView')" style="width:24px;height:24px;flex:0 0 24px;accent-color:#0077A6"></label><div class="small" style="margin-top:8px">${include?'On — currently held cards can be recommended.':'Off — currently held cards are excluded.'}</div></div>`;
 }
 
 function showAddCard(){const box=$('#addCardBox');if(!box)return;addCardFilter='both';box.innerHTML=`<div class="card" style="margin-bottom:12px"><h3>Add card</h3><div class="small">CARD DATABASE</div><div class="row" style="margin:8px 0 12px;flex-wrap:wrap"><button id="acfPersonal" class="btn ghost" onclick="setAddCardFilter('personal')">Personal</button><button id="acfBusiness" class="btn ghost" onclick="setAddCardFilter('business')">Business</button><button id="acfBoth" class="btn" onclick="setAddCardFilter('both')">Both</button></div><div class="field"><label class="field-label" for="cardSearch">Find your card</label><input id="cardSearch" placeholder="Search card or issuer — e.g. Sapphire, Amex Gold, Atmos" oninput="renderCardSearch()"><div id="cardSearchResults" class="list" style="margin-top:8px"></div><div class="help">Choose a card to prefill type, annual fee, and normal 5/24 treatment. Can't find it? Add it manually below.</div></div><div class="subbox"><div class="formgrid"><div class="field"><label class="field-label" for="cn">Card name</label><textarea class="namebox" id="cn" placeholder="Card name"></textarea></div><div class="field"><label class="field-label" for="ct">Card type</label><select id="ct"><option>Business</option><option>Personal</option></select></div><div class="field"><label class="field-label" for="caf">Annual fee</label><input id="caf" type="number" placeholder="Annual fee"></div><div class="field"><label class="field-label" for="co">Account open date</label><input id="co" type="date"></div></div><div id="selectedCardMeta" class="help"></div></div><div class="subbox"><label class="field-label" for="c524">5/24 treatment</label><select id="c524"><option value="auto">Auto / based on reporting</option><option value="count">Force: counts toward 5/24</option><option value="nocount">Force: does not count toward 5/24</option></select><label class="small" style="display:block;margin:10px 0"><input id="cr" type="checkbox" style="width:auto"> Reports as personal account</label><div class="help">Use an override only when you know the account should be treated differently.</div></div><div class="subbox"><label class="field-label" for="cbonus">Welcome bonus history (optional)</label><select id="cbonus"><option value="unknown">Unknown / not sure</option><option value="yes">Yes — I received the welcome bonus</option><option value="no">No — I did not receive the welcome bonus</option></select><div class="field" style="margin-top:10px"><label class="field-label" for="cbonusdate">Bonus received date (if known)</label><input id="cbonusdate" type="date"></div><div class="help">This helps Cardimize flag Chase/Amex welcome-offer restrictions. Current application terms still control.</div></div><button style="margin-top:12px" onclick="addCard()">Save card</button></div>`}
@@ -1780,7 +1780,7 @@ function subReturnText(o){
   if(!r)return '';
   const pct=subReturnPercent(r);
   const label=r.cruiseValue?'Cruise bonus value per dollar of required spend':r.estimated?'Estimated bonus return on required spend':'Cash bonus return on required spend';
-  return `<div class="small" style="margin-top:5px;color:#365d96"><b>${label}:</b> ${pct}</div><div class="small" style="margin-top:2px;color:#667085">Value of the bonus tied to this spending requirement ÷ required spend. Excludes purchase rewards, annual fees, and ongoing benefits.</div>`;
+  return `<div class="small" style="margin-top:5px;color:#006B8F"><b>${label}:</b> ${pct}</div><div class="small" style="margin-top:2px;color:#50657A">Value of the bonus tied to this spending requirement ÷ required spend. Excludes purchase rewards, annual fees, and ongoing benefits.</div>`;
 }
 function refinementRewardFocus(){
   const ints=data.profile.interests||[];
@@ -2884,7 +2884,7 @@ function travelBonusSummaryHTML(o){
   const net=netWelcomeBonusRange(o,value);
   const feeLine=net&&net.low!==value.low?`<br>After first-year fee <b>${bonusDollarRange(net)}</b>`:'';
   const rate=roi?subReturnPercent(roi).replace(/\.0%/g,'%'):'';
-  return `<div class="small" style="color:#365d96;margin:4px 0 10px">Potential value: <b>${bonusDollarRange(value)}</b>${feeLine}${rate?`<br>Return on spending: <b>${rate}</b>`:''}</div>`;
+  return `<div class="small" style="color:#006B8F;margin:4px 0 10px">Potential value: <b>${bonusDollarRange(value)}</b>${feeLine}${rate?`<br>Return on spending: <b>${rate}</b>`:''}</div>`;
 }
 function calmOfferCard(x,rank=0,showReason=false){
   const o=x.offer,fit=x.fit||offerFit(o),checked=!offerDataQuality(o).needsReview;
