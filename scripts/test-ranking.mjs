@@ -445,3 +445,11 @@ const comparison=run('wyndhamComparisonHTML(wyndham)');
 for(const term of ['90,000','100,000','55,000','45,000','$500','180 days','tc49153','tc49154','0.95¢','full annual fee'])assert.ok(comparison.includes(term),term);
 assert.equal(run('bonusNetForRanking(wyndham).high'),run('bonusValueRange(wyndham,45000).high'));
 assert.equal(run('bonusNetForRanking({...wyndham,alternativeOffers:[]}).high'),run('bonusNetForRanking(wyndham).high'));
+
+context.connect={...context.reviewedCatalog.find(o=>o.id===8603),bonus:20000,spend:1000};
+run("data.profile.simpleGoal='travel';data.profile.refineRank='overall'");
+const preview=run("calmOfferCard({offer:connect,fit:{reasons:[],cautions:[]}},1)").split('<details')[0];
+assert.match(preview,/Estimated bonus value <b>\$160–\$200<\/b>/);
+assert.match(preview,/16%–20%<\/b> bonus return on required spend/);
+assert.doesNotMatch(run('travelBonusSummaryHTML({...connect,spend:0})'),/bonus return/);
+assert.equal(run('travelBonusSummaryHTML({...connect,bonus:0})'),'');
