@@ -2016,13 +2016,27 @@ function wyndhamComparisonHTML(o){
     ${current&&cost>0&&delta>0?`<p>Without qualifying hotel spending, the preferred offer saves ${fmt(cost)}. With both bonuses, the alternative wins only above ${(100*cost/delta).toFixed(2)}¢ per point.</p>`:'<p>Recheck both offers with Barclays before choosing.</p>'}
     </div></details>`;
 }
+// Separate, conditional payment credit. Never substitute for the ranked issuer offer.
+function discoverReferralHTML(o){
+  if(o.id!==8802 || o.issuer!=='Discover' || o.name!=='Discover it Cash Back' ||
+     o.status!=='open' || o.bonus!==200 || o.unit!=='cash' || o.af!==0 ||
+     o.spend!==500 || o.spendPeriod!=='3 months' || offerDataQuality(o).needsReview ||
+     isVariablePublicOffer(o) || o.partnerOffer)return '';
+  const age=daysTo('2026-12-27');
+  if(!Number.isFinite(age) || age>0 || age< -7)return '';
+  return `<aside class="application-choice small" style="margin:12px 0;overflow-wrap:anywhere">
+<p><strong>You may earn an extra $100 statement credit.</strong> If Discover shows both bonuses, eligible new cardholders can earn this credit in addition to the $200 welcome bonus. Use the referral link from “Check My Eligibility” through application and approval. Make sure your first payment posts within eight weeks of opening the account and covers at least the minimum due, which must be more than $0.</p>
+<p>Cardimize’s developer may also earn a $100 statement credit, which helps support Cardimize development. Your bonus depends on the developer’s account being in good standing and below Discover’s $500 annual referral cap. This referral does not affect rankings. Check the offer before applying. <a href="https://www.capitalone.com/credit-cards/lp/referrals/discover/dfs-terms-and-conditions/" rel="noopener noreferrer">Discover referral terms</a></p>
+<a class="btn ghost issuer-link" href="https://i.capitalone.com/GCwWaX9JG" rel="sponsored noopener noreferrer">Check Discover’s referral offer</a>
+  </aside>`;
+}
 function issuerLinkHTML(o){
   const dest=officialCardUrl(o),official=safeOfferUrl(dest?.url);
   if(!official)return '';
   const partner=reviewedPartnerOffer(o);
   const notice=`<p class="consumer-offer-note">${o.verified===true&&/^\d{4}-\d{2}-\d{2}$/.test(o.verifiedDate||'')&&!offerDataQuality(o).needsReview?'Last verified: '+htmlSafe(o.verifiedDate)+'. ':'Current terms need verification. '}Offers may change or be personalized. Verify terms with the issuer before applying. Spend only what you can repay; pay your full statement balance on time.</p>`;
   if(partner)return `${notice}<div class="application-choice"><a class="btn ghost issuer-link" href="${htmlSafe(safeOfferUrl(partner.url))}" rel="sponsored noopener noreferrer">View offer / Apply — partner link</a><p class="small">Cardimize may receive compensation if you use this ${partner.type==='referral'?'referral':'partner'} link. The reviewed bonus, spending requirement and fees match the issuer offer. Compensation does not change your ranking.</p><a class="text-link" href="${htmlSafe(official)}" referrerpolicy="no-referrer">View issuer offer directly</a></div>`;
-  return `${notice}<a class="btn ghost issuer-link" href="${htmlSafe(official)}" referrerpolicy="no-referrer">${dest.exact?'View offer / Apply at issuer':'Visit official issuer site'}</a>`;
+  return `${notice}${discoverReferralHTML(o)}<a class="btn ghost issuer-link" href="${htmlSafe(official)}" referrerpolicy="no-referrer">${dest.exact?'View offer / Apply at issuer':'Visit official issuer site'}</a>`;
 }
 function cardHotTipsHTML(o){
   const tips=Array.isArray(o.hotTips)?o.hotTips:[];
