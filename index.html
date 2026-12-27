@@ -187,7 +187,7 @@
 <body>
 <div id="stagingBanner" hidden style="background:#fff3cd;padding:10px 16px;text-align:center;font-weight:700">Staging preview · offers are still under review</div>
 <div class="app">
-  <header class="top"><div class="between"><div><h1 id="title">Cardimize</h1></div><button class="settings-button" aria-label="Settings" onclick="showView('moreView')">⚙ Settings</button></div></header>
+  <header class="top"><div class="between"><div><h1 id="title">Cardimize</h1><div class="sub" id="subtitle">Let your next credit card do something useful.</div></div><button class="settings-button" aria-label="Settings" onclick="showView('moreView')">⚙ Settings</button></div></header>
   <main class="content">
     <section id="homeView"></section>
     <section id="cardsView" class="hidden"></section>
@@ -2814,7 +2814,7 @@ function openFindFlow(){if(data.profile.simpleGoal&&data.profile.setupComplete){
 function changeFindAnswers(){data.profile.editingPreferences=false;simpleGo(0);}
 function home(){
   const returning=data.profile.simpleGoal&&data.profile.setupComplete;
-  return `<div class="calm-home"><h2 style="text-wrap:balance">Let your next credit card do <span class="hero-punch">something useful.</span></h2>
+  return `<div class="calm-home"><div class="preview-tag">LESS GUESSWORK. MORE GOOD STUFF.</div><h2>Your money called.<br><span class="hero-punch">It wants better perks.</span></h2><p class="calm-lead">You do the spending. Let the card do something useful for once.</p>
   ${returning?`<button class="resume-search" onclick="openFindFlow()"><span><b>Your matches missed you.</b><small>Same preferences. Zero repeat interrogation.</small></span><span aria-hidden="true">→</span></button>`:''}
   <div class="goal-label">What are we making your next card do?</div><div class="goal-stack">
   ${[['cash','💵','Earn more cash back','Because “thanks for your purchase” isn’t a reward.'],['travel','✈️','Help pay for travel','Your grocery bill could use a side hustle. Preferably airfare.'],['bonus','🎉','Go big on the welcome bonus','Make the bank roll out the red carpet—in cash or points. Meet the spending requirement. Collect your welcome bonus.']].map(([key,icon,title,sub])=>`<button class="goal-card" onclick="chooseSimpleGoal('${key}')"><span class="goal-icon" aria-hidden="true">${icon}</span><span><b>${title}</b><small>${sub}</small></span><span class="goal-arrow" aria-hidden="true">›</span></button>`).join('')}</div>
