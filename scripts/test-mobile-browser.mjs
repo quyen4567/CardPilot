@@ -210,6 +210,18 @@ test('Cardimize mobile browser journeys', async suite => {
         await visibleText(offers(page).first(), /Annual fee/);
         await capture('initial-recommendations');
       });
+      await journey('travel-ranking', async (page, capture) => {
+        await search(page, origin, /Help pay for travel/);
+        const sort = displayed(page).getByLabel('Sort travel cards');
+        assert.equal(await sort.inputValue(), 'overall');
+        for (const mode of ['efficiency', 'categoryRewards', 'overall']) {
+          await select(sort, mode);
+          assert.equal(await sort.inputValue(), mode);
+          assert.deepEqual(await names(page), [travel]);
+          await layout(page, 'travel ' + mode);
+        }
+        await capture('travel-ranking');
+      });
       await journey('combined-bonus-ranking', async (page, capture) => {
         await search(page, origin, undefined, async budget => {
           assert.equal(await budget.getByLabel('Welcome bonus ranking').inputValue(), 'estimatedBonus');
