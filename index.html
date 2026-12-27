@@ -1845,9 +1845,55 @@ function nextPriority(){
   const rank=data.profile.refineRank;
   return Object.hasOwn(nextPriorityLabels,rank)?rank:'overall';
 }
+function travelSearch(){
+  return data.profile.simpleGoal==='travel' && data.profile.interests?.includes('points');
+}
+function travelEligible(o){
+  const tags=o.tags||[];
+  if(tags.some(t=>['airline','hotel','transferable','cruise'].includes(t)))return true;
+  if(!tags.includes('travel'))return false;
+  // Mixed cash/travel tags can also describe a cash card with a travel category.
+  return !tags.includes('cash')||!!pointCurrency(o)||/\bmiles?\b/i.test(o.unit);
+}
+const travelSortLabels={
+  overall:'Highest bonus value after first-year fee',
+  efficiency:'Highest return on spending',
+  categoryRewards:'Best ongoing rewards'
+};
+function travelMetrics(o){
+  const net=netWelcomeBonusRange(o);
+  const rates=[pointCategoryMid(o),pointCatchAllMid(o)].filter(Number.isFinite);
+  return {overall:net?(net.low+net.high)/2:null,efficiency:subReturnRange(o)?.mid??null,
+    high:Number(historicalHighInfo(o).isHigh),categoryRewards:rates.length?Math.max(...rates):null};
+}
+function rankTravel(pool,rank){
+  const keys=[...new Set([rank,'overall','efficiency','high','categoryRewards'])];
+  return pool.map(match=>({match,metrics:travelMetrics(match.offer)})).sort((a,b)=>{
+    for(const key of keys){
+      const x=a.metrics[key],y=b.metrics[key];
+      if(x!==y)return x===null?1:y===null?-1:y-x;
+    }
+    return b.match.fit.score-a.match.fit.score;
+  }).map(row=>row.match);
+}
+function travelSortHTML(rank){
+  if(!travelSearch())return '';
+  const help={
+    overall:'Sorted by the midpoint of estimated bonus value after the first-year fee. Ties favor higher return on spend, historical highs, then ongoing rewards.',
+    efficiency:'Sorted by estimated bonus midpoint divided by required spend, before fees.',
+    categoryRewards:'Sorted by the highest recorded earning rate adjusted for point value. Some rates require portal bookings.'
+  };
+  const active=Object.hasOwn(travelSortLabels,rank);
+  return `<label for="travelSort">Sort travel cards</label>
+    <select id="travelSort" class="input" style="width:100%" onchange="data.profile.refineRank=this.value;simpleLimit=3;save()">
+    ${active?'':'<option selected disabled>Fine-tuned results</option>'}
+    ${Object.entries(travelSortLabels).map(([key,label])=>`<option value="${key}"${rank===key?' selected':''}>${label}</option>`).join('')}</select>
+    ${active?`<p class="small">${help[rank]} Cards missing this estimate appear last.</p>`:''}`;
+}
 function refinementCandidates(){
   const pool=confirmedMatchingOffers();
   const rank=nextPriority();
+  if(travelSearch()&&Object.hasOwn(travelSortLabels,rank))return rankTravel(pool,rank);
   if(rank==='keeper')return pool.filter(({offer})=>keeperValue(offer)!==null).sort((a,b)=>keeperValue(b.offer).net-keeperValue(a.offer).net);
   if(rank==='hist100'){
     return pool.filter(({offer})=>comparableHistoricalHigh(offer))
@@ -2026,7 +2072,7 @@ function mainIntentMatches(o){
     if(goal==='airline')return t.airline;
     if(goal==='cruise')return t.cruise;
     if(goal==='cash')return cashRewardEligible(o);
-    if(goal==='points')return !!pointCurrency(o)||t.points;
+    if(goal==='points')return travelSearch()?travelEligible(o):!!pointCurrency(o)||t.points;
     if(goal==='premium')return t.premium;
     if(goal==='apr')return t.apr;
     return true;
@@ -2045,7 +2091,7 @@ function broadenIntentMatches(o){
   return false;
 }
 function recommendationPool(){
-  const ranked=rankedOffers().filter(x=>!isSecuredOffer(x.offer));
+  const ranked=rankedOffers().filter(x=>!isSecuredOffer(x.offer)&&(!travelSearch()||travelEligible(x.offer)));
   const exact=ranked.filter(x=>x.fit.status==='consider'&&mainIntentMatches(x.offer));
   const exactFallback=ranked.filter(x=>x.fit.status!=='avoid'&&mainIntentMatches(x.offer));
   const base=exact.length?exact:exactFallback;
@@ -2770,7 +2816,7 @@ function showsNetBonusEstimates(){
 }
 function showsBonusEstimates(){
   const rank=nextPriority();
-  return showsNetBonusEstimates()||rank==='efficiency'||(rank==='overall'&&primaryBonusRank()==='estimatedBonus');
+  return showsNetBonusEstimates()||(!travelSearch()&&rank==='efficiency')||(rank==='overall'&&primaryBonusRank()==='estimatedBonus');
 }
 function compareCashAndTravelBonuses(){
   data.profile.simpleBonusRank='estimatedBonus';
@@ -2801,18 +2847,20 @@ function rankedBonusEstimateHTML(o){
   return high?grossText+returnText+netWelcomeBonusText(o,value,true):'';
 }
 function travelBonusSummaryHTML(o){
-  if(data.profile.simpleGoal!=='travel'||isVariablePublicOffer(o)||!pointsWelcomeBonus(o))return '';
+  if(data.profile.simpleGoal!=='travel'||isVariablePublicOffer(o))return '';
   const value=welcomeBonusValues(o);
-  if(!value?.high||value.lodging||o.bonusRestricted||o.bonusIsCertificate)return '';
+  if(!value?.high||o.bonusRestricted)return '';
   const roi=subReturnRange(o);
+  const net=netWelcomeBonusRange(o,value);
+  const feeLine=net&&net.low!==value.low?`<br>After first-year fee <b>${bonusDollarRange(net)}</b>`:'';
   const rate=roi?subReturnPercent(roi).replace(/\.0%/g,'%'):'';
-  return `<div class="small" style="color:#365d96;margin:4px 0 10px">Estimated bonus value <b>${bonusDollarRange(value)}</b>${rate?`<br><b>${rate}</b> bonus return on required spend`:''}</div>`;
+  return `<div class="small" style="color:#365d96;margin:4px 0 10px">Estimated bonus value <b>${bonusDollarRange(value)}</b>${feeLine}${rate?`<br><b>${rate}</b> bonus return on required spend`:''}</div>`;
 }
 function calmOfferCard(x,rank=0,showReason=false){
   const o=x.offer,fit=x.fit||offerFit(o),checked=!offerDataQuality(o).needsReview;
   const reason=fit.reasons?.find(r=>!r.includes('5/24'))||(showReason?fit.label:'Matches the goals and limits in your search.');
   const caution=fit.cautions?.[0];
-  return `<article class="calm-offer ${rank===1?'best-offer':''}">${rank?`<div class="offer-eyebrow">${rank===1?'THE FRONT-RUNNER':`ALSO IN THE RUNNING · ${rank}`}</div>`:''}<div class="issuer-label">${htmlSafe(o.issuer)} · ${htmlSafe(o.type)}</div><h3>${htmlSafe(o.name)}</h3>${!checked?'<div class="pending-label">Offer needs verification</div>':''}<div class="offer-reward">${htmlSafe(friendlyOfferLabel(o))}</div>${rank&&showsBonusEstimates()?rankedBonusEstimateHTML(o):rank&&checked?travelBonusSummaryHTML(o):''}${checked?offerVisualBadgesHTML(o):''}${earningPreview(o)}<div class="offer-metrics"><div><span>To earn the bonus</span><b>${htmlSafe(o.spend===0?'No minimum purchase amount':currentSpendLabel(o))}</b></div><div><span>Annual fee</span><b>${annualFeeLabel(o)}</b></div></div>${(rank||showReason)?`<p class="fit-line">${htmlSafe(reason)}</p>`:''}${caution?`<p class="essential-caution">${htmlSafe(caution)}</p>`:''}<div class="calm-card-actions">${saveCardButtonHTML(o)}<button class="btn secondary" onclick="showView('savedCardsView')">Compare saved</button></div>
+  return `<article class="calm-offer ${rank===1?'best-offer':''}">${rank?`<div class="offer-eyebrow">${rank===1?'THE FRONT-RUNNER':`ALSO IN THE RUNNING · ${rank}`}</div>`:''}<div class="issuer-label">${htmlSafe(o.issuer)} · ${htmlSafe(o.type)}</div><h3>${htmlSafe(o.name)}</h3>${!checked?'<div class="pending-label">Offer needs verification</div>':''}<div class="offer-reward">${htmlSafe(friendlyOfferLabel(o))}</div>${rank&&showsBonusEstimates()?rankedBonusEstimateHTML(o):rank&&checked?travelBonusSummaryHTML(o):''}${rank&&travelSearch()&&nextPriority()==='categoryRewards'&&travelMetrics(o).categoryRewards===null?'<div class="small">Ongoing rate unavailable</div>':''}${checked?offerVisualBadgesHTML(o):''}${earningPreview(o)}<div class="offer-metrics"><div><span>To earn the bonus</span><b>${htmlSafe(o.spend===0?'No minimum purchase amount':currentSpendLabel(o))}</b></div><div><span>Annual fee</span><b>${annualFeeLabel(o)}</b></div></div>${(rank||showReason)?`<p class="fit-line">${htmlSafe(reason)}</p>`:''}${caution?`<p class="essential-caution">${htmlSafe(caution)}</p>`:''}<div class="calm-card-actions">${saveCardButtonHTML(o)}<button class="btn secondary" onclick="showView('savedCardsView')">Compare saved</button></div>
   ${o.status==='closed-new'?'':wyndhamComparisonHTML(o)+issuerLinkHTML(o)}
   <details class="calm-details"><summary>Offer details</summary><div class="detail-body">${bonusValueText(o)}${o.relationshipStatementCredits?netWelcomeBonusText(o,welcomeBonusValues(o)):''}${subReturnText(o)}${cashPromoText(o)}${categoryCashBackText(o)}${rotatingCalendarHTML(o)}${pointEarningText(o)}${catchAllCashText(o)}${personalReportingWarningHTML(o)}${perksHTML(o)}${keeperDetailsHTML(o)}${cardHotTipsHTML(o)}${lifestyleGuidanceHTML(o)}${bofaOngoingText(o)}${bonusEligibilityText(o)}${rank?five24AfterApprovalHTML(o):''}<p class="small">${htmlSafe(o.offerNote||'')}</p><p class="small">${htmlSafe(historicalOfferText(o))}</p>${cardHistoryActionsHTML(o)}<p class="small">${checked?'Checked '+htmlSafe(o.verifiedDate):'Terms need verification'} · Confirm the offer and eligibility with the issuer.</p></div></details></article>`;
 }
@@ -2831,7 +2879,7 @@ function apply(){
   const bonusRank=primaryBonusRank();
   const pool=refinementCandidates();
   const compareBonuses=bonusRank==='cashBonus'||bonusRank==='pointsBonus';
-  return `<div class="results-heading"><div class="preview-tag">THE SHORTLIST. FINALLY.</div><h2>A shorter list.<br>You’re welcome.</h2><p>${htmlSafe(pathLabel())} · ${htmlSafe(feePrefLabel())}</p>${rank!=='overall'?`<p>${nextPriorityLabels[rank]}</p>${rank==='keeper'?'<p>Credits default to $0. Set only credits you would use in each card’s details. Excludes welcome bonuses, portal extras and earning rewards.</p>':''}`:bonusRank==='cashBonus'?'<p>Ranked by fixed cash welcome bonus before annual fees.</p>':bonusRank==='pointsBonus'?'<p>Ranked by the number of points or miles. Redemption values vary by program.</p>':bonusRank==='estimatedBonus'?'<p>Cash and travel points are ranked together by estimated dollar value before annual fees.</p>':bonusRank==='netBonus'?netBonusRankingDescription():''}${showsBonusEstimates()?bonusEstimateBasisHTML():''}${compareBonuses?'<button class="text-link" onclick="compareCashAndTravelBonuses()">Compare cash and travel points</button>':''}<button class="text-link" onclick="changeFindAnswers()">✏️ Change my search</button><button class="text-link" onclick="restartFindFlow()">↻ Start over</button></div>
+  return `<div class="results-heading"><div class="preview-tag">THE SHORTLIST. FINALLY.</div><h2>A shorter list.<br>You’re welcome.</h2><p>${htmlSafe(pathLabel())} · ${htmlSafe(feePrefLabel())}</p>${rank!=='overall'?`<p>${nextPriorityLabels[rank]}</p>${rank==='keeper'?'<p>Credits default to $0. Set only credits you would use in each card’s details. Excludes welcome bonuses, portal extras and earning rewards.</p>':''}`:bonusRank==='cashBonus'?'<p>Ranked by fixed cash welcome bonus before annual fees.</p>':bonusRank==='pointsBonus'?'<p>Ranked by the number of points or miles. Redemption values vary by program.</p>':bonusRank==='estimatedBonus'?'<p>Cash and travel points are ranked together by estimated dollar value before annual fees.</p>':bonusRank==='netBonus'?netBonusRankingDescription():''}${travelSortHTML(rank)}${showsBonusEstimates()?bonusEstimateBasisHTML():''}${compareBonuses?'<button class="text-link" onclick="compareCashAndTravelBonuses()">Compare cash and travel points</button>':''}<button class="text-link" onclick="changeFindAnswers()">✏️ Change my search</button><button class="text-link" onclick="restartFindFlow()">↻ Start over</button></div>
   <div class="list" id="recommendationResults">${pool.length?pool.slice(0,simpleLimit).map((x,i)=>calmOfferCard(x,i+1)).join(''):`<div class="empty-state">${showsNetBonusEstimates()?'<h3>No ranked matches</h3><p>No matching offers have a usable welcome-bonus estimate and first-year annual fee.</p>':'<h3>Well, that’s a picky combination.</h3><p>No confirmed offers fit these settings. Try different filters—your budget still gets the final say.</p>'}<button onclick="changeFindAnswers()">Change search</button><button class="btn ghost" onclick="clearRefinement()">Reset fine-tuning</button></div>`}</div>
   ${pool.length>simpleLimit?`<button class="btn ghost more-matches" onclick="simpleLimit+=5;render();showView('applyView',true)">Show next ${Math.min(5,pool.length-simpleLimit)} matches ↓</button>`:''}<p class="quiet-note">Recommendations are estimates based on available offer terms and your preferences, not compensation. Approval, eligibility, rewards and savings are not guaranteed.</p><details class="calm-details"><summary>How estimates work</summary>${valuationInfoHTML().replace(/^<details[^>]*><summary>.*?<\/summary>|<\/details>$/g,'')}</details>
   ${additionalMatchGroupsHTML(pool)}
@@ -2839,7 +2887,7 @@ function apply(){
 }
 function additionalMatchGroupsHTML(pool){
   const shown=new Set(pool.map(x=>x.offer.id));
-  const others=rankedOffers().filter(x=>!shown.has(x.offer.id));
+  const others=rankedOffers().filter(x=>!shown.has(x.offer.id)&&(!travelSearch()||travelEligible(x.offer)));
   const groups=[
     ['wait','Worth waiting for'],
     ['verify','Offers that need verification'],
