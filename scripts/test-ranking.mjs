@@ -449,12 +449,20 @@ assert.equal(run('bonusNetForRanking({...wyndham,alternativeOffers:[]}).high'),r
 context.connect={...context.reviewedCatalog.find(o=>o.id===8603),bonus:20000,spend:1000};
 run("data.profile.simpleGoal='travel';data.profile.refineRank='overall'");
 const preview=run("calmOfferCard({offer:connect,fit:{reasons:[],cautions:[]}},1)").split('<details')[0];
-assert.match(preview,/Estimated bonus value <b>\$160–\$200<\/b>/);
-assert.match(preview,/16%–20%<\/b> bonus return on required spend/);
-assert.doesNotMatch(run('travelBonusSummaryHTML({...connect,spend:0})'),/bonus return/);
+assert.match(preview,/Potential value: <b>\$160–\$200<\/b>/);
+assert.match(preview,/Return on spending: <b>16%–20%<\/b>/);
+assert.doesNotMatch(run('travelBonusSummaryHTML({...connect,spend:0})'),/Return on spending/);
 assert.equal(run('travelBonusSummaryHTML({...connect,bonus:0})'),'');
 
 run("data.offers=reviewedCatalog;data.cards=[];data.profile={simpleGoal:'travel',interests:['points'],cardPath:'personal',subInterests:{},relationships:{},feePref:'0',subSpendPref:'1000',recentCardCount:'3',ownedCardMode:'include',refineRank:'overall'}");
+context.ventureOne={...context.reviewedCatalog.find(o=>o.id===8303),bonus:20000,spend:500};
+const venturePreview=run('travelBonusSummaryHTML(ventureOne)');
+assert.match(venturePreview,/Potential value: <b>\$200–\$370/);
+assert.match(venturePreview,/Return on spending: <b>40%–74%/);
+assert.match(run('bonusValueText(ventureOne)'),/Standard travel redemption:.*\$200/);
+assert.match(run('bonusValueText(ventureOne)'),/Estimated transfer partner value:.*\$310–\$370/);
+assert.equal(run('travelMetrics(ventureOne).overall'),200);
+assert.equal(run('travelMetrics(ventureOne).efficiency'),40);
 const travelIds=()=>Array.from(run('refinementCandidates().map(x=>x.offer.id)'));
 assert.match(run('apply()'),/id="travelSort"/);
 assert(!travelIds().some(id=>[8003,8004,8602,8815].includes(id)));
@@ -464,10 +472,10 @@ assert(!run('reviewedCatalog.filter(o=>[7001,7002,7302,8003,8004,8602,8815].incl
 context.travelFixtures=[[8011,40000,1000],[8303,20000,500],[8015,45000,1000],[8603,20000,1000]].map(([id,bonus,spend])=>({
   offer:{...context.reviewedCatalog.find(o=>o.id===id),bonus,spend,af:0,firstYearAnnualFee:0},fit:{score:0}
 }));
-assert.deepEqual(Array.from(run("rankTravel(travelFixtures,'overall').map(x=>x.offer.id)")),[8011,8303,8015,8603]);
-assert.equal(run("rankTravel(travelFixtures,'efficiency')[0].offer.id"),8303);
+assert.deepEqual(Array.from(run("rankTravel(travelFixtures,'overall').map(x=>x.offer.id)")),[8011,8015,8303,8603]);
+assert.equal(run("rankTravel(travelFixtures,'efficiency')[0].offer.id"),8011);
 assert.equal(run("rankTravel(travelFixtures,'categoryRewards')[0].offer.id"),8603);
-assert.equal(run("travelMetrics({...connect,firstYearAnnualFee:95}).overall"),85);
+assert.equal(run("travelMetrics({...connect,firstYearAnnualFee:95}).overall"),65);
 assert.equal(run("travelMetrics({...connect,spend:0}).efficiency"),null);
 run("data.profile.simpleGoal='cash';data.profile.interests=['cash']");
 assert(!run('apply()').includes('id="travelSort"'));
