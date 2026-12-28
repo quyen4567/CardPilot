@@ -183,7 +183,15 @@
 .consumer-policies{margin:24px 0 12px;padding:16px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
 .consumer-policies details{margin:8px 0}.consumer-policies summary{cursor:pointer;padding:6px 0;font-weight:600}.consumer-policies p{margin:0 0 10px}.consumer-offer-note{font-size:13px;line-height:1.5;margin:10px 0;color:var(--muted)}
 </style>
-</head>
+<style>
+#policies{font-size:16px;line-height:1.55;padding-bottom:32px;scroll-margin:100px}
+#policies details{margin:0;border-bottom:1px solid var(--line)}
+#policies summary{padding:13px 2px;min-height:48px;color:var(--ink);font-weight:650}
+#policies summary::marker,#policies a{color:#096688}
+#policies summary:focus-visible,#policies a:focus-visible{outline:3px solid #0077a6;outline-offset:2px}
+#policies p{margin:0 0 14px}
+#policies .policy-date{font-size:14px}
+</style></head>
 <body>
 <div id="stagingBanner" hidden style="background:#fff3cd;padding:10px 16px;text-align:center;font-weight:700">Staging preview · offers are still under review</div>
 <div class="app">
@@ -198,15 +206,39 @@
     <section id="moreView" class="hidden"></section>
     <section id="bankRulesView" class="hidden"></section>
     <section id="savedCardsView" class="hidden"></section>
-    <footer class="consumer-policies" aria-label="Consumer information">
+    <footer id="policies" class="consumer-policies" aria-label="Consumer information">
     <p><strong>Use credit responsibly.</strong> Spend only what you can afford and pay your full statement balance by the due date every month. Interest and fees can outweigh rewards.</p>
     <p>We strive for accurate, current information. Offers may change or be personalized. Always verify terms with the issuer before applying.</p>
-    <details><summary>Terms of Use</summary><p>Cardimize provides educational comparisons and estimates, not individualized financial, legal or tax advice. We do not issue cards or guarantee approval, eligibility, savings or rewards. To the extent permitted by law, Cardimize is not responsible for losses resulting from reliance on estimates or changes to issuer terms. Nothing here limits rights that cannot lawfully be waived.</p></details>
-    <details><summary>Privacy Policy</summary><p>Your saved cards and preferences are stored in your browser on this device. Cardimize does not require bank credentials or an account. Hosting providers and external issuer or partner sites may process technical information under their own policies; partner links may use tracking identifiers. Clearing browser storage may remove your saved information.</p></details>
-    <details><summary>Affiliate Disclosure</summary><p>Cardimize may earn commissions or referral rewards through designated links. Compensation does not determine rankings. Issuer-direct alternatives are available alongside reviewed partner links.</p></details>
-    <details><summary>Editorial Policy</summary><p>Rankings use your selected preferences and available offer information, not compensation. We do not cover every product. Verification dates describe recorded checks, not a guarantee that an offer remains available.</p></details>
-    <details><summary>Responsible Credit Use</summary><p>Never overspend to earn rewards or bonuses. Review APR, fees and repayment terms before applying. Avoid unnecessary debt and pay your full statement balance on time.</p></details>
-  </footer>
+    <p class="policy-date">Policies effective <time datetime="2026-12-27">December 27, 2026</time></p>
+<details><summary>Terms of Use</summary>
+<p>Cardimize is an independent credit card comparison service. We provide educational information and estimates. We do not issue cards, lend money or provide individual financial, legal or tax advice. Only the issuer can decide whether to approve you and which terms to offer.</p>
+<p>We cannot guarantee approval, eligibility, rewards, savings or uninterrupted access. External sites control their own offers, content and privacy practices. Review the terms on the application page before submitting it.</p>
+<p>Cardimize retains rights to its original articles, designs and software. Card names and trademarks belong to their respective owners. Please ask before republishing our work, except where the law or a license allows reuse.</p>
+<p>To the extent permitted by law, Cardimize is not responsible for losses resulting from reliance on estimates or changes to issuer terms. Nothing here limits rights that cannot lawfully be waived.</p></details>
+<details><summary>Privacy Policy</summary>
+<p><strong>What stays on your device.</strong> The website calculator runs in your browser. The app uses browser storage to remember your preferences, saved cards, bank relationships, spending entries and benefit history. You can use the app without bank credentials or a Cardimize account. Never enter full card numbers, security codes or passwords.</p>
+<p><strong>How to remove data.</strong> Close the calculator page to end that session. App records can persist between visits. To erase them, clear site data for app.cardimize.com in the browser you used. This removes your saved app data in that browser and cannot be undone. Repeat on other devices or browsers you used.</p>
+<p><strong>Cookies and tracking.</strong> Cardimize uses browser storage for app features. Our own code does not set advertising cookies, track your activity across sites or change behavior in response to Do Not Track signals. Hosting providers may use cookies and log information such as IP addresses and browser details to operate and secure their services. See the <a href="https://openai.com/policies/privacy-policy/" rel="noreferrer">website host’s privacy policy</a> and the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">app host’s privacy statement</a>.</p>
+<p>Issuer and partner sites may use cookies and identifiers to attribute referrals or track activity across sites under their own policies. If you contact us, we use the information you provide to review your request and respond.</p>
+<p><strong>Policy changes.</strong> We’ll update the effective date above and flag significant privacy changes on the website and in the app. See Contact Us below for questions or requests.</p></details>
+<details><summary>How We Make Money</summary>
+<p>Cardimize is free to use. Some links can earn Cardimize a commission or give the developer a personal referral reward. These payments help support the service. We also recommend cards that earn us nothing.</p></details>
+<details><summary>Affiliate Disclosure</summary>
+<p>We identify paid or personal referral links near the offer. When you follow one and meet the issuer’s conditions, Cardimize or its developer may receive compensation. This does not affect which cards we recommend or how we rank them.</p>
+<p>You can use the direct issuer link instead. Compare both offers before applying. Bonuses, eligibility and deadlines can differ, and a referral reward may not combine with another offer.</p></details>
+<details><summary>Editorial Policy</summary>
+<p><strong>How we choose cards.</strong> People make the final editorial selections. AI assists with research, comparisons and writing. We consider the value of the rewards, the spending needed to earn them, annual fees and eligibility restrictions. We cover a selection of cards, so another offer may suit you better.</p>
+<p><strong>How rankings work.</strong> The app uses your answers to filter and rank cards. Factors can include reward preferences, spending limits, annual fees and application rules. Point and mile values are estimates that depend on how you redeem them. A high ranking does not predict approval.</p>
+<p><strong>Offer checks and corrections.</strong> We compare offers with issuer information. A review date tells you when we checked. Personalized offers can differ and terms can change. If you spot a discrepancy, send the card name and a link to the issuer’s public offer. We’ll review it and correct confirmed errors.</p></details>
+<details><summary>Responsible Credit Use</summary>
+<p>Check the interest rate (APR), fees and repayment terms. Only count purchases you already planned toward a bonus. Avoid carrying a balance to earn rewards.</p>
+<p>Using Cardimize does not check your credit. Applying with an issuer can trigger a hard inquiry that may affect your credit score. A soft inquiry does not affect your score. Check the issuer’s wording before you continue, especially when moving from prequalification to an application.</p></details>
+<details><summary>Accessibility</summary>
+<p>We aim to make Cardimize readable and usable with a keyboard, screen reader and enlarged text. If you encounter a barrier or need information in another format, tell us which page or feature you were using and what would help.</p></details>
+<details><summary>Contact Us</summary>
+<p>For corrections, privacy questions or accessibility help, use the contact option below. Please leave out account numbers, login details, personal financial information and application screenshots.</p>
+<p><a href="https://github.com/quyen4567/CardPilot/issues/new" rel="noreferrer">Send public feedback on GitHub</a> (GitHub account required). Reports are visible to everyone. For a private matter, request a private contact method without describing the issue.</p></details>
+</footer>
   </main>
   <nav class="tabs" aria-label="Main navigation"><button class="tab active" data-view="homeView"><span aria-hidden="true">⌕</span>Find a Card</button><button class="tab" data-view="cardsView"><span aria-hidden="true">▣</span>My Cards</button><button class="tab" data-view="savedCardsView"><span aria-hidden="true">♡</span><b data-saved-nav>Saved</b></button></nav>
 </div>
