@@ -1,4 +1,5 @@
 import fs from 'fs';
+import {benefitReviewRequired} from './welcome-benefits.mjs';
 import {normalize} from './check-offers.mjs';
 import {sharedOfferSources,sourceKey} from './offer-source.mjs';
 
@@ -50,6 +51,11 @@ for(const card of catalog.cards||[]){
       continue;
     }
     for(const v of variants)v.verifiedDate=v.pricingTermsVerifiedDate=today;
+  } else if(benefitReviewRequired(card,r)){
+    // Protect both date renewal and replacement, including older report formats.
+    reviews.push({id:card.id,issuer:card.issuer,name:card.name,
+      reason:r.issues?.join('; ') || 'Supplementary welcome terms require owner review.',detectedOffer:d});
+    continue;
   }
   if(card.offerMonitoring?.strategy==='fixed-disclosure' || card.offerMonitoring?.allowAutomaticUpdate===false){
     if(r.status!=='verified' || r.url!==card.offerSourceUrl || r.finalUrl!==r.url ||

@@ -6,6 +6,7 @@ import vm from 'node:vm';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {offerDataQuality,verifiedRecordErrors} from './offer-quality.mjs';
+import {checkBenefits} from './welcome-benefits.mjs';
 import {normalize} from './check-offers.mjs';
 import {addFieldDiagnostics,summarizeFieldDiagnostics} from './offer-field-report.mjs';
 import {isHiltonComparison,sharedOfferSources,sourceKey} from './offer-source.mjs';
@@ -92,7 +93,7 @@ assert.equal(vm.runInContext('extractOffer(text,card).confidence',parser),'revie
 
 parser.AbortController=AbortController;parser.setTimeout=setTimeout;parser.clearTimeout=clearTimeout;
 parser.now=new Date();
-Object.assign(parser,{isHiltonComparison,sourceKey,sharedSources:sharedOfferSources([original])});
+Object.assign(parser,{checkBenefits,isHiltonComparison,sourceKey,sharedSources:sharedOfferSources([original])});
 vm.runInContext(checker.slice(checker.indexOf('function ageDays('),checker.indexOf('function htmlToText(')),parser);
 vm.runInContext(checker.slice(checker.indexOf('function htmlToText('),checker.indexOf('export function normalize(')),parser);
 vm.runInContext(checker.slice(checker.indexOf('async function fetchCard('),checker.indexOf('if(process.argv[1]')),parser);

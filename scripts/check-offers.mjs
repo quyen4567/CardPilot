@@ -1,3 +1,4 @@
+import {checkBenefits} from './welcome-benefits.mjs';
 import {monitorWyndham} from './wyndham-offers.mjs';
 import {monitorDisclosure} from './amex-disclosure.mjs';
 import {offerDataQuality} from './offer-quality.mjs';
@@ -183,26 +184,32 @@ async function fetchCard(c){
     let finalUrl=res.url;
     let extractionMethod='static-public-page';
     let renderIssue;
-    if(!shared && detectedOffer.confidence!=='high' && process.env.CARDPILOT_RENDERED_FALLBACK==='1'){
+    const day = now.toISOString().slice(0,10);
+    let benefitVerification = checkBenefits(c,text,finalUrl,day);
+    if(!shared && (detectedOffer.confidence!=='high' || benefitVerification.fields.some(f=>f.status==='missing')) && process.env.CARDPILOT_RENDERED_FALLBACK==='1'){
       try{
         renderedSource||=await import('./read-rendered-offer.mjs');
         const rendered=await renderedSource.readRenderedOfferPage(c.issuerUrl);
-        if(rendered.httpStatus===200 && rendered.text && sourceKey(rendered.finalUrl)===sourceKey(res.url)){
+        if(rendered.httpStatus===200 && rendered.text && rendered.finalUrl===res.url){
           finalUrl=rendered.finalUrl;
           text=rendered.text;
           detectedOffer=extractOffer(text,c);
           extractionMethod=rendered.method;
+          const retry = checkBenefits(c,text,finalUrl,day);
+          // Never discard a conflicting observation when switching extraction methods.
+          if (!benefitVerification.fields.some(f=>['differs','new_candidate','date_review'].includes(f.status)))
+            benefitVerification = retry;
         }else renderIssue='Rendered issuer page did not supply terms from the same source.';
       }catch{renderIssue='Rendered issuer page could not be read.';}
     }
     const missing=expected.filter(t=>!termFound(text,t));
-    const issues=[...localIssues,...(renderIssue?[renderIssue]:[]),...missing.map(t=>`Issuer page loaded, but expected offer wording was not fully extracted: ${t}`)];
+    const issues=[...localIssues,...benefitVerification.issues,...(renderIssue?[renderIssue]:[]),...missing.map(t=>`Issuer page loaded, but expected offer wording was not fully extracted: ${t}`)];
     // Reconfirmation uses the current page, independent of the age of stored verification.
     const substantiveIssues=localIssues.filter(x=>!/^Verification is/.test(x) && x!=='The recorded offer needs a fresh check.');
-    const reconfirmed=c.issuerUrlVerified && detectedOffer.confidence==='high' && !detectedOffer.changed && !substantiveIssues.filter(x=>x!=='Offer has not been verified yet.').length && !missing.length;
+    const reconfirmed=!benefitVerification.issues.length && c.issuerUrlVerified && detectedOffer.confidence==='high' && !detectedOffer.changed && !substantiveIssues.filter(x=>x!=='Offer has not been verified yet.').length && !missing.length;
     const status=reconfirmed?'verified':'needs_review';
     if(!reconfirmed && !issues.length)issues.push(shared?detectedOffer.reason:'Offer terms could not be independently extracted with high confidence.');
-    return {id:c.id,issuer:c.issuer,name:c.name,status,httpStatus:res.status,url:c.issuerUrl,finalUrl,extractionMethod,source:shared?'shared-issuer-page':c.issuerUrlVerified?'direct-product-page':'issuer-page',expectedTerms:expected,missingTerms:missing,issues,detectedOffer,checkedAt:now.toISOString()};
+    return {id:c.id,issuer:c.issuer,name:c.name,status,httpStatus:res.status,url:c.issuerUrl,finalUrl,extractionMethod,source:shared?'shared-issuer-page':c.issuerUrlVerified?'direct-product-page':'issuer-page',expectedTerms:expected,missingTerms:missing,benefitVerification,issues,detectedOffer,checkedAt:now.toISOString()};
   }catch(error){
     const msg=String(error);
     const blocked=/abort|timeout/i.test(msg);
