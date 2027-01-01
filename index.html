@@ -2839,12 +2839,78 @@ function benefitRow(benefit,index){
     </div>
   </div>`;
 }
+function feeOccurrence(date,today=creditToday()){
+  const year=Math.max(+today.slice(0,4),+date.slice(0,4));
+  function occurrence(y){
+    const d=y+date.slice(4);
+    return d.endsWith('-02-29')&&new Date(d+'T00:00:00Z').getUTCDate()!==29?y+'-02-28':d;
+  }
+  return occurrence(year)<today?occurrence(year+1):occurrence(year);
+}
+function retentionReturn(b){
+  const value=b.cash+b.points*b.cpp/100;
+  return '$'+value.toFixed(2)+' value · '+(b.spend?(100*value/b.spend).toFixed(1)+'% return on spend':'No spend required');
+}
+function renewalPanel(){
+  const rows=data.benefits.map((b,i)=>({b,i,date:b.kind==='fee'?feeOccurrence(b.date):b.date}));
+  function list(kind){
+    return rows.filter(r=>r.b.kind===kind).sort((a,b)=>(kind==='fee'?1:-1)*a.date.localeCompare(b.date)).map(({b,i,date})=>{
+      const name=data.cards.find(c=>c.id===b.cardId)?.name||b.name;
+      const days=daysTo(date);
+      const detail=kind==='fee'?(days===0?'Due today':days<=30?'Due in '+days+' days':'Annual renewal'):
+        htmlSafe(b.status)+(b.status==='No offer'?'':' · '+retentionReturn(b)+'<br>'+b.points+' points at '+b.cpp+'¢ each · $'+b.cash+' credit · $'+b.spend+' spend');
+      return `<div style="border-top:1px solid #ddd;padding:12px 0;overflow-wrap:anywhere"><b>${htmlSafe(name)}</b> · ${htmlSafe(date)}<div>${detail}</div><div class="small">${htmlSafe(b.note)}</div><button onclick="editRetention('${kind}',${i})">Edit</button> <button onclick="removeBenefit(${i})">Delete</button></div>`;
+    }).join('');
+  }
+  return `<section class="card strategy-card" style="margin-bottom:12px"><div class="between"><h3>Annual fee reminders</h3><button onclick="editRetention('fee')">+ Set reminder</button></div>
+  <p class="small">Check here within 30 days of renewal. Dates repeat yearly. Reminders appear only in this tracker.</p>${list('fee')}
+  <div class="between"><h3>Retention offers</h3><button onclick="editRetention('retention')">+ Log offer</button></div>
+  <p class="small">Compare bonus value with required spending. Excludes regular rewards and annual fees.</p>${list('retention')}</section>`;
+}
+function editRetention(kind,index=null){
+  const fee=kind==='fee', old=data.benefits[index]||{};
+  const dialog=document.createElement('dialog');
+  dialog.style.cssText='width:min(90vw,440px);max-height:88vh;border:0;border-radius:16px;padding:20px';
+  const fields=[['cash','Credit or waiver ($)'],['points','Bonus points'],['cpp','Cents per point'],['spend','Required spend ($)']];
+  dialog.innerHTML=`<form style="display:grid;gap:10px"><h3>${fee?'Annual fee reminder':'Retention offer'}</h3>
+  <label>Card<select name="card" required><option value="">Select a saved card</option>${data.cards.map((c,i)=>'<option value="'+i+'" '+(old.cardId===c.id?'selected':'')+'>'+htmlSafe(c.name)+'</option>').join('')}${index!==null&&!data.cards.some(c=>c.id===old.cardId)?'<option selected value="keep">'+htmlSafe(old.name)+'</option>':''}</select></label>
+  ${!data.cards.length?'Add a card in My Cards first.':''}
+  <label>${fee?'Annual fee posting date':'Offer or call date'}<input required type="date" min="1900-01-01" max="9998-12-31" name="date" value="${htmlSafe(old.date||(fee?'':creditToday()))}"></label>
+  ${fee?'':`<label>Outcome<select name="outcome"><option>Considering</option><option>Accepted</option><option>Declined</option><option>No offer</option></select></label>
+  <fieldset style="min-width:0;border:0;padding:0">${fields.map(([key,label])=>'<label style="display:block">'+label+'<input required type="number" min="0" max="999999999" step="'+(key==='points'?1:0.01)+'" name="'+key+'" value="'+htmlSafe(old[key]??(key==='cpp'?1:0))+'"></label>').join('')}<output></output></fieldset>`}
+  <label>Notes (optional)<input name="note" maxlength="250" placeholder="Terms or deadline" value="${htmlSafe(old.note)}"></label>
+  <div><button>Save</button> <button type="button">Cancel</button></div></form>`;
+  const form=dialog.querySelector('form'), f=form.elements;
+  form.querySelector('[type=button]').onclick=()=>dialog.close();
+  function values(){return Object.fromEntries(fields.map(([key])=>[key,+f[key].value]));}
+  if(!fee){
+    f.outcome.value=old.status||'Considering';
+    form.oninput=()=>{
+      const box=form.querySelector('fieldset');
+      box.hidden=box.disabled=f.outcome.value==='No offer';
+      form.querySelector('output').textContent=retentionReturn(values());
+    };
+    form.oninput();
+  }
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const card=data.cards[f.card.value]||{id:old.cardId,name:old.name};
+    const benefits=[...data.benefits];
+    if(fee&&benefits.some((b,i)=>i!==index&&b.kind==='fee'&&b.cardId===card.id))return alert('Edit the existing reminder for this card.');
+    benefits[index??benefits.length]={id:old.id??Date.now(),kind,cardId:card.id,name:card.name,date:f.date.value,note:f.note.value, ...(!fee?{status:f.outcome.value,...(f.outcome.value==='No offer'?{}:values())}:{})};
+    dialog.close();
+    saveBenefits(benefits);
+  };
+  dialog.onclose=()=>dialog.remove();
+  document.body.append(dialog);
+  dialog.showModal();
+}
 function benefits(){
   const sorted=data.benefits.map((benefit,index)=>({benefit,index}))
-    .filter(({benefit})=>benefit.kind!=='recurring')
+    .filter(({benefit})=>!['recurring','fee','retention'].includes(benefit.kind))
     .sort((a,b)=>(a.benefit.expires||'9999-12-31').localeCompare(b.benefit.expires||'9999-12-31'));
   const sw=savedStrategy('southwest_cp');
-  return `${deviceSettings()}${recurringCredits()}
+  return `${deviceSettings()}${renewalPanel()}${recurringCredits()}
     <div class="card strategy-card" style="margin-bottom:12px"><div class="between credit-heading"><h3>Other benefits</h3><button type="button" onclick="showBenefitForm()">+ Add benefit</button></div>
       <div class="small">Mark single-use fares and certificates redeemed after use. Reusable passes stay available through expiration. Recommendations use unredeemed companion benefits with a current expiration date.</div>
     </div>
