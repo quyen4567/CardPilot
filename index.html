@@ -1763,7 +1763,88 @@ function showEditCard(id){const c=data.cards.find(x=>x.id===id);if(!c)return;con
 }
 function clearCardEditor(){const box=$('#addCardBox');if(box)box.innerHTML=''}
 function saveCardEdit(id){const c=data.cards.find(x=>x.id===id);if(!c)return;c.name=$('#ecn').value.trim()||c.name;c.type=$('#ect').value;c.af=+$('#ecaf').value||0;c.opened=$('#eco').value||c.opened;c.reports=$('#ecr').checked;c.five24Override=$('#ec524').value;c.bonusReceived=$('#ecbonus')?.value||'unknown';c.bonusReceivedDate=$('#ecbonusdate')?.value||'';if($('#ecLastHeld'))c.lastHeld=$('#ecLastHeld').value;c.holdingStatus=$('#echold')?.value||c.holdingStatus||'current';delete c.sub;save();showView('cardsView')}
-function removeCard(id){const c=data.cards.find(x=>x.id===id);if(!c)return;if(!confirm(`Remove ${c.name}? This cannot be undone.`))return;data.cards=data.cards.filter(c=>c.id!==id);save();showView('cardsView')}
+function linkedCardField(record){
+  return '<label class="field">Link to My Cards<select name="linkedCard"><option value="">No link</option>'+
+    data.cards.map(c=>'<option value="'+Number(c.id)+'" '+(record.cardId===c.id?'selected':'')+'>'+htmlSafe(c.name)+' · '+htmlSafe(c.opened||c.id)+'</option>').join('')+'</select></label>';
+}
+function removeCard(id){
+  const card=data.cards.find(c=>c.id===id);
+  if(!card)return;
+  const linked=data.benefits.filter(b=>b.cardId===id);
+  const dialog=document.createElement('dialog');
+  dialog.style.cssText='max-width:min(90vw,420px);border:0;border-radius:16px;padding:22px';
+  dialog.innerHTML='<form method="dialog"><h3>Remove '+htmlSafe(card.name)+'?</h3><p>'+linked.length+' linked benefits. Unlinked records always stay. Removal cannot be undone.</p><div class="row"><button value="cancel" autofocus>Cancel</button><button value="keep">Remove card only</button>'+
+    (linked.length?'<button class="danger" value="both">Remove card and linked benefits</button>':'')+'</div></form>';
+  document.body.append(dialog);
+  dialog.onclose=()=>{
+    dialog.remove();
+    const action=dialog.returnValue;
+    if(!['keep','both'].includes(action))return;
+    if(action==='both'&&!confirm('Permanently delete the card and all activity for '+linked.map(b=>b.name).join(', ')+'?'))return;
+    try{
+      const latest=JSON.parse(localStorage.getItem('cardpilotData'));
+      if(!latest||['cards','benefits'].some(k=>JSON.stringify(latest[k]||[])!==JSON.stringify(data[k])))return alert('Data changed. Refresh first.');
+      latest.cards=latest.cards.filter(c=>c.id!==id);
+      latest.benefits=(latest.benefits||[]).filter(b=>action!=='both'||b.cardId!==id).map(b=>{
+        if(b.cardId===id)delete b.cardId;
+        return b;
+      });
+      localStorage.setItem('cardpilotData',JSON.stringify(latest));
+      Object.assign(data,latest);
+    }catch{return alert('Unable to remove this card.')}
+    render();showView('cardsView');
+  };
+  dialog.showModal();
+}
+function deviceSettings(){
+  return '<details class="calm-details"><summary>Settings · Backup and privacy</summary><p class="small">Saved in this browser only. Keep your unencrypted backup private. Import replaces local data. Export first to keep a copy.</p><div class="row"><button onclick="exportWallet()">Export My Data</button><button onclick="this.nextElementSibling.click()">Import My Data</button><input hidden type="file" accept=".json,application/json" onchange="restoreWallet(this.files[0]);this.value=\'\'"><button class="btn ghost danger" onclick="clearWallet()">Delete All My Data</button></div></details>';
+}
+function exportWallet(){
+  const {offers,...wallet}=JSON.parse(localStorage.getItem('cardpilotData')||'null')||data;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'Cardimize-1',wallet})],{type:'application/json'}));
+  a.download='Cardimize-'+creditToday()+'.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function readWallet(raw){
+  const backup=JSON.parse(raw,(key,v)=>{
+    if(['__proto__','constructor','prototype'].includes(key)||/[<>"']/g.test(key))throw Error();
+    if(typeof v==='string' && (/<[a-z!/?]/i.test(v)||/^\s*(javascript|data):/i.test(v)))throw Error();
+    return v;
+  });
+  const w=backup.wallet;
+  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  const date=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&new Date(x).toISOString().startsWith(x);
+  if(backup.format!=='Cardimize-1'||!obj(w)||!obj(w.profile)||!Array.isArray(w.cards)||!Array.isArray(w.benefits)||!Array.isArray(w.expenses))throw Error();
+  for(const list of [w.cards,w.benefits]){
+    if(list.some(x=>!obj(x)||!Number.isSafeInteger(x.id)||typeof x.name!=='string')||new Set(list.map(x=>x.id)).size!==list.length)throw Error();
+  }
+  for(const b of w.benefits){
+    if(b.source&&!/^https:\/\//i.test(b.source))throw Error();
+    if(b.kind!=='recurring')continue;
+    if(b.anniversary&&!date(b.anniversary)||!Object.hasOwn(creditPeriods,b.cadence)||!Number.isSafeInteger(b.cap)||b.cap<=0||!['usd','uses'].includes(b.unit)||!Array.isArray(b.entries)||b.end&&!date(b.end))throw Error();
+    for(const e of b.entries)if(!date(e.period)||!date(e.date)||!['balance','full','use'].includes(e.mode)||e.mode!=='full'&&!Number.isSafeInteger(e.amount))throw Error();
+  }
+  for(const k of ['interests','preferredAirlines','preferredHotels','savedStrategies'])if(w.profile[k]!=null&&!Array.isArray(w.profile[k]))throw Error();
+  w.offers=[];
+  return w;
+}
+async function restoreWallet(file){
+  if(!file)return;
+  try{
+    if(file.size>10000000)throw Error();
+    const w=readWallet(await file.text());
+    if(!confirm('Replace this browser’s data with '+w.cards.length+' cards and '+w.benefits.length+' benefits? Only import your own trusted backup.'))return;
+    localStorage.setItem('cardpilotData',JSON.stringify(w));
+  }catch{return alert('Unable to restore this backup. Existing data unchanged.')}
+  location.reload();
+}
+function clearWallet(){
+  if(!confirm('Delete all Cardimize cards, saved offers, preferences and benefit history in this browser? Export first if needed.')||prompt('Type DELETE to confirm permanent removal.')!=='DELETE')return;
+  localStorage.removeItem('cardpilotData');location.reload();
+}
+window.addEventListener('storage',e=>{if(e.key==='cardpilotData'&&(!e.newValue||!JSON.parse(e.newValue).offers?.length))location.reload()});
+
 function relationshipsPage(){const r=data.profile.relationships||{};return `<div class="between"><div><div class="section" style="margin-top:0">Relationships & ecosystems</div><div class="small">Save your relationships here and choose whether Cardimize should apply relationship economics to recommendations.</div></div><button class="btn ghost" onclick="showView('homeView')">Done</button></div><div class="card" style="margin-top:14px"><div class="small">WHY THIS MATTERS</div><h3 style="margin-top:4px">Relationship benefits can change the best card</h3><div class="small">Examples include boosted Bank of America rewards, Citi relationship credits, and relationship-only Amex Platinum variants. When enabled, these settings affect recommendations but do not override a poor match with your selected goals. You can also save them without using them in ranking.</div></div><div class="card" style="margin-top:12px">${relationshipChoicesHTML()}${overlapChoicesHTML()}<div class="note" style="margin-top:12px"><b>Saved automatically.</b> ${data.profile.applyRelationships===false?'Relationships are saved, but economic boosts are not being used in rankings.':'Relationship advantages are currently being used in rankings.'}</div></div><div class="section">Current relationships</div><div class="card"><div class="kpi">${relationshipSummary()}</div><div class="small" style="margin-top:5px">You can return here anytime from Home or Apply Next.</div></div>`}
 function offerCashValue(o){
   if(o.bonusRestricted||o.bonusIsCertificate)return Number(o.bonusCashExtra||0);
@@ -2358,11 +2439,22 @@ function filterMarket(){
 const creditPeriods={monthly:1,quarterly:3,semiannual:6,annual:12};
 const creditFrequency={monthly:'month',quarterly:'quarter',semiannual:'half-year',annual:'year'};
 const recurringCreditTemplates=[
-  {name:'ChatGPT Business credit',program:'Amex Business Platinum',cadence:'annual',cap:300,note:'Enroll. Eligible U.S. ChatGPT Business purchases directly with OpenAI.',source:'https://global.americanexpress.com/card-benefits/terms/business-platinum'},
-  {name:'ChatGPT Business credit',program:'Amex Business Gold',cadence:'annual',cap:300,note:'Enroll. Eligible U.S. ChatGPT Business purchases directly with OpenAI.',source:'https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/'},
+  {name:'Chase Travel hotel credit',program:'Chase Sapphire Preferred',cap:100,cadence:'annual',anniversary:true,note:'Confirm your current limit and renewal date. Eligible hotel bookings through Chase Travel. Enter the anniversary reset date below.',source:'https://www.chase.com/personal/credit-cards/education/rewards-benefits/how-to-use-the-sapphire-preferred-hotel-credit'},
+  {"name":"Lodging credit","program":"Amex Platinum","cadence":"semiannual","cap":300,"note":"Pay Now through Amex Travel for 2+ consecutive nights at Fine Hotels + Resorts, The Hotel Collection or Airbnb Luxe. Luxe requires linked accounts and the Amex Travel site or app. $300 per half-year, $600 annually.","source":"https://www.americanexpress.com/en-us/travel/benefits/lodging-credit/"},
+  {"name":"Airline incidental credit","program":"Amex Business Platinum","cadence":"annual","cap":200,"note":"Select one eligible airline before paying incidental fees. Existing selections can change once in January. Airfare excluded.","source":"https://global.americanexpress.com/card-benefits/terms/business-platinum"},
+  {"name":"Instacart","program":"Chase Ink Unlimited","cadence":"monthly","cap":20,"note":"Activate Chase Instacart+ and keep membership active. One retailer, enrolled card. Fees, tips and taxes excluded.","source":"https://creditcards.chase.com/business-credit-cards/ink/unlimited","end":"2027-12-31"},
+  {"name":"DoorDash","program":"Chase Sapphire Preferred","cadence":"monthly","cap":10,"note":"Use the card linked to active Chase DashPass. Select the discount on one eligible non-restaurant order. Check the wallet before ordering.","source":"https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred"},
+  {"name":"DoorDash","program":"Chase Ink Preferred","cadence":"monthly","cap":10,"note":"Use the card linked to active Chase DashPass. Select the discount on one eligible non-restaurant order. Check the wallet before ordering.","source":"https://creditcards.chase.com/business-credit-cards/ink/business-preferred"},
+  {"name":"Flexible business credit","program":"Amex Business Gold","cadence":"monthly","cap":20,"note":"Enroll. Eligible US Grubhub, office supply stores and UPS.com shipping.","source":"https://global.americanexpress.com/card-benefits/terms/business-gold"},
+  {"name":"Lifestyle credit","program":"Bank of America Premium Rewards Elite","cadence":"annual","cap":150,"note":"Eligible streaming, food delivery, fitness and rideshare purchases.","source":"https://www.bankofamerica.com/credit-cards/products/premium-rewards-elite-credit-card/"},
+  {"name":"Airline incidentals","program":"Bank of America Premium Rewards Elite","cadence":"annual","cap":300,"note":"Eligible seat upgrades, baggage, lounge and in-flight charges.","source":"https://www.bankofamerica.com/credit-cards/products/premium-rewards-elite-credit-card/"},
+  {"name":"Dell","program":"Amex Business Platinum","cadence":"annual","cap":150,"note":"Enroll for eligible direct US Dell purchases. Separate $1,000 credit after $5,000 eligible annual spend.","source":"https://global.americanexpress.com/card-benefits/terms/business-platinum"},
+  {"name":"Adobe","program":"Amex Business Platinum","cadence":"annual","cap":250,"note":"Enroll. $250 after $600 eligible direct US Adobe purchases in the calendar year.","source":"https://global.americanexpress.com/card-benefits/terms/business-platinum"},
+  {name:'ChatGPT Business credit',program:'Amex Business Platinum',cadence:'annual',cap:300,note:'Enroll separately. Buy 2+ ChatGPT Business seats in one transaction directly from OpenAI in the US. Annual limit per eligible account.',source:'https://global.americanexpress.com/card-benefits/terms/business-platinum'},
+  {name:'ChatGPT Business credit',program:'Amex Business Gold',cadence:'annual',cap:300,note:'Enroll separately. Buy 2+ ChatGPT Business seats in one transaction directly from OpenAI in the US. Annual limit per eligible account.',source:'https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/'},
   {name:'Hilton statement credit',program:'Amex Business Platinum',cadence:'quarterly',cap:50,note:'Enroll in the card benefit. Eligible purchases directly with Hilton properties.',source:'https://global.americanexpress.com/card-benefits/detail/hilton-statement-credit/business-platinum'},
-  {name:'Hotel credit',program:'Amex Business Platinum',cadence:'semiannual',cap:300,note:'Eligible prepaid Fine Hotels + Resorts or The Hotel Collection bookings via Amex Travel. Hotel Collection requires two nights.',source:'https://global.americanexpress.com/card-benefits/detail/lodging-credit/business-platinum'},
-  {name:'Wireless credit',program:'Amex Business Platinum',cadence:'monthly',cap:10,note:'Enroll. Eligible service purchases directly with a U.S. wireless provider.',source:'https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/'},
+  {name:'Lodging credit',program:'Amex Business Platinum',cadence:'semiannual',cap:300,note:'Pay Now through Amex Travel for 2+ consecutive nights at Fine Hotels + Resorts, The Hotel Collection or Airbnb Luxe. Luxe requires linked accounts and the Amex Travel site or app. $300 per half-year, $600 annually.',source:'https://global.americanexpress.com/card-benefits/detail/lodging-credit/business-platinum'},
+  {name:'Wireless credit',program:'Amex Business Platinum',cadence:'monthly',cap:10,note:'Enroll. Eligible direct US wireless service. Check the restricted provider list effective Feb 17, 2027.',source:'https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/'},
   {name:'Airline statement credit',program:'Chase IHG Premier Select',cadence:'annual',cap:200,end:'2027-12-31',note:'Record the $200 credit after earning it by spending $250 on eligible flights bought directly from an airline. Offer runs through Dec 31, 2027.',source:'https://www.chase.com/personal/credit-cards/ihg/premierselect'},
   {name:'United TravelBank Cash',program:'Chase IHG Premier Business',cadence:'semiannual',cap:25,extraDays:15,note:'One-time registration. Check United for each deposit and balance. January–June deposits expire July 15. July–December deposits expire January 15.',source:'https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier?CELL=6303&CID=PAID&iCELL=61GK&jp_cmp=cc%2FRAF-General_Brand_Exact_RAF_SEM_US_NA_Standard_NA%2Fsea%2Fp62630794481%2FGeneric+Brand+Terms'}
 ];
@@ -2374,6 +2466,16 @@ function creditToday(now=new Date()){
 function creditISO(date){return date.toISOString().slice(0,10)}
 function creditPeriod(credit,date){
   const [year,month]=date.split('-').map(Number);
+  if(credit.cadence==='annual'&&credit.anniversary){
+    const reset=y=>new Date(Date.UTC(y,+credit.anniversary.slice(5,7)-1,+credit.anniversary.slice(8,10)));
+    const y=year-Number(date<creditISO(reset(year)));
+    const start=creditISO(reset(y)),last=reset(y+1);
+    last.setUTCDate(last.getUTCDate()-1);
+    const close=creditISO(last);
+    last.setUTCDate(last.getUTCDate()+(credit.extraDays||0));
+    const deadline=creditISO(last);
+    return {start,close,deadline:credit.end&&credit.end<deadline?credit.end:deadline};
+  }
   const length=creditPeriods[credit.cadence];
   const first=Math.floor((month-1)/length)*length;
   const start=creditISO(new Date(Date.UTC(year,first,1)));
@@ -2462,7 +2564,7 @@ function creditHistory(credit,index){
 }
 function creditPeriodRow(credit,index,period){
   const remaining=creditRemaining(creditEntries(credit,period.start));
-  const status=creditBalanceLabel(remaining,credit.unit);
+  const status=remaining===0?'Used · nothing left':creditBalanceLabel(remaining,credit.unit)+(remaining>0&&daysTo(period.deadline)<=14?' · Expiring soon':'');
   return `<div class="credit-period">
     <div><strong>${status}</strong><div class="small">${period.deadline>period.close?'Deposit window ends '+creditDateLabel(period.close)+' · ':''}Use by ${creditDateLabel(period.deadline)}</div></div>
     <button type="button" class="btn ghost" onclick="showCreditLog(${index},'${period.start}',this)">Log activity</button>
@@ -2471,12 +2573,14 @@ function creditPeriodRow(credit,index,period){
 function creditCard(credit,index,periods){
   return `<article class="item credit-card">
     <div class="item-title">${htmlSafe(credit.name)}</div>
-    <div class="meta">${htmlSafe(credit.program)} · ${creditAmount(credit.cap,credit.unit)} / ${creditFrequency[credit.cadence]}</div>
+    ${credit.cardId?'<div class="small">Linked to '+htmlSafe(data.cards.find(c=>c.id===credit.cardId)?.name)+'</div>':''}
+    <div class="meta">${htmlSafe(credit.program)} · Limit ${creditAmount(credit.cap,credit.unit)} / ${credit.anniversary?"anniversary year":creditFrequency[credit.cadence]}</div>
     ${periods.map(period=>creditPeriodRow(credit,index,period)).join('')||'<p class="small">Tracking ended.</p>'}
-    ${credit.value?`<p class="small credit-note">${htmlSafe(credit.value)}</p>`:''}
+    ${credit.value?`<p class="small credit-note">${htmlSafe(credit.value==="Eligible prepaid Fine Hotels + Resorts or The Hotel Collection bookings via Amex Travel. Hotel Collection requires two nights."?"Pay Now through Amex Travel for 2+ consecutive nights at Fine Hotels + Resorts, The Hotel Collection or Airbnb Luxe. Luxe requires linked accounts and the Amex Travel site or app. $300 per half-year, $600 annually.":credit.value)}</p>`:''}
     <div class="row credit-actions">
       <button type="button" class="btn ghost" onclick="showCreditForm(${index})">Edit</button>
       <button type="button" class="btn ghost" onclick="setCreditArchived(${index},${!credit.archived})">${credit.archived?'Restore':'Archive'}</button>
+      ${credit.archived?'<button class="btn ghost danger" type="button" onclick="removeBenefit('+index+')">Delete history</button>':''}
       ${credit.source?`<a class="small" href="${htmlSafe(credit.source)}" target="_blank" rel="noopener noreferrer">Issuer terms</a>`:''}
     </div>
     ${creditHistory(credit,index)}
@@ -2546,6 +2650,8 @@ function showCreditForm(index=null,templateIndex=null,box=$('#creditForm')){
       <p class="small credit-note">${htmlSafe(template.note)} <a href="${htmlSafe(template.source)}" target="_blank" rel="noopener noreferrer">Issuer terms</a></p>
       <details class="credit-history credit-settings"><summary>Edit preset details</summary>${settings}</details>`:
       `<h4 id="creditFormTitle" tabindex="-1">${index===null?'Custom benefit':'Edit recurring benefit'}</h4>${settings}`}
+    ${credit.anniversary?'<label class="field">Anniversary reset date<input id="annualReset" type="date" required '+(locked?'disabled':'')+' value="'+(template?'':htmlSafe(credit.anniversary))+'"></label>':''}
+    ${linkedCardField(credit)}
     ${locked?'<p class="small">Period settings are fixed once activity is recorded. Archive and start a new tracker if the issuer terms change.</p>':''}
     <div class="row credit-actions"><button type="submit">${index===null?'Track benefit':'Save changes'}</button><button type="button" class="btn ghost" onclick="closeCreditForm()">Cancel</button></div>
   </form>`;
@@ -2566,7 +2672,11 @@ function saveCredit(index,templateIndex){
     alert('Enter a name, a positive period limit, and 0 to 27 extra days.');return;
   }
   const terms=previous.entries?.length?{}:{unit,cap,cadence,extraDays,end:$('#creditEnd').value};
-  const credit={...previous,...terms,name,program:$('#creditProgram').value.trim(),value:$('#creditNote').value.trim()};
+  const credit={...previous,...terms,cardId:Number($("#creditName").closest("form").querySelector("[name=linkedCard]").value)||undefined,name,program:$('#creditProgram').value.trim(),value:$('#creditNote').value.trim()};
+  if($('#annualReset')){
+    if(cadence!=='annual'||!$('#annualReset').value)return alert('Choose an annual reset and enter the anniversary date.');
+    credit.anniversary=$('#annualReset').value;
+  }
   if(templateIndex!==null)credit.source=recurringCreditTemplates[templateIndex].source;
   const benefits=[...data.benefits];
   if(index===null)benefits.push(credit);
@@ -2734,7 +2844,7 @@ function benefits(){
     .filter(({benefit})=>benefit.kind!=='recurring')
     .sort((a,b)=>(a.benefit.expires||'9999-12-31').localeCompare(b.benefit.expires||'9999-12-31'));
   const sw=savedStrategy('southwest_cp');
-  return `${recurringCredits()}
+  return `${deviceSettings()}${recurringCredits()}
     <div class="card strategy-card" style="margin-bottom:12px"><div class="between credit-heading"><h3>Other benefits</h3><button type="button" onclick="showBenefitForm()">+ Add benefit</button></div>
       <div class="small">Mark single-use fares and certificates redeemed after use. Reusable passes stay available through expiration. Recommendations use unredeemed companion benefits with a current expiration date.</div>
     </div>
@@ -2751,6 +2861,7 @@ function showBenefitForm(index=null){
   box.innerHTML=`<form class="card" style="margin-bottom:12px" onsubmit="event.preventDefault();saveBenefit(${index})">
     <h3>${index===null?'Add benefit':'Edit benefit'}</h3>
     <div class="formgrid">
+      ${linkedCardField(benefit)}
       <div class="field"><label class="field-label" for="bn">Benefit name</label><input id="bn" required value="${htmlSafe(benefit.name)}" placeholder="e.g. Atmos companion fare"></div>
       <div class="field"><label class="field-label" for="bk">Type</label><select id="bk">${options.map(([key,label])=>`<option value="${key}" ${type===key?'selected':''}>${label}</option>`).join('')}</select></div>
       <div class="field"><label class="field-label" for="bp">Airline / program</label><input id="bp" value="${htmlSafe(benefit.program)}" placeholder="e.g. Southwest, Atmos"></div>
@@ -2769,7 +2880,7 @@ function saveBenefit(index){
   if(!name){alert('Enter a benefit name.');return}
   const type=$('#bk').value;
   const benefit={
-    ...previous,name,kind:type==='general'?'general':'companion',
+    ...previous,cardId:Number($("#bn").closest("form").querySelector("[name=linkedCard]").value)||undefined,name,kind:type==='general'?'general':'companion',
     program:$('#bp').value,value:$('#bv').value,expires:$('#be').value
   };
   if(type==='single'||type==='reusable')benefit.companionType=type;
@@ -2789,7 +2900,7 @@ function toggleBenefitRedemption(index){
 }
 function removeBenefit(index){
   const benefit=data.benefits[index];
-  if(!benefit||benefit.kind==='recurring'||!confirm(`Remove ${benefit.name}?`))return;
+  if(!benefit||!confirm(`Remove ${benefit.name} and all its tracking history? This cannot be undone.`))return;
   saveBenefits(data.benefits.filter((_,i)=>i!==index));
 }
 function saveBenefits(benefits){
@@ -3278,7 +3389,7 @@ function savedCardsPage(){
 }
 
 function cards(){
-  return `<button class="btn ghost relationships-link" onclick="showView('relationshipsView')">Banking relationships</button><div class="between" style="margin-bottom:10px"><button class="btn ghost" onclick="showView('homeView')">← Home</button><button onclick="showAddCard()">+ Add</button></div><details class="calm-details"><summary>Recommendation & ownership settings</summary>${walletRecommendationToggleHTML()}</details><div id="addCardBox"></div><div class="list">${data.cards.map(c=>`<div class="item"><div class="item-title" style="overflow-wrap:anywhere">${c.name}</div><div class="meta">${cardHoldingStatus(c)==='previous'?'Previously held':'Current'} • ${c.type} • Account opened ${c.opened||'not set'} • AF ${fmt(c.af||0)}</div>${c.bonusReceived&&c.bonusReceived!=='unknown'?`<div class="small" style="margin-top:4px">Welcome bonus: ${c.bonusReceived==='yes'?'received'+(c.bonusReceivedDate?' • '+c.bonusReceivedDate:''):'not received'}</div>`:''}<div class="card-actions"><button class="btn ghost" style="padding:7px 10px" onclick="showEditCard(${c.id})">Edit</button><button class="btn ghost danger" style="padding:7px 10px" onclick="removeCard(${c.id})">Remove</button></div></div>`).join('')}</div>${!data.cards.length?'<div class="empty-state"><span class="empty-symbol" aria-hidden="true">▣</span><h3>Your wallet. Minus the receipt collection.</h3><p>Tell us which cards you have or had. Your wallet has a backstory. We’ll remember it.</p><button onclick="showAddCard()">Add my first card</button></div>':''}`;
+  return `${deviceSettings()}<button class="btn ghost relationships-link" onclick="showView('relationshipsView')">Banking relationships</button><div class="between" style="margin-bottom:10px"><button class="btn ghost" onclick="showView('homeView')">← Home</button><button onclick="showAddCard()">+ Add</button></div><details class="calm-details"><summary>Recommendation & ownership settings</summary>${walletRecommendationToggleHTML()}</details><div id="addCardBox"></div><div class="list">${data.cards.map(c=>`<div class="item"><div class="item-title" style="overflow-wrap:anywhere">${c.name}</div><div class="meta">${cardHoldingStatus(c)==='previous'?'Previously held':'Current'} • ${c.type} • Account opened ${c.opened||'not set'} • AF ${fmt(c.af||0)}</div>${c.bonusReceived&&c.bonusReceived!=='unknown'?`<div class="small" style="margin-top:4px">Welcome bonus: ${c.bonusReceived==='yes'?'received'+(c.bonusReceivedDate?' • '+c.bonusReceivedDate:''):'not received'}</div>`:''}<div class="card-actions"><button class="btn ghost" style="padding:7px 10px" onclick="showEditCard(${c.id})">Edit</button><button class="btn ghost danger" style="padding:7px 10px" onclick="removeCard(${c.id})">Remove</button></div></div>`).join('')}</div>${!data.cards.length?'<div class="empty-state"><span class="empty-symbol" aria-hidden="true">▣</span><h3>Your wallet. Minus the receipt collection.</h3><p>Tell us which cards you have or had. Your wallet has a backstory. We’ll remember it.</p><button onclick="showAddCard()">Add my first card</button></div>':''}`;
 }
 
 syncMotion();
