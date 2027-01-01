@@ -3002,25 +3002,88 @@ function marriottHistory(i){
  }
  return {likely:!!hard.length,needsReview:!hard.length&&!!review.length,informational:false,warnings:[...new Set([...hard,...review])],rule:{ruleType:'marriott',verifiedDate:'2026-12-31'}};
 }
+function marriottComparison(doc,panel){
+ const offers=marriottIds.map(id=>data.offers.find(o=>Number(o.id)===id));
+ function link(root,to,label){
+   const a=doc.createElement('a');
+   a.setAttribute('href','#'+to);
+   a.textContent=label;
+   root.append(a);
+ }
+ function screen(id,title){
+   const el=doc.createElement('section');
+   el.id=id;
+   const h=doc.createElement('h1');
+   h.textContent=title;
+   el.append(h);
+   doc.querySelector('main').append(el);
+   return el;
+ }
+ const rows=[];
+ offers.forEach((o,i)=>{
+   const entry=panel(i+'-0');
+   // A replacement promotion can use the same product ID with a different deadline.
+   const elapsed=o?.offerExpires==='2027-01-13'&&i===3&&Date.now()>=Date.parse('2027-01-14T07:00:00Z');
+   if(!o||elapsed||offerDataQuality(o).needsReview||!o.bonus){
+     entry.innerHTML='<h1>No verified welcome offer</h1><p>Check again when new terms are confirmed.</p>';
+     link(entry,'bonus','Compare current offers');
+     link(entry,'home','All cards');
+     return;
+   }
+   const e=bonusEligibilityInfo(o);
+   if(e.likely)return;
+   const value=netWelcomeBonusRange(o);
+   const months=Number(String(o.spendPeriod).match(/^(\d+) months?$/i)?.[1]);
+   if(!value||!months||!(o.spend>0))return;
+   rows.push({i,o,net:value.low,monthly:o.spend/months,review:e.needsReview});
+ });
+ const money=x=>'$'+Math.round(x).toLocaleString('en-US');
+ function compare(id,indices,budget){
+   const root=screen(id,'Which offers fit?');
+   const pool=rows.filter(r=>indices.includes(r.i)&&r.monthly<=budget);
+   const clear=pool.filter(r=>!r.review);
+   const best=clear.filter(a=>!clear.some(b=>
+     b.net>=a.net && b.net/b.o.spend>=a.net/a.o.spend &&
+     b.monthly<=a.monthly && b.o.spend<=a.o.spend &&
+     (b.net>a.net||b.monthly<a.monthly||b.o.spend<a.o.spend)
+   )).sort((a,b)=>b.net-a.net||a.monthly-b.monthly);
+   const p=doc.createElement('p');
+   p.textContent=best.length?'Estimated bonus value after the first annual fee, using the low end of Cardimize’s estimates. Compare the spending needed before choosing.':'No clear match with a verified, comparable bonus. Check your wallet history or try another budget.';
+   root.append(p);
+   for(const r of [...best,...pool.filter(x=>x.review)]){
+     const {o,i}=r;
+     link(root,'pick'+i,(r.review?'Review eligibility · ':'')+o.name+' · '+money(r.net)+' net · '+money(o.spend)+' in '+o.spendPeriod);
+   }
+   link(root,'bonus','Change card type or budget');
+   link(root,'guide','Choose a different priority');
+ }
+ for(const [key,indices] of [['personal',[0,1,2,3,4]],['business',[5]]]){
+   const q=screen(key,'How much can you spend each month?');
+   const hint=doc.createElement('p');
+   hint.textContent='Use only purchases you already plan to make. Choose the highest amount you can comfortably cover.';
+   q.append(hint);
+   const amounts=[...new Set(rows.filter(r=>indices.includes(r.i)).map(r=>Math.ceil(r.monthly)))].sort((a,b)=>a-b);
+   if(!amounts.length)hint.textContent='No verified, comparable offers are available for this card type.';
+   for(const amount of amounts){
+     link(q,key+amount,money(amount)+' per month');
+     compare(key+amount,indices,amount);
+   }
+   link(q,'long','Skip the bonus and compare ongoing perks');
+   link(q,'guide','Back to priorities');
+ }
+ compare('goldCompare',[2,3],Infinity);
+}
 function openMarriottFinder(){
  const dlg=document.createElement('dialog');
  dlg.style.cssText='width:min(540px,96vw);padding:8px;border:0;border-radius:16px';
  dlg.innerHTML='<button class="btn ghost">Close finder</button><iframe title="Marriott card finder" style="display:block;border:0;width:100%;height:76dvh"></iframe>';
  document.body.append(dlg);
  const doc=new DOMParser().parseFromString(MARRIOTT_TEMPLATE,'text/html');
- const bevy=data.offers.find(x=>Number(x.id)===8112);
- const active=bevy&&!offerDataQuality(bevy).needsReview&&bevy.bonus===150000&&bevy.bonusCashExtra===250&&bevy.spend===5000&&bevy.offerExpires==='2027-01-13'&&Date.now()<Date.parse('2027-01-14T07:00:00Z');
  const panel=id=>doc.getElementById(id);
- if(!active){
-   for(const id of ['bonus','budget','3-0','3-0-review','pick3']){
-     panel(id).innerHTML='<h1>Bevy deal unavailable</h1><p>This promotion is no longer confirmed. Check other options.</p><a href="#other">Compare alternatives</a><a href="#home">Start over</a>';
-   }
-   doc.querySelector('footer').textContent='Marriott finder · Prototype';
-   doc.querySelectorAll('a[href="#bonus"],a[href="#pick3"]').forEach(a=>a.setAttribute('href','#other'));
- }
+ marriottComparison(doc,panel);
  marriottIds.forEach((id,i)=>{
    const result=bonusEligibilityInfo({id});
-   if(!result.warnings.length||i===3&&!active)return;
+   if(!result.warnings.length)return;
    for(const key of [i+'-0','pick'+i,i+'-clear']){
      const el=panel(key);
      if(result.likely){
@@ -3046,11 +3109,11 @@ function openMarriottFinder(){
 const MARRIOTT_TEMPLATE=`<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Cardimize | Marriott bonus check</title>
 <style>*{box-sizing:border-box}body{background:#f1f5fa;margin:0;font:17px/1.5 system-ui;color:#102b47}header{background:#102b47;color:white;padding:19px;text-align:center;font-size:21px;font-weight:750}span{color:#f4c157}main{max-width:530px;margin:5vh auto;padding:16px}section{background:white;border-radius:20px;padding:24px;box-shadow:0 6px 25px #1529460b}h1{font-size:26px;line-height:1.2;margin:12px 0}small{color:#516882;font-size:14px}button{width:100%;background:white;color:inherit;font:600 16px system-ui;border:1px solid #b8c9da;border-radius:12px;margin:5px 0;padding:15px;text-align:left;cursor:pointer}button:hover{background:#eef6ff}button:first-of-type{background:#143959;color:white}button.link{background:none;color:#225981;border:0;text-align:center}aside{background:#edf4fb;padding:14px;border-radius:10px;margin:16px 0}a{color:#175881}footer{text-align:center;margin-top:16px}section{display:none}section:target,main:not(:has(section:target)) #home{display:block}a{display:block;padding:14px;margin:9px 0;border:1px solid #bdd0df;border-radius:12px;font-weight:600;text-decoration:none}a:first-of-type{background:#143959;color:white}a:hover{outline:2px solid #ce9f32}summary{cursor:pointer}footer{padding-bottom:50px}</style>
 <header>Cardimi<span>z</span>e</header><main><section id="home"><h1>Which card do you want?</h1><a href="#guide">Help me choose a Marriott card →</a><p>Already have a card in mind? Check its welcome bonus.</p><a href="#3-0">Amex Bevy</a><a href="#4-0">Amex Brilliant</a><a href="#5-0">Amex Business</a><a href="#0-0">Chase Bold</a><a href="#1-0">Chase Boundless</a><a href="#2-0">Chase Bountiful</a></section>
-<section id="3-0"><h1>Do you still see the Bevy offer?</h1><small>Amex Bevy</small><aside>150,000 points + $250 after $5,000 in purchases within 6 months.</aside><a href="#3-1">Yes</a><a href="#3-0-stop">No</a><a href="#3-0-review">I’m not sure</a><small>Choose “I’m not sure” on an exact cutoff date.</small><a href="#home">Start over</a></section>
-<section id="3-0-stop"><h1>Leave this deal out for now</h1>Amex Bevy<p>This particular deal may have ended.</p><a href="https://www.americanexpress.com/us/credit-cards/card-application/apply/partner/print/personal-card/mar/marriott-bonvoy-bevy-card/ep-mar-mic-2333?print=false" target="_blank" rel="noopener">Read issuer terms ↗</a><a href="#3-0">Change answer</a><a href="#home">Choose another card</a></section>
-<section id="3-0-review"><h1>Check this before applying</h1>Amex Bevy<p>Do you still see the Bevy offer?</p><aside>150,000 points + $250 after $5,000 in purchases within 6 months.</aside>Eligibility is uncertain until you confirm this answer.<a href="https://www.americanexpress.com/us/credit-cards/card-application/apply/partner/print/personal-card/mar/marriott-bonvoy-bevy-card/ep-mar-mic-2333?print=false" target="_blank" rel="noopener">Read issuer terms ↗</a><a href="#3-0">Change answer</a><a href="#home">Choose another card</a></section>
-<section id="3-1"><h1>Have you ever had a Marriott, Ritz-Carlton or Starwood credit card?</h1><small>Amex Bevy</small><aside>Count closed cards and business cards in your name. Skip cards where you were only an authorized user.</aside><a href="#3-2">Yes</a><a href="#3-clear">No</a><a href="#3-1-review">I’m not sure</a><small>Choose “I’m not sure” on an exact cutoff date.</small><a href="#home">Start over</a></section>
-<section id="3-1-review"><h1>Check this before applying</h1>Amex Bevy<p>Have you ever had a Marriott, Ritz-Carlton or Starwood credit card?</p><aside>Count closed cards and business cards in your name. Skip cards where you were only an authorized user.</aside>Eligibility is uncertain until you confirm this answer.<a href="https://www.americanexpress.com/us/credit-cards/card-application/apply/partner/print/personal-card/mar/marriott-bonvoy-bevy-card/ep-mar-mic-2333?print=false" target="_blank" rel="noopener">Read issuer terms ↗</a><a href="#3-1">Change answer</a><a href="#home">Choose another card</a></section>
+
+
+
+<section id="3-0"><h1>Have you ever had a Marriott, Ritz-Carlton or Starwood credit card?</h1><small>Amex Bevy</small><aside>Count closed cards and business cards in your name. Skip cards where you were only an authorized user.</aside><a href="#3-2">Yes</a><a href="#3-clear">No</a><a href="#3-1-review">I’m not sure</a><small>Choose “I’m not sure” on an exact cutoff date.</small><a href="#home">Start over</a></section>
+<section id="3-1-review"><h1>Check this before applying</h1>Amex Bevy<p>Have you ever had a Marriott, Ritz-Carlton or Starwood credit card?</p><aside>Count closed cards and business cards in your name. Skip cards where you were only an authorized user.</aside>Eligibility is uncertain until you confirm this answer.<a href="https://www.americanexpress.com/us/credit-cards/card-application/apply/partner/print/personal-card/mar/marriott-bonvoy-bevy-card/ep-mar-mic-2333?print=false" target="_blank" rel="noopener">Read issuer terms ↗</a><a href="#3-0">Change answer</a><a href="#home">Choose another card</a></section>
 <section id="3-2"><h1>Do you have a Chase Marriott or Ritz-Carlton card now, or did you have one in the past 30 days?</h1><small>Amex Bevy</small><aside>Include older Chase Marriott cards and Chase Marriott business cards.</aside><a href="#3-2-stop">Yes</a><a href="#3-3">No</a><a href="#3-2-review">I’m not sure</a><small>Choose “I’m not sure” on an exact cutoff date.</small><a href="#home">Start over</a></section>
 <section id="3-2-stop"><h1>A restriction applies</h1>Amex Bevy<p>Holding one of these cards now or within the last 30 days blocks this bonus.</p><a href="https://www.americanexpress.com/us/credit-cards/card-application/apply/partner/print/personal-card/mar/marriott-bonvoy-bevy-card/ep-mar-mic-2333?print=false" target="_blank" rel="noopener">Read issuer terms ↗</a><a href="#3-2">Change answer</a><a href="#home">Choose another card</a></section>
 <section id="3-2-review"><h1>Check this before applying</h1>Amex Bevy<p>Do you have a Chase Marriott or Ritz-Carlton card now, or did you have one in the past 30 days?</p><aside>Include older Chase Marriott cards and Chase Marriott business cards.</aside>Eligibility is uncertain until you confirm this answer.<a href="https://www.americanexpress.com/us/credit-cards/card-application/apply/partner/print/personal-card/mar/marriott-bonvoy-bevy-card/ep-mar-mic-2333?print=false" target="_blank" rel="noopener">Read issuer terms ↗</a><a href="#3-2">Change answer</a><a href="#home">Choose another card</a></section>
@@ -3148,19 +3211,19 @@ const MARRIOTT_TEMPLATE=`<!doctype html><html lang=en><meta charset=utf-8><meta 
 <section id="2-5-stop"><h1>A restriction applies</h1>Chase Bountiful<p>The 24-month waiting period applies to that bonus or offer.</p><a href="https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful" target="_blank" rel="noopener">Read issuer terms ↗</a><a href="#2-5">Change answer</a><a href="#home">Choose another card</a></section>
 <section id="2-5-review"><h1>Check this before applying</h1>Chase Bountiful<p>In the past 24 months, did you receive a welcome bonus or upgrade bonus on any of these cards?</p><aside>Amex Bevy • Amex Brilliant • Amex Business • Amex basic Marriott / SPG</aside>Eligibility is uncertain until you confirm this answer.<a href="https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful" target="_blank" rel="noopener">Read issuer terms ↗</a><a href="#2-5">Change answer</a><a href="#home">Choose another card</a></section>
 <section id="2-clear"><h1>No restriction found</h1>Chase Bountiful<p>Your answers did not flag a Marriott bonus restriction. The issuer decides eligibility.</p><a href="https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful">Read issuer terms ↗</a><a href="#home">Check another card</a></section>
-<section id="guide"><small>CARDIMIZE · MARRIOTT FINDER</small><h1>What matters most to you?</h1><a href="#pick0">No annual fee</a><a href="#pick1">A free night each anniversary</a><a href="#status">Hotel elite status</a><a href="#pick5">A card for my business</a><a href="#bonus">The Bevy welcome offer</a><a href="#home">Start over</a></section>
+<section id="guide"><small>CARDIMIZE · MARRIOTT FINDER</small><h1>What matters most to you?</h1><a href="#pick0">No annual fee</a><a href="#pick1">A free night each anniversary</a><a href="#status">Hotel elite status</a><a href="#pick5">A card for my business</a><a href="#bonus">The best available welcome bonus</a><a href="#long">The best long-term value</a><a href="#unsure">I’m not sure — help me decide</a><a href="#home">Start over</a></section>
 <section id="status"><small>CARDIMIZE · MARRIOTT FINDER</small><h1>Which status do you want?</h1><a href="#pick4">Platinum Elite</a><a href="#gold">Gold Elite</a><a href="#pick1">Unsure. I’d use a yearly hotel night.</a><a href="#home">Start over</a></section>
-<section id="gold"><small>CARDIMIZE · MARRIOTT FINDER</small><h1>Which issuer do you prefer?</h1><a href="#pick2">Chase</a><a href="#pick3">American Express</a><a href="#bonus">No preference. Check the Bevy deal.</a><a href="#home">Start over</a></section>
-<section id="bonus"><small>CARDIMIZE · MARRIOTT FINDER</small><h1>Do you see the Bevy offer for 150,000 points plus $250?</h1><a href="#budget">Yes</a><a href="#other">No or unsure</a><a href="#home">Start over</a></section>
-<section id="budget"><small>CARDIMIZE · MARRIOTT FINDER</small><h1>Can you spend $5,000 in six months without extra purchases?</h1><a href="#pick3">Yes</a><a href="#other">No or unsure</a><a href="#home">Start over</a></section>
-<section id="other"><small>CARDIMIZE · MARRIOTT FINDER</small><h1>Let’s leave the Bevy deal out. What would you use?</h1><a href="#pick0">A card with no annual fee</a><a href="#pick1">An anniversary night</a><a href="#pick2">Gold Elite through Chase</a><a href="#home">Start over</a></section>
+<section id="gold"><small>CARDIMIZE · MARRIOTT FINDER</small><h1>Which issuer do you prefer?</h1><a href="#pick2">Chase</a><a href="#pick3">American Express</a><a href="#goldCompare">Compare both welcome bonuses</a><a href="#home">Start over</a></section>
+<section id="bonus"><h1>Which type of card can you use?</h1><a href="#personal">Personal</a><a href="#business">Business</a><a href="#guide">Back to priorities</a></section>
+<section id="long"><h1>Which perk would you use every year?</h1><a href="#pick1">An anniversary night worth more to me than the annual fee</a><a href="#status">Elite status for frequent stays</a><a href="#pick0">Neither. I want to avoid annual fees.</a><a href="#guide">Back to priorities</a></section>
+<section id="unsure"><h1>What would make a card worthwhile?</h1><a href="#bonus">A bonus from purchases I already plan to make</a><a href="#long">Benefits I can use year after year</a><a href="#pick0">Keeping costs down</a><a href="#guide">Back to priorities</a></section>
 <section id="pick0"><small>FIRST CARD TO CHECK</small><h1>Chase Bold</h1><p>It has no annual fee.</p><p>This suggestion is based on your preferences. Your card history may affect the bonus.</p><a href="#0-0">Check my bonus eligibility →</a><a href="#guide">Try another priority</a><a href="#home">All cards</a></section>
 <section id="pick1"><small>FIRST CARD TO CHECK</small><h1>Chase Boundless</h1><p>It includes an anniversary free night award. Check that you can use it each year.</p><p>This suggestion is based on your preferences. Your card history may affect the bonus.</p><a href="#1-0">Check my bonus eligibility →</a><a href="#guide">Try another priority</a><a href="#home">All cards</a></section>
 <section id="pick2"><small>FIRST CARD TO CHECK</small><h1>Chase Bountiful</h1><p>It includes Gold Elite status through Chase.</p><p>This suggestion is based on your preferences. Your card history may affect the bonus.</p><a href="#2-0">Check my bonus eligibility →</a><a href="#guide">Try another priority</a><a href="#home">All cards</a></section>
-<section id="pick3"><small>FIRST CARD TO CHECK</small><h1>Amex Bevy</h1><p>It includes Gold Elite status. The $250 annual fee applies even if the promotion disappears.</p><p>This suggestion is based on your preferences. Your card history may affect the bonus.</p><a href="#3-0">Check my bonus eligibility →</a><a href="#guide">Try another priority</a><a href="#home">All cards</a></section>
+<section id="pick3"><small>FIRST CARD TO CHECK</small><h1>Amex Bevy</h1><p>It includes Gold Elite status. Compare the annual fee with the benefits you’ll use.</p><p>This suggestion is based on your preferences. Your card history may affect the bonus.</p><a href="#3-0">Check my bonus eligibility →</a><a href="#guide">Try another priority</a><a href="#home">All cards</a></section>
 <section id="pick4"><small>FIRST CARD TO CHECK</small><h1>Amex Brilliant</h1><p>It includes Platinum Elite status. Weigh the benefits against the $650 annual fee.</p><p>This suggestion is based on your preferences. Your card history may affect the bonus.</p><a href="#4-0">Check my bonus eligibility →</a><a href="#guide">Try another priority</a><a href="#home">All cards</a></section>
 <section id="pick5"><small>FIRST CARD TO CHECK</small><h1>Amex Business</h1><p>It’s the business option among these six cards. The annual fee is $125.</p><p>This suggestion is based on your preferences. Your card history may affect the bonus.</p><a href="#5-0">Check my bonus eligibility →</a><a href="#guide">Try another priority</a><a href="#home">All cards</a></section>
-<footer><small>Prototype · Bevy promotion ends January 13, 2027 at 11:59 PM MST.</small></footer></main></html>`;
+<footer><small>Prototype · Check issuer terms before applying.</small></footer></main></html>`;
 function morePage(){
   return `<div class="welcome"><div class="small">YOUR PREFERENCES</div><h2>The nerdy bits.</h2><p>For when “just pick me a card” becomes “actually, I have a spreadsheet.”</p></div><div class="more-list" style="margin-top:14px">
   <button class="more-row" onclick="openMarriottFinder()"><span><b>Marriott card finder · Prototype</b><span>Help me choose or check a welcome bonus.</span></span><span class="more-arrow">›</span></button>
