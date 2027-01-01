@@ -1843,7 +1843,7 @@ function clearWallet(){
   if(!confirm('Delete all Cardimize cards, saved offers, preferences and benefit history in this browser? Export first if needed.')||prompt('Type DELETE to confirm permanent removal.')!=='DELETE')return;
   localStorage.removeItem('cardpilotData');location.reload();
 }
-window.addEventListener('storage',e=>{if(e.key==='cardpilotData'&&(!e.newValue||!JSON.parse(e.newValue).offers?.length))location.reload()});
+window.addEventListener?.('storage',e=>{if(e.key==='cardpilotData'&&(!e.newValue||!JSON.parse(e.newValue).offers?.length))location.reload()});
 
 function relationshipsPage(){const r=data.profile.relationships||{};return `<div class="between"><div><div class="section" style="margin-top:0">Relationships & ecosystems</div><div class="small">Save your relationships here and choose whether Cardimize should apply relationship economics to recommendations.</div></div><button class="btn ghost" onclick="showView('homeView')">Done</button></div><div class="card" style="margin-top:14px"><div class="small">WHY THIS MATTERS</div><h3 style="margin-top:4px">Relationship benefits can change the best card</h3><div class="small">Examples include boosted Bank of America rewards, Citi relationship credits, and relationship-only Amex Platinum variants. When enabled, these settings affect recommendations but do not override a poor match with your selected goals. You can also save them without using them in ranking.</div></div><div class="card" style="margin-top:12px">${relationshipChoicesHTML()}${overlapChoicesHTML()}<div class="note" style="margin-top:12px"><b>Saved automatically.</b> ${data.profile.applyRelationships===false?'Relationships are saved, but economic boosts are not being used in rankings.':'Relationship advantages are currently being used in rankings.'}</div></div><div class="section">Current relationships</div><div class="card"><div class="kpi">${relationshipSummary()}</div><div class="small" style="margin-top:5px">You can return here anytime from Home or Apply Next.</div></div>`}
 function offerCashValue(o){
@@ -2564,7 +2564,7 @@ function creditHistory(credit,index){
 }
 function creditPeriodRow(credit,index,period){
   const remaining=creditRemaining(creditEntries(credit,period.start));
-  const status=remaining===0?'Used · nothing left':creditBalanceLabel(remaining,credit.unit)+(remaining>0&&daysTo(period.deadline)<=14?' · Expiring soon':'');
+  const status=remaining===0?'Used · '+creditBalanceLabel(0,credit.unit):creditBalanceLabel(remaining,credit.unit)+(remaining>0&&daysTo(period.deadline)<=14?' · Expiring soon':'');
   return `<div class="credit-period">
     <div><strong>${status}</strong><div class="small">${period.deadline>period.close?'Deposit window ends '+creditDateLabel(period.close)+' · ':''}Use by ${creditDateLabel(period.deadline)}</div></div>
     <button type="button" class="btn ghost" onclick="showCreditLog(${index},'${period.start}',this)">Log activity</button>
@@ -2672,8 +2672,8 @@ function saveCredit(index,templateIndex){
     alert('Enter a name, a positive period limit, and 0 to 27 extra days.');return;
   }
   const terms=previous.entries?.length?{}:{unit,cap,cadence,extraDays,end:$('#creditEnd').value};
-  const credit={...previous,...terms,cardId:Number($("#creditName").closest("form").querySelector("[name=linkedCard]").value)||undefined,name,program:$('#creditProgram').value.trim(),value:$('#creditNote').value.trim()};
-  if($('#annualReset')){
+  const credit={...previous,...terms,cardId:Number($("#creditName").closest?.("form")?.querySelector("[name=linkedCard]")?.value)||undefined,name,program:$('#creditProgram').value.trim(),value:$('#creditNote').value.trim()};
+  if(previous.anniversary||recurringCreditTemplates[templateIndex]?.anniversary){
     if(cadence!=='annual'||!$('#annualReset').value)return alert('Choose an annual reset and enter the anniversary date.');
     credit.anniversary=$('#annualReset').value;
   }
@@ -2880,7 +2880,7 @@ function saveBenefit(index){
   if(!name){alert('Enter a benefit name.');return}
   const type=$('#bk').value;
   const benefit={
-    ...previous,cardId:Number($("#bn").closest("form").querySelector("[name=linkedCard]").value)||undefined,name,kind:type==='general'?'general':'companion',
+    ...previous,cardId:Number($("#bn").closest?.("form")?.querySelector("[name=linkedCard]")?.value)||undefined,name,kind:type==='general'?'general':'companion',
     program:$('#bp').value,value:$('#bv').value,expires:$('#be').value
   };
   if(type==='single'||type==='reusable')benefit.companionType=type;
