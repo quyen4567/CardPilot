@@ -1104,6 +1104,19 @@
       "spendPeriod": "6 months",
       "offerType": "public-channel-specific",
       "issuerUrlVerified": "2026-12-16",
+      "datedPromotion": {
+        "offerExpires": "2027-01-13",
+        "bonus": 150000,
+        "unit": "Hilton points",
+        "welcomeFreeNights": {
+          "type": "hiltonStandard",
+          "count": 1,
+          "checkedDate": "2026-12-16"
+        },
+        "spend": 8000,
+        "spendPeriod": "6 months",
+        "offerSourceUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/"
+      },
       "offerExpires": "2027-01-13",
       "offerRequirementType": "split",
       "welcomeFreeNights": {
@@ -3474,6 +3487,19 @@
       "monitoringStatus": "manual-review-required",
       "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
+      "datedPromotion": {
+        "offerExpires": "2027-01-13",
+        "bonus": 70000,
+        "unit": "Hilton points",
+        "welcomeFreeNights": {
+          "type": "hiltonStandard",
+          "count": 1,
+          "checkedDate": "2026-12-16"
+        },
+        "spend": 2000,
+        "spendPeriod": "6 months",
+        "offerSourceUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/"
+      },
       "offerExpires": "2027-01-13",
       "offerRequirementType": "split",
       "welcomeFreeNights": {
@@ -3559,6 +3585,19 @@
       "monitoringStatus": "manual-review-required",
       "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
+      "datedPromotion": {
+        "offerExpires": "2027-01-13",
+        "bonus": 130000,
+        "unit": "Hilton points",
+        "welcomeFreeNights": {
+          "type": "hiltonStandard",
+          "count": 1,
+          "checkedDate": "2026-12-16"
+        },
+        "spend": 3000,
+        "spendPeriod": "6 months",
+        "offerSourceUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/"
+      },
       "offerExpires": "2027-01-13",
       "offerRequirementType": "split",
       "welcomeFreeNights": {
@@ -3630,6 +3669,14 @@
       "monitoringStatus": "manual-review-required",
       "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
+      "datedPromotion": {
+        "offerExpires": "2027-01-13",
+        "bonus": 200000,
+        "unit": "Hilton points",
+        "spend": 6000,
+        "spendPeriod": "6 months",
+        "offerSourceUrl": "https://www.hilton.com/en/hilton-honors/credit-cards/"
+      },
       "offerExpires": "2027-01-13",
       "offerRequirementType": "standard-spend"
     },
@@ -3677,6 +3724,15 @@
       "offerReviewDate": "2026-12-16",
       "confidence": "official-public-source",
       "bonusCashExtra": 250,
+      "datedPromotion": {
+        "offerExpires": "2027-01-13",
+        "bonus": 150000,
+        "unit": "Marriott points",
+        "bonusCashExtra": 250,
+        "spend": 5000,
+        "spendPeriod": "6 months",
+        "offerSourceUrl": "https://www.marriott.com/credit-cards/marriott-bonvoy-bevy-american-express-card.mi"
+      },
       "offerExpires": "2027-01-13"
     },
     {
@@ -6227,6 +6283,14 @@
       "spendPeriod": "90 days",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
+      "datedPromotion": {
+        "offerExpires": "2027-01-03",
+        "bonus": 50000,
+        "unit": "points",
+        "spend": 4000,
+        "spendPeriod": "90 days",
+        "offerSourceUrl": "https://www.navyfederal.org/loans-cards/credit-cards/flagship-premier-visa-signature.html"
+      },
       "offerExpires": "2027-01-03",
       "histComparable": false,
       "lastSuccessfulCheck": "2026-12-18T18:52:28.436Z",

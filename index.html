@@ -1382,6 +1382,85 @@ function portfolioEffect(o){const inv=ownedBenefitInventory(),sig=benefitSignatu
 function subSpendMax(){const v=data.profile.subSpendPref||'any';const limits={1000:1000,3000:3000,5000:5000,10000:10000,'10000plus':Infinity,15000:15000,20000:20000,30000:30000,50000:50000};return Object.prototype.hasOwnProperty.call(limits,v)?limits[v]:Infinity}
 function subSpendLabel(){const v=data.profile.subSpendPref||'any';return {1000:'Up to $1,000',3000:'Up to $3,000',5000:'Up to $5,000',10000:'Up to $10,000','10000plus':'$10,000+',15000:'Up to $15,000',20000:'Up to $20,000',30000:'Up to $30,000',50000:'Up to $50,000','any':'$10,000+ / no upper filter'}[v]||'$10,000+'}
 // Shared contract for catalog validation and monitoring. Embedded in index.html.
+function localOfferDay(now=new Date()){
+  return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+}
+function validOfferDay(day){
+  return /^\d{4}-\d{2}-\d{2}$/.test(day)&&Number.isFinite(Date.parse(day))&&new Date(day).toISOString().startsWith(day);
+}
+function verifiedSuccessor(o,old,today){
+  const source=safeOfferUrl(o.offerSourceUrl);
+  return o.replacementVerified===true && o.verified===true && o.offerState==='verified-current'
+    && source && safeOfferUrl(old.offerSourceUrl) && new URL(source).hostname===new URL(old.offerSourceUrl).hostname
+    && validOfferDay(o.verifiedDate)&&o.offerSourceCheckedDate===o.verifiedDate
+    && o.verifiedDate>old.offerExpires&&o.verifiedDate<=today
+    && Date.now()-Date.parse(o.verifiedDate)<=30*86400000
+    && o.offerType?.trim() && Number.isFinite(o.af)&&o.af>=0
+    && Number.isFinite(o.bonus)&&o.bonus>0&&o.unit?.trim()
+    && Number.isFinite(o.spend)&&o.spend>=0&&/^\d*[1-9]\d* (days?|months?)$/.test(o.spendPeriod)
+    && Number.isFinite(o.bonusCashExtra)&&o.bonusCashExtra>=0
+    && (o.welcomeFreeNights===null||(o.welcomeFreeNights?.count>0&&o.welcomeFreeNights.type))
+    && (o.offerExpires||o.noPublishedExpiry===true);
+}
+function blockedPromotion(o){
+  const old=o.datedPromotion;
+  if(!old&&!o.offerExpires)return false;
+  const today=localOfferDay();
+  if(o.offerExpires&&(!validOfferDay(o.offerExpires)||o.offerExpires<today))return true;
+  return !!old && (old.offerExpires<today||o.offerExpires!==old.offerExpires)
+    && !verifiedSuccessor(o,old,today);
+}
+function promotionNotice(o){
+  if(blockedPromotion(o)){
+    const end=o.replacementVerified&&validOfferDay(o.offerExpires)&&o.offerExpires<localOfferDay()
+      ?o.offerExpires:o.datedPromotion?.offerExpires||o.offerExpires;
+    const label=validOfferDay(end)&&end<localOfferDay()?'Welcome offer expired '+offerDayLabel(end):'Welcome offer unconfirmed';
+    return `<div class="pending-label" style="color:#912d18;background:#fff1ed">${label}</div><div class="small">Awaiting verified terms.</div>`;
+  }
+  if(!o.offerExpires)return '';
+  const days=(Date.parse(o.offerExpires)-Date.parse(localOfferDay()))/86400000;
+  return `<div class="small" style="color:${days<=2?'#912d18':'#795000'}"><b>${days===0?'Offer ends today':(days<=2?'Ends soon · ':days<=7?'Ends within 7 days · ':'Offer ends ')+offerDayLabel(o.offerExpires)}</b></div>`;
+}
+function offerDayLabel(day){
+  return new Date(day+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
+function promotionHistory(o){
+  const h=o.replacementVerified&&validOfferDay(o.offerExpires)&&o.offerExpires<localOfferDay()
+    &&o.offerExpires>o.datedPromotion?.offerExpires?o:o.datedPromotion||o;
+  const nights=h.welcomeFreeNights?.count;
+  const prior=validOfferDay(h.offerExpires)&&h.offerExpires<localOfferDay()
+    ? `<details class="calm-details"><summary>Previous welcome offer · expired</summary>
+    ${htmlSafe(Number(h.bonus).toLocaleString()+' '+h.unit+(nights?' + '+nights+' free night'+(nights===1?'':'s'):'')+(h.bonusCashExtra?' + '+fmt(h.bonusCashExtra)+' statement credit':'')+' after '+fmt(h.spend)+' in '+h.spendPeriod)}</details>`:'';
+  return prior;
+}
+function historicalCard(o){
+  const prior=promotionHistory(o);
+  return `<article class="calm-offer"><div class="issuer-label">${htmlSafe(o.issuer)} · ${htmlSafe(o.type)}</div>
+    <h3>${htmlSafe(o.name)}</h3>${promotionNotice(o)}
+    ${earningPreview(o)}<p>Annual fee <b>${annualFeeLabel(o)}</b></p>
+    <div class="calm-card-actions">${saveCardButtonHTML(o)}<button class="btn secondary" onclick="showView('savedCardsView')">Compare saved</button></div>
+    ${prior}<p class="small">${htmlSafe(historicalOfferText({...o,bonus:0,histPublicStatus:''}))}</p>
+    <details class="calm-details"><summary>Ongoing rewards and benefits</summary>
+    ${categoryCashBackText(o)}${rotatingCalendarHTML(o)}${pointEarningText(o)}${catchAllCashText(o)}${personalReportingWarningHTML(o)}${perksHTML(o)}${keeperDetailsHTML(o)}${bofaOngoingText(o)}${cardHistoryActionsHTML(o)}</details></article>`;
+}
+function watchPromotionDates(){
+  let day=localOfferDay(),timer;
+  function refresh(){
+    clearTimeout(timer);
+    const now=new Date();
+    if(day!==localOfferDay(now)){
+      day=localOfferDay(now);
+      $('#savedCardsView').innerHTML=savedCardsPage();
+      $('#offersView').innerHTML=offers();
+      if(data.profile.showRecommendation||$('#applyView').querySelector('#recommendationResults'))$('#applyView').innerHTML=apply();
+    }
+    timer=setTimeout(refresh,new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now+50);
+  }
+  window.addEventListener('pageshow',refresh);
+  document.addEventListener('visibilitychange',refresh);
+  refresh();
+}
+
 function offerDataQuality(o){
   const issues=[];
   if(o.verified!==true) issues.push('Offer has not been verified yet.');
@@ -1394,7 +1473,7 @@ function offerDataQuality(o){
   if(Number(o.bonus||0)>0 && o.spend==null) issues.push('Minimum-spend requirement is not yet verified.');
   if(!Number(o.bonus||0) && !['no-standard-public-sub','invitation-waitlist','personalized','first-year-cashback-match'].includes(o.offerState)) issues.push('Current public welcome offer is not yet verified.');
   if(o.verified && /verify current offer/i.test(String(o.offerNote||''))) issues.push('Offer note contradicts verification.');
-  if(o.offerExpires && o.offerExpires < new Date().toISOString().slice(0,10)) issues.push('The recorded welcome offer has expired.');
+  if(blockedPromotion(o)) issues.push('The recorded welcome offer has expired.');
   return {issues,needsReview:issues.length>0};
 }
 
@@ -1593,7 +1672,7 @@ function offerFit(o){
 }
 function rankedOffers(){
   const order={consider:0,wait:1,save:2,verify:3,specialty:4,avoid:5};
-  return pathwayOffers().map(o=>({offer:o,fit:offerFit(o)})).sort((a,b)=>{
+  return pathwayOffers().filter(o=>!blockedPromotion(o)).map(o=>({offer:o,fit:offerFit(o)})).sort((a,b)=>{
     const s=order[a.fit.status]-order[b.fit.status];
     if(s)return s;
     if(a.fit.status==='consider'){
@@ -1721,6 +1800,7 @@ function welcomeFreeNightValue(o){
     high:award.count*highRoomSavings,detail};
 }
 function welcomeBonusValues(o,amount=o.bonus){
+  if(blockedPromotion(o))return null;
   const base=welcomeBonusBeforeFreeNights(o,amount);
   if(!base)return null;
   const lodging=welcomeFreeNightValue(o);
@@ -1746,6 +1826,7 @@ function offerEstimatedSubValue(o,basis='mid'){
   return basis==='mid'?(value.low+value.high)/2:value[basis];
 }
 function subReturnRange(o){
+  if(blockedPromotion(o))return null;
   if(isVariablePublicOffer(o))return null;
   if(o.bonusRestricted||(o.bonusIsCertificate&&!welcomeFreeNightValue(o)))return null;
   const spend=Number(o.spend);
@@ -1764,6 +1845,7 @@ function afterFirstYearAnnualFee(o,value){
   return {low:value.low-fee,high:value.high-fee};
 }
 function netWelcomeBonusRange(o,value=welcomeBonusValues(o)){
+  if(blockedPromotion(o))return null;
   if(isVariablePublicOffer(o)||o.bonusRestricted||!value)return null;
   if((o.bonusIsCertificate||o.welcomeFreeNights)&&!value.lodging)return null;
   if(Number(o.bonus)>0&&!value.lodging&&!fixedCashWelcomeBonus(o)&&!bonusValueRange(o))return null;
@@ -1787,6 +1869,7 @@ function addRelationshipCredit(net,credit){
   return {low:net.low+credit.firstYear,high:net.high+credit.firstYear};
 }
 function bonusNetForRanking(o){
+  if(blockedPromotion(o))return null;
   const standard=netWelcomeBonusRange(o);
   const credit=citiRelationshipCredit(o);
   return standard&&credit?addRelationshipCredit(standard,credit):standard;
@@ -2018,7 +2101,7 @@ function reviewedPartnerOffer(o){
   if(!Number.isFinite(age)||age>0||age< -7||p.eligibilityEquivalent!==true)return null;
   const fields=['bonus','unit','spend','spendPeriod','af','firstYearAnnualFee','bonusCashExtra','welcomeFreeNights','bonusIsCertificate','bonusRestricted','spendQualifiedBonus','additionalBonus','additionalSpend','additionalSpendPeriod','additionalRequirement'];
   if(!p.terms||!fields.every(key=>JSON.stringify(p.terms[key]??null)===JSON.stringify(o[key]??null)))return null;
-  if((p.offerExpires&&daysTo(p.offerExpires)<0)||o.status==='closed-new'||isVariablePublicOffer(o))return null;
+  if((blockedPromotion(p))||o.status==='closed-new'||isVariablePublicOffer(o))return null;
   return p;
 }
 function wyndhamComparisonHTML(o){
@@ -2263,7 +2346,7 @@ function filterMarket(){
       const cash=cashRedemptionInfo(o), isCash=cash.kind==='cash'||cash.kind==='equivalent';
       const rewardMatch=reward==='all'||(reward==='cash'?isCash:!!pointCurrency(o));
       const feeMatch=fee==='all'||Number(o.af||0)<=Number(fee);
-      const bonusMatch=bonus==='all'||(bonus==='bonus'?Number(o.bonus||0)>0:bonus==='historical'?!!o.verified&&historicalHighInfo(o).isHigh:isNewlyLaunchedCard(o));
+      const bonusMatch=bonus==='all'||(bonus==='bonus'? !blockedPromotion(o)&&Number(o.bonus||0)>0:bonus==='historical'?!blockedPromotion(o)&&!!o.verified&&historicalHighInfo(o).isHigh:isNewlyLaunchedCard(o));
       el.style.display=(!q||el.dataset.search.includes(q))&&rewardMatch&&feeMatch&&bonusMatch?'':'none';
     });
     g.style.display=[...g.querySelectorAll('.market-card')].some(x=>x.style.display!=='none')?'':'none';
@@ -2802,6 +2885,7 @@ async function bootstrap(){
   delete data.profile.postSetupTarget;
   localStorage.setItem('cardpilotData',JSON.stringify(data));
   render();
+  watchPromotionDates();
   showView('homeView')
   if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});if(window.caches){caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).catch(()=>{});}}
 }
@@ -2919,12 +3003,13 @@ function travelBonusSummaryHTML(o){
   return `<div class="small" style="color:#006B8F;margin:4px 0 10px">Potential value: <b>${bonusDollarRange(value)}</b>${feeLine}${rate?`<br>Return on spending: <b>${rate}</b>`:''}</div>`;
 }
 function calmOfferCard(x,rank=0,showReason=false){
+  if(blockedPromotion(x.offer))return historicalCard(x.offer);
   const o=x.offer,fit=x.fit||offerFit(o),checked=!offerDataQuality(o).needsReview;
   const reason=fit.reasons?.find(r=>!r.includes('5/24'))||(showReason?fit.label:'Matches the goals and limits in your search.');
   const caution=fit.cautions?.[0];
-  return `<article class="calm-offer ${rank===1?'best-offer':''}">${rank?`<div class="offer-eyebrow">${rank===1?'THE FRONT-RUNNER':`ALSO IN THE RUNNING · ${rank}`}</div>`:''}<div class="issuer-label">${htmlSafe(o.issuer)} · ${htmlSafe(o.type)}</div><h3>${htmlSafe(o.name)}</h3>${!checked?'<div class="pending-label">Offer needs verification</div>':''}<div class="offer-reward">${htmlSafe(friendlyOfferLabel(o))}</div>${rank&&showsBonusEstimates()?rankedBonusEstimateHTML(o):rank&&checked?travelBonusSummaryHTML(o):''}${rank&&travelSearch()&&nextPriority()==='categoryRewards'&&travelMetrics(o).categoryRewards===null?'<div class="small">Ongoing rate unavailable</div>':''}${checked?offerVisualBadgesHTML(o):''}${earningPreview(o)}<div class="offer-metrics"><div><span>To earn the bonus</span><b>${htmlSafe(o.spend===0?'No minimum purchase amount':currentSpendLabel(o))}</b></div><div><span>Annual fee</span><b>${annualFeeLabel(o)}</b></div></div>${(rank||showReason)?`<p class="fit-line">${htmlSafe(reason)}</p>`:''}${caution?`<p class="essential-caution">${htmlSafe(caution)}</p>`:''}<div class="calm-card-actions">${saveCardButtonHTML(o)}<button class="btn secondary" onclick="showView('savedCardsView')">Compare saved</button></div>
+  return `<article class="calm-offer ${rank===1?'best-offer':''}">${rank?`<div class="offer-eyebrow">${rank===1?'THE FRONT-RUNNER':`ALSO IN THE RUNNING · ${rank}`}</div>`:''}<div class="issuer-label">${htmlSafe(o.issuer)} · ${htmlSafe(o.type)}</div><h3>${htmlSafe(o.name)}</h3>${promotionNotice(o)}${!checked?'<div class="pending-label">Offer needs verification</div>':''}<div class="offer-reward">${htmlSafe(friendlyOfferLabel(o))}</div>${rank&&showsBonusEstimates()?rankedBonusEstimateHTML(o):rank&&checked?travelBonusSummaryHTML(o):''}${rank&&travelSearch()&&nextPriority()==='categoryRewards'&&travelMetrics(o).categoryRewards===null?'<div class="small">Ongoing rate unavailable</div>':''}${checked?offerVisualBadgesHTML(o):''}${earningPreview(o)}<div class="offer-metrics"><div><span>To earn the bonus</span><b>${htmlSafe(o.spend===0?'No minimum purchase amount':currentSpendLabel(o))}</b></div><div><span>Annual fee</span><b>${annualFeeLabel(o)}</b></div></div>${(rank||showReason)?`<p class="fit-line">${htmlSafe(reason)}</p>`:''}${caution?`<p class="essential-caution">${htmlSafe(caution)}</p>`:''}<div class="calm-card-actions">${saveCardButtonHTML(o)}<button class="btn secondary" onclick="showView('savedCardsView')">Compare saved</button></div>
   ${o.status==='closed-new'?'':wyndhamComparisonHTML(o)+issuerLinkHTML(o)}
-  <details class="calm-details"><summary>Offer details</summary><div class="detail-body">${bonusValueText(o)}${o.relationshipStatementCredits?netWelcomeBonusText(o,welcomeBonusValues(o)):''}${subReturnText(o)}${cashPromoText(o)}${categoryCashBackText(o)}${rotatingCalendarHTML(o)}${pointEarningText(o)}${catchAllCashText(o)}${personalReportingWarningHTML(o)}${perksHTML(o)}${keeperDetailsHTML(o)}${cardHotTipsHTML(o)}${lifestyleGuidanceHTML(o)}${bofaOngoingText(o)}${bonusEligibilityText(o)}${rank?five24AfterApprovalHTML(o):''}<p class="small">${htmlSafe(o.offerNote||'')}</p><p class="small">${htmlSafe(historicalOfferText(o))}</p>${cardHistoryActionsHTML(o)}<p class="small">${checked?'Checked '+htmlSafe(o.verifiedDate):'Terms need verification'} · Confirm the offer and eligibility with the issuer.</p></div></details></article>`;
+  ${o.datedPromotion?promotionHistory(o):""}<details class="calm-details"><summary>Offer details</summary><div class="detail-body">${bonusValueText(o)}${o.relationshipStatementCredits?netWelcomeBonusText(o,welcomeBonusValues(o)):''}${subReturnText(o)}${cashPromoText(o)}${categoryCashBackText(o)}${rotatingCalendarHTML(o)}${pointEarningText(o)}${catchAllCashText(o)}${personalReportingWarningHTML(o)}${perksHTML(o)}${keeperDetailsHTML(o)}${cardHotTipsHTML(o)}${lifestyleGuidanceHTML(o)}${bofaOngoingText(o)}${bonusEligibilityText(o)}${rank?five24AfterApprovalHTML(o):''}<p class="small">${htmlSafe(o.offerNote||'')}</p><p class="small">${htmlSafe(historicalOfferText(o))}</p>${cardHistoryActionsHTML(o)}<p class="small">${checked?'Checked '+htmlSafe(o.verifiedDate):'Terms need verification'} · Confirm the offer and eligibility with the issuer.</p></div></details></article>`;
 }
 function netBonusRankingDescription(){
   const tier=data.profile.relationships?.citi;
@@ -2970,7 +3055,7 @@ function additionalMatchGroupsHTML(pool){
 function marketCard(o){return calmOfferCard({offer:o,fit:{reasons:[],cautions:[]}});}
 function savedCardsPage(){
  const selected=data.savedCardIds.map(id=>data.offers.find(o=>String(o.id)===id)).filter(Boolean);
- return `<div class="results-heading"><div class="preview-tag">LOOKING IS NOT A COMMITMENT.</div><h2>Playing the field?<br>Keep a shortlist.</h2><p>Compare the perks and the price tags. The banks will survive the suspense.</p></div>${selected.length?`<div class="compare-scroll"><table class="shortlist-table"><caption>Compare your saved cards</caption><thead><tr><th>Card</th><th>Annual fee</th><th>Welcome offer & spending</th></tr></thead><tbody>${selected.map(o=>`<tr><th>${htmlSafe(o.name)}</th><td>${annualFeeLabel(o)}</td><td>${htmlSafe(friendlyOfferLabel(o))}<br><small>${htmlSafe(o.spend===0?'No minimum purchase amount':currentSpendLabel(o))}</small></td></tr>`).join('')}</tbody></table></div><div class="list">${selected.map(o=>calmOfferCard({offer:o,fit:{reasons:[],cautions:[]}})).join('')}</div>`:`<div class="empty-state"><span class="empty-symbol" aria-hidden="true">♡</span><h3>An extremely exclusive shortlist.</h3><p>Currently, zero cards. Tap Save for later on a contender. No awkward breakup required.</p><button onclick="openFindFlow()">Find a card →</button></div>`}${data.savedCardIds.length>selected.length?'<p class="quiet-note">Some saved cards are unavailable in this catalog. Your saved choices are retained.</p>':''}`;
+ return `<div class="results-heading"><div class="preview-tag">LOOKING IS NOT A COMMITMENT.</div><h2>Playing the field?<br>Keep a shortlist.</h2><p>Compare the perks and the price tags. The banks will survive the suspense.</p></div>${selected.length?`<div class="compare-scroll"><table class="shortlist-table"><caption>Compare your saved cards</caption><thead><tr><th>Card</th><th>Annual fee</th><th>Welcome offer & spending</th></tr></thead><tbody>${selected.map(o=>`<tr><th>${htmlSafe(o.name)}</th><td>${annualFeeLabel(o)}</td><td>${promotionNotice(o)}${blockedPromotion(o)?"":`${htmlSafe(friendlyOfferLabel(o))}<br><small>${htmlSafe(o.spend===0?'No minimum purchase amount':currentSpendLabel(o))}</small>`}</td></tr>`).join('')}</tbody></table></div><div class="list">${selected.map(o=>calmOfferCard({offer:o,fit:{reasons:[],cautions:[]}})).join('')}</div>`:`<div class="empty-state"><span class="empty-symbol" aria-hidden="true">♡</span><h3>An extremely exclusive shortlist.</h3><p>Currently, zero cards. Tap Save for later on a contender. No awkward breakup required.</p><button onclick="openFindFlow()">Find a card →</button></div>`}${data.savedCardIds.length>selected.length?'<p class="quiet-note">Some saved cards are unavailable in this catalog. Your saved choices are retained.</p>':''}`;
 }
 
 function cards(){
