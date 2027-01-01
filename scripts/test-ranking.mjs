@@ -84,7 +84,10 @@ for(const [id,beforeLow,beforeHigh,low,high,spend,fee,points] of hotelOffers){
   assert.equal(run('offerEstimatedSubValue({...reviewOffer,welcomeFreeNights:undefined},"low")'),beforeLow);
   assert.equal(run('offerEstimatedSubValue({...reviewOffer,welcomeFreeNights:undefined},"high")'),beforeHigh);
   assert.equal(run('offerEstimatedSubValue({...reviewOffer,welcomeFreeNights:{...reviewOffer.welcomeFreeNights,checkedDate:"2026-10-01"}},"high")'),beforeHigh);
-  assert.equal(run('offerEstimatedSubValue({...reviewOffer,offerExpires:"2026-12-02"},"high")'),beforeHigh);
+  // Expiration invalidates both points and free nights, even when the base value was zero.
+  for (const metric of ['offerEstimatedSubValue(expired,"high")','subReturnRange(expired)','bonusNetForRanking(expired)']) {
+    assert.equal(run(`(() => {const expired={...reviewOffer,offerExpires:"2026-12-02"};return ${metric}})()`),null);
+  }
   assert.equal(run('offerEstimatedSubValue({...reviewOffer,welcomeFreeNights:{...reviewOffer.welcomeFreeNights,count:1.5}},"high")'),beforeHigh);
   assert.equal(run('subReturnRange(reviewOffer).low'),low/spend*100);
   assert.equal(run('subReturnRange(reviewOffer).high'),high/spend*100);
