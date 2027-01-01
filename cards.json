@@ -5996,7 +5996,7 @@
       "reports": true,
       "status": "open",
       "verified": true,
-      "verifiedDate": "2026-12-18",
+      "verifiedDate": "2027-01-01",
       "offerNote": "$200 bonus statement credit after $500 in purchases within the first 3 months when applying through the linked Discover page. $0 annual fee. Cashback Match applies separately to eligible cash back earned during the first year and excludes the $200 statement credit.",
       "tags": [
         "cash",
@@ -6009,21 +6009,19 @@
       "categoryCashBackRate": 5,
       "categoryCashBackCategory": "activated quarterly bonus categories",
       "categoryCashBackPeriod": "each activated calendar quarter",
-      "categoryCashBackCapNote": "5% applies to up to $1,500 in activated category purchases each quarter; then the standard 1% rate. Q4 2026: restaurants, entertainment and utilities. The first-year Cashback Match doubles cash back earned, making the 5% category rate effectively 10% after the match.",
+      "categoryCashBackCapNote": "Activate before spending. Earn 5% on up to $1,500 in combined qualifying purchases per quarter, then 1%. Eligible new cardholders can earn $75 in cash back plus a $75 match after their first year, for $150 in total rewards.",
       "categoryCashBackType": "rotating",
       "catchAllCashBackRate": 1,
-      "rewardsVerifiedDate": "2026-10-05",
+      "rewardsVerifiedDate": "2027-01-01",
       "rewardsSource": "official-issuer",
-      "currentQuarterCategories": "Q4 2026: restaurants, entertainment and utilities",
-      "currentQuarterEnd": "2026-12-31",
       "issuerUrl": "https://www.discover.com/credit-cards/cash-back/it-card/",
-      "issuerUrlVerified": "2026-12-16",
+      "issuerUrlVerified": "2027-01-01",
       "offerState": "verified-current",
       "offerType": "public-channel-specific",
       "confidence": "official-public-source",
       "firstYearCashBackMatchMultiplier": 2,
-      "firstYearCashBackMatchPeriod": "first 365 days / first 12 consecutive billing periods under current issuer terms",
-      "firstYearCashBackMatchNote": "Discover automatically matches all cash back earned during the first year, dollar for dollar, after the first year. No purchase minimum and no match cap under the current public offer.",
+      "firstYearCashBackMatchPeriod": "First 365 days from approval",
+      "firstYearCashBackMatchNote": "Discover matches eligible cash back processed during the first 365 days from approval. The match is paid within two billing periods after the first year. Statement credits, including the $200 welcome bonus, are excluded.",
       "catchAllCashBackCapNote": "1% unlimited cash back on purchases outside activated 5% categories; the first-year Cashback Match makes this effectively 2% after the match is paid.",
       "monitorExpected": [],
       "monitoringStatus": "manual-review-required",
@@ -6039,12 +6037,29 @@
         "offerExpires": null,
         "issuerUrl": "https://www.discover.com/credit-cards/cash-back/it-card/"
       },
-      "offerReviewDate": "2026-12-16",
+      "offerReviewDate": "2027-01-01",
       "offerSourceUrl": "https://www.discover.com/credit-cards/cash-back/it-card/",
-      "offerSourceCheckedDate": "2026-12-16",
+      "offerSourceCheckedDate": "2027-01-01",
       "spendPeriod": "3 months",
       "offerRequirementType": "standard-spend",
-      "lastSuccessfulCheck": "2026-12-18T18:52:28.436Z"
+      "lastSuccessfulCheck": "2027-01-01T15:15:05Z",
+      "rotatingCalendar": [
+        {
+          "start": "2026-10-01",
+          "end": "2026-12-31",
+          "category": "restaurants, entertainment and utilities",
+          "activationClosed": true,
+          "verifiedDate": "2026-10-05"
+        },
+        {
+          "start": "2027-01-01",
+          "end": "2027-03-31",
+          "category": "grocery stores (excluding Walmart and Target), home improvement stores and department stores",
+          "activationStart": "2026-12-01",
+          "sourceUrl": "https://www.discover.com/credit-cards/cash-back/cashback-calendar.html",
+          "verifiedDate": "2027-01-01"
+        }
+      ]
     },
     {
       "id": 8803,
